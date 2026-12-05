@@ -194,6 +194,31 @@
       }
     },
     {
+      slug: 'returning-to-project',
+      chapterId: 'start',
+      term: 'Coming back to an old project',
+      plainLabel: 'Sync, catch up, run checks, and fix drift before building',
+      source: 'Site’s suggested route + Harness 5/5',
+      shortMeaning: 'Follow four steps in order before adding anything new: pull latest updates, read recent commits and rules, run the existing checks, and fix broken tests or drift first.',
+      body: 'Every fresh chat starts with amnesia—and after weeks away, so do you. Pull remote updates, read `AGENTS.md` and recent history, and verify existing checks pass before editing. If something fails, run `/diagnosing-bugs` to lock in a [[regression-test|regression test]]. Once everything is green, clear the cleanup chat (see [[fresh-session-handoff|fresh-session notes]]) and plan the next change.',
+      promptPair: {
+        bad: 'let’s add a new feature to this project I haven’t touched in months',
+        good: 'before changing any files: check git status and recent commits, read AGENTS.md, run the existing checks, and report anything broken or out of date',
+        origin: 'illustrative',
+        source: 'Site’s suggested route · Harness 5/5'
+      },
+      diagram: 'shift-notes',
+      aliases: ['coming back', 'old project', 'returning', 'return to project', 'been away', 'months away', 'get up to speed', 'catch up', 'reentry', 'restart project', 'resume project', 'pick up where i left off'],
+      symptoms: ['coming back to an old project', 'came back after months', 'havent touched in months', 'how do i start it up again', 'get back up to speed', 'forgot where i left off', 'returning after time away'],
+      mattLink: { label: 'Matt v1.3.2 · Watch an existing-repo rescue in Legacy', href: 'legacy.html#step=0' },
+      primaryAction: {
+        kind: 'copy',
+        label: 'Copy restart & catch-up prompt',
+        text: 'Before changing any files: check git status and recent commits, read AGENTS.md and any status notes, run the existing checks, and report anything broken or out of date before we plan new work.',
+        textOrigin: 'illustrative'
+      }
+    },
+    {
       slug: 'vague-prompt',
       chapterId: 'start',
       term: 'Sharpening a vague prompt',
@@ -657,7 +682,7 @@
         bad: 'summarize this topic and include supporting stats',
         good: 'read the primary source directly; quote the exact line and link the source for every claim, and mark anything you cannot verify as unverified',
         origin: 'illustrative',
-        source: 'Adapted from Burn Room (Hallucination & Sourced decision memo) + Matt /research'
+        source: 'Burn Room + Matt /research'
       },
       aliases: ['fact check', 'fact-check', 'cite sources', 'sources', 'citations', 'grounding', 'hallucination', 'hallucinating', 'hallucinate', 'research', '/research', 'verify sources', 'sourced decision memo', 'primary sources'],
       symptoms: ['making things up', 'made up', 'invented', 'fake citation', 'fact check', 'cite sources', 'hallucinating', 'is this true', 'verify claims'],

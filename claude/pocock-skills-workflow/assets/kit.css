@@ -481,13 +481,14 @@ svg[data-layout="phone"] { display: none; }
 .kit-lookup-hit span { font: 400 13px/1.45 var(--font-sans); color: var(--ink-2); }
 .kit-lookup-badge {
   display: inline-block;
+  max-width: 100%;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: 12px;
   border: 1px solid var(--hairline-strong);
   background: var(--surface-recessed);
   color: var(--ink-2);
   font: 500 11px/1.35 var(--font-mono);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .kit-lookup-badge[data-tone="matt"] { border-color: var(--spine-border); background: var(--spine-tint); color: var(--spine); }
 .kit-lookup-badge[data-tone="illustrative"] { border-color: var(--reset-border); background: var(--reset-tint); color: var(--reset); }

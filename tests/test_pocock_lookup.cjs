@@ -8,11 +8,11 @@ const vm = require('node:vm');
 const SITE_DIR = path.resolve(__dirname, '..', 'claude', 'pocock-skills-workflow');
 const Lookup = require(path.join(SITE_DIR, 'assets', 'lookup.js'));
 
-test('inventory has 34 unique entries across 6 chapters with valid metadata', () => {
+test('inventory has 35 unique entries across 6 chapters with valid metadata', () => {
   assert.equal(Lookup.CHAPTERS.length, 6);
-  assert.equal(Lookup.ENTRIES.length, 34);
+  assert.equal(Lookup.ENTRIES.length, 35);
   const slugs = new Set(Lookup.ENTRIES.map(e => e.slug));
-  assert.equal(slugs.size, 34);
+  assert.equal(slugs.size, 35);
 
   const chapterIds = new Set(Lookup.CHAPTERS.map(c => c.id));
   for (const entry of Lookup.ENTRIES) {
@@ -98,6 +98,12 @@ test('all 30 builder phrases and core technical queries rank expected entries fi
     ['ready to deploy', 'code-review-loop'],
     ['new idea', 'new-idea'],
     ['how do i start a new idea', 'new-idea'],
+    ['coming back to an old project', 'returning-to-project'],
+    ['old project', 'returning-to-project'],
+    ['been away', 'returning-to-project'],
+    ['get up to speed', 'returning-to-project'],
+    ['forgot where i left off', 'returning-to-project'],
+    ['how do i start it up again', 'returning-to-project'],
     ['fix a bug', 'stubborn-bug'],
     ['make it look clean', 'ui-polish'],
     ['better prompt', 'vague-prompt'],
