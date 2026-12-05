@@ -1,0 +1,98 @@
+[
+  {
+    "figure": "138k tokens",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 1"
+  },
+  {
+    "figure": "about 150k tokens",
+    "kind": "sourced",
+    "source": "https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/PHASE-BOUNDARIES.md",
+    "where": "Card 1 explanation"
+  },
+  {
+    "figure": "4-paragraph",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 2"
+  },
+  {
+    "figure": "5-ticket",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 3"
+  },
+  {
+    "figure": "58k-token",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 3"
+  },
+  {
+    "figure": "all 5",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 3"
+  },
+  {
+    "figure": "10 minutes",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 6"
+  },
+  {
+    "figure": "8 unresolved",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 7"
+  },
+  {
+    "figure": "12 raw GitHub issues",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 9"
+  },
+  {
+    "figure": "all 12",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 9"
+  },
+  {
+    "figure": "2 minutes",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 10 and 14"
+  },
+  {
+    "figure": "3 webhook secrets",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 12"
+  },
+  {
+    "figure": "1,400-line",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 15"
+  },
+  {
+    "figure": "4 urgent tasks",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Card 16"
+  },
+  {
+    "figure": "3-line",
+    "kind": "unverified",
+    "source": null,
+    "where": "Card 2 original wording note"
+  },
+  {
+    "figure": "6-phase",
+    "kind": "sourced",
+    "source": "https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/diagnosing-bugs/SKILL.md",
+    "where": "Cards 4 and 15, diagnosis loop"
+  }
+]

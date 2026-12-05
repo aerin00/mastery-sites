@@ -1,0 +1,50 @@
+[
+  {
+    "figure": "338,724 stars",
+    "kind": "sourced",
+    "source": "https://api.github.com/repos/mattpocock/skills",
+    "where": "Repository strip"
+  },
+  {
+    "figure": "28,573 forks",
+    "kind": "sourced",
+    "source": "https://api.github.com/repos/mattpocock/skills",
+    "where": "Repository strip"
+  },
+  {
+    "figure": "~150k tokens",
+    "kind": "sourced",
+    "source": "https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/SKILL.md",
+    "where": "Context window hygiene"
+  },
+  {
+    "figure": "25 skills",
+    "kind": "unverified",
+    "source": null,
+    "where": "Original Atlas figures in unverified note"
+  },
+  {
+    "figure": "11 skills",
+    "kind": "unverified",
+    "source": null,
+    "where": "Original Atlas figures in unverified note"
+  },
+  {
+    "figure": "3-line brake",
+    "kind": "unverified",
+    "source": null,
+    "where": "Original Atlas figures in unverified note"
+  },
+  {
+    "figure": "6-phase loop",
+    "kind": "sourced",
+    "source": "https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/diagnosing-bugs/SKILL.md",
+    "where": "Diagnosing bugs skill card"
+  },
+  {
+    "figure": "about 150k tokens",
+    "kind": "sourced",
+    "source": "https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/PHASE-BOUNDARIES.md",
+    "where": "Long-chat journey detail and stopping-point ladder"
+  }
+]

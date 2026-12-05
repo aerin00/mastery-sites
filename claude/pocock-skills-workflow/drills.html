@@ -7,523 +7,148 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F6F4EE;
-      --surface: #FFFFFF;
-      --surface-recessed: #EFECE4;
-      --ink: #181715;
-      --ink-2: #55514A;
-      --ink-3: #868076;
-      --hairline: #E4DFD4;
-      --hairline-strong: #CEC7B8;
-
-      --spine: #0D6E64;
-      --spine-tint: rgba(13, 110, 100, 0.075);
-      --spine-border: rgba(13, 110, 100, 0.30);
-
-      --reset: #C25E12;
-      --reset-tint: rgba(194, 94, 18, 0.085);
-
-      --ok: #157A42;
-      --ok-bg: #E2F6EB;
-      --ok-bd: rgba(21, 122, 66, 0.38);
-      --err: #B42318;
-      --err-bg: #FEE4E2;
-      --err-bd: rgba(180, 35, 24, 0.38);
-
-      --shadow-card: 0 1px 2px rgba(24, 23, 21, 0.04), 0 4px 12px rgba(24, 23, 21, 0.03);
-      --r-sm: 8px;
-      --r-md: 12px;
-      --r-lg: 16px;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    [data-theme="obsidian"] {
-      --bg: #0F1114;
-      --surface: #171A1F;
-      --surface-recessed: #13161B;
-      --ink: #F0EDE6;
-      --ink-2: #A6A198;
-      --ink-3: #706C65;
-      --hairline: #252A32;
-      --hairline-strong: #373E49;
-
-      --spine: #2DD4BF;
-      --spine-tint: rgba(45, 212, 191, 0.08);
-      --spine-border: rgba(45, 212, 191, 0.30);
-
-      --reset: #F59E0B;
-      --reset-tint: rgba(245, 158, 11, 0.11);
-
-      --ok: #4ADE80;
-      --ok-bg: rgba(74, 222, 128, 0.14);
-      --ok-bd: rgba(74, 222, 128, 0.42);
-      --err: #F87171;
-      --err-bg: rgba(248, 113, 113, 0.14);
-      --err-bd: rgba(248, 113, 113, 0.42);
-
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-    }
-
-    code { font-family: var(--font-mono); font-size: 0.88em; }
-
-    /* Shared Top Bar */
-    .topbar {
-      position: sticky;
-      top: 33px;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .topbar-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-      padding: 12px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand h1 {
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 400;
-      line-height: 1;
-    }
-
-    .brand h1 em { font-style: italic; color: var(--spine); }
-
-    .site-nav {
-      display: inline-flex;
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 2px;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      font-size: 0.77rem;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 6px;
-      text-decoration: none;
-      color: var(--ink-2);
-      transition: all 140ms ease;
-    }
-
-    .nav-link:hover { color: var(--ink); }
-    .nav-link.active {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 0.78rem;
-      font-weight: 500;
-      font-family: var(--font-sans);
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-
-    .btn:hover { border-color: var(--hairline-strong); color: var(--ink); }
-
-    .btn.primary {
-      background: var(--spine);
-      border-color: var(--spine);
-      color: #FFFFFF;
-    }
-
-    [data-theme="obsidian"] .btn.primary { color: #0F1114; font-weight: 600; }
-
-    /* Page Container */
-    .page {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 26px 24px 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* Telemetry Strip */
-    .hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 12px 16px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .f-chip {
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--hairline);
-      background: var(--surface-recessed);
-      color: var(--ink-2);
-      cursor: pointer;
-    }
-
-    .f-chip.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .stats {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--ink-3);
-    }
-
-    .stats strong { color: var(--ink); }
-
-    /* Progress Bar */
-    .prog-track {
-      height: 5px;
-      border-radius: 999px;
-      background: var(--surface-recessed);
-      overflow: hidden;
-    }
-
-    .prog-fill {
-      height: 100%;
-      background: var(--spine);
-      transition: width 260ms ease;
-    }
-
-    /* Drill Card */
-    .drill-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-
-    .drill-head {
-      padding: 24px 28px 20px;
-      border-bottom: 1px solid var(--hairline);
-      background: color-mix(in srgb, var(--surface-recessed) 40%, var(--surface));
-    }
-
-    .drill-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      color: var(--ink-3);
-    }
-
-    .cat-pill {
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--spine-tint);
-      color: var(--spine);
-      border: 1px solid var(--spine-border);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .scenario-text {
-      font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
-      font-weight: 400;
-      line-height: 1.25;
-      color: var(--ink);
-    }
-
-    .scenario-context {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      color: var(--ink-2);
-    }
-
-    .drill-body {
-      padding: 22px 28px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .opt-btn {
-      text-align: left;
-      font-family: inherit;
-      background: var(--surface);
-      border: 1.5px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 14px 16px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      transition: all 140ms ease;
-    }
-
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--spine);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-card);
-    }
-
-    .opt-btn:disabled { cursor: default; }
-
-    .opt-btn.correct {
-      background: var(--ok-bg);
-      border-color: var(--ok-bd);
-    }
-
-    .opt-btn.wrong {
-      background: var(--err-bg);
-      border-color: var(--err-bd);
-    }
-
-    .opt-btn.faded { opacity: 0.45; }
-
-    .opt-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .opt-key {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      width: 21px;
-      height: 21px;
-      border-radius: 5px;
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline-strong);
-      color: var(--ink-3);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .opt-cmd {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .opt-hint {
-      font-size: 0.78rem;
-      color: var(--ink-2);
-      padding-left: 29px;
-    }
-
-    /* Feedback Box */
-    .feedback {
-      display: none;
-      border-radius: var(--r-md);
-      padding: 16px 18px;
-      border: 1px solid var(--hairline);
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .feedback.visible { display: flex; }
-    .feedback.is-ok  { background: var(--ok-bg);  border-color: var(--ok-bd); }
-    .feedback.is-err { background: var(--err-bg); border-color: var(--err-bd); }
-
-    .fb-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .feedback.is-ok  .fb-head { color: var(--ok); }
-    .feedback.is-err .fb-head { color: var(--err); }
-
-    .fb-body {
-      font-size: 0.86rem;
-      color: var(--ink);
-      line-height: 1.55;
-    }
-
-    .fb-trap {
-      font-size: 0.8rem;
-      color: var(--ink-2);
-      padding-top: 8px;
-      border-top: 1px dashed var(--hairline-strong);
-    }
-
-    .drill-foot {
-      padding: 14px 28px;
-      border-top: 1px solid var(--hairline);
-      background: color-mix(in srgb, var(--surface-recessed) 40%, var(--surface));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .kbd-hint {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--ink-3);
-    }
-
-    /* Summary View */
-    .summary-box {
-      padding: 36px 28px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .summary-score {
-      font-family: var(--font-serif);
-      font-size: 3.4rem;
-      line-height: 1;
-      color: var(--spine);
-    }
-
-    .missed-list {
-      width: 100%;
-      max-width: 680px;
-      text-align: left;
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .missed-item {
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 10px 14px;
-      font-size: 0.81rem;
-      color: var(--ink-2);
-    }
-
-    .missed-item strong { color: var(--ink); display: block; margin-bottom: 2px; }
-
-    @media (max-width: 720px) {
-      .options-grid { grid-template-columns: 1fr; }
-      .topbar-inner, .page { padding-left: 16px; padding-right: 16px; }
-      .drill-head, .drill-body, .drill-foot { padding-left: 18px; padding-right: 18px; }
-    }
-  </style>
-</head>
+<script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+* {box-sizing:border-box}
+main {max-width:1232px;margin:auto;padding:38px 32px 24px}
+button,summary {cursor:pointer;color:inherit}
+button {font:inherit}
+:focus-visible {outline:3px solid var(--dot-helpers);outline-offset:3px}
+[hidden] {display:none!important}
+.mast,.panelhead,.controls,.foot,.stats {display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,p,figure {margin:0}
+h1 {font:400 clamp(42px,5vw,76px)/1.08 var(--font-serif);letter-spacing:-.035em}
+h1 em {color:var(--spine)}
+.kicker,.panelhead,.meta,.stats,.marklabel,.feedback {font:500 12px/1.4 var(--font-mono)}
+.kicker,.panelhead,.meta {text-transform:uppercase;letter-spacing:.09em}
+.kicker,.meta,.stats,.marklabel {color:var(--ink-2)}
+.kicker {margin-bottom:7px}
+.board {margin:24px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:32px;align-items:start}
+.map {border:1px solid var(--spine-border);background:var(--spine-tint);border-radius:var(--r-md);overflow:hidden}
+.panelhead {padding:14px 18px;color:var(--spine);border-bottom:1px solid var(--spine-border)}
+.map svg {width:100%;height:auto;background:radial-gradient(circle,var(--spine-border) .8px,transparent 1px) 0 0/14px 14px}
+.track {fill:none;stroke:var(--spine);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.branch {stroke:var(--lane);stroke-dasharray:4 6}
+.active-route {stroke-width:5;stroke-dasharray:none}
+.station {cursor:pointer;color:var(--lane)}
+.station .kit-node {stroke:var(--lane);fill:var(--bg)}
+.station .name,.cutlabel {fill:var(--ink);font:500 14px var(--font-mono);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cutlabel {fill:var(--reset);font-size:12px}
+.station .pin {fill:var(--lane);display:none}
+.station.current .pin {display:block}
+.station.lit .kit-node {fill:var(--lane)}
+.map figcaption {display:flex;align-items:center;gap:10px;min-height:47px;padding:9px 18px;background:var(--surface);font:500 13px/1.5 var(--font-mono);overflow-wrap:anywhere;border-top:1px solid var(--spine-border)}
+.map figcaption:before {content:'';width:10px;height:10px;border-radius:50%;background:var(--lane);flex:none}
+.quiz {grid-column:2;grid-row:1/3;border-top:2px solid var(--ink);padding-top:14px}
+h2 {font:400 clamp(27px,2.35vw,37px)/1.15 var(--font-serif);margin:12px 0;letter-spacing:-.015em}
+.context,.reason {color:var(--ink-2);font-size:15px;line-height:1.55}
+.options {display:grid;gap:6px;margin:19px 0 12px}
+.option {min-height:44px;padding:8px 13px;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--hairline-strong);border-radius:var(--r-sm);text-align:left;font:500 14px/1.45 var(--font-mono);overflow-wrap:anywhere}
+.option:hover {border-color:var(--spine)}
+.key {border-right:1px solid var(--hairline-strong);padding-right:12px;color:var(--ink-2)}
+.option.right {color:var(--good);background:var(--good-bg);border-color:var(--good)}
+.option.wrong {color:var(--bad);background:var(--bad-bg);border-color:var(--bad)}
+.progress {grid-column:1;padding-top:18px}
+.filters {display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:8px}
+.filter {background:none;border:0;border-top:1px solid var(--hairline-strong);min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:left;padding:6px 0;font-size:13px}
+.filter[aria-pressed=true] {color:var(--spine);font-weight:700}
+.marks,.marks i {display:inline-flex;gap:3px}
+.marks b {width:8px;height:8px;border-radius:50%;border:1px dashed var(--ink-3)}
+.marks .here {outline:1px solid var(--spine);outline-offset:1px}
+.marks .right {background:var(--good);border:1px solid var(--good)}
+.marks .wrong {background:var(--bad);border:1px solid var(--bad);border-radius:1px}
+.stats {justify-content:flex-start}
+.controls {flex-wrap:wrap;margin-top:10px}
+.kit-btn,main summary {min-height:40px}
+button:disabled {cursor:default}
+.foot {margin-top:14px}
+.reason p {margin:10px 0}
+details summary {align-content:center}
+details details {margin-top:10px}
+.kit-pager {margin-top:30px}
+@media(max-width:1000px){.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.filter{flex-wrap:wrap}}
+@media(max-width:700px){main{padding:20px 16px}.board{display:flex;flex-direction:column;gap:16px;margin-top:15px}.board>*{width:100%}.panelhead{padding:8px 12px}.map figcaption{padding:8px 12px;min-height:36px}.quiz{padding-top:10px}.progress{padding-top:0}h2{font-size:28px}.mast{align-items:flex-start}.kit-pager{margin-top:15px}.map svg[data-layout=phone]{max-height:220px}.filters{column-gap:12px}.filter{align-content:center}}
+.station:not(.current) .pin-eye {display:none}
+.station.current[data-stop=build] .name {transform:translateY(48px)}
+.map svg {display:block}
+@media(max-width:700px){.map svg[data-layout=wide]{display:none}}
+@media(min-width:701px){.map svg[data-layout=phone]{display:none}}
+#guide {margin-top:18px}
+.highlight {fill:none;stroke:var(--spine);stroke-width:6;stroke-linecap:round;display:none}
+.highlight.on {display:block}
+.highlight[data-main=shaping] {stroke:var(--dot-shaping)}
+.station.lit .name {fill:var(--lane);font-weight:600}
+.station.lit[data-stop=shaping] .name {text-anchor:start;transform:translate(-16px,23px)}
+.station.lit[data-stop=build] .name {text-anchor:end;transform:translate(-9px,46px)}
+.station.lit[data-stop=ship] .name {text-anchor:end}
+.station.current:not(.lit)[data-stop=build] .name {text-anchor:end;transform:translate(-9px,46px)}
+@media(max-width:700px){
+  .filter {flex-direction:column;align-items:start;justify-content:center;gap:6px;min-height:54px}
+  .kit-ready .kit-menu,.kit-tools button,.kit-pager a {min-height:40px}
+  .kit-shot-mark:after {content:'';position:absolute;inset:-10px;border-radius:50%}
+}
+.map {scroll-margin-top:40px}
+.station.lit[data-stop=build] .name {transform:translate(152px,-56px)}
+.station.current[data-stop=bugs] :is(.pin,.pin-eye) {transform:rotate(90deg)}
+@media(max-width:700px){.station.lit[data-stop=build] .name {transform:translate(108px,-30px)}}
+.quiz meter {display:block;width:100%;max-width:280px;min-height:40px;accent-color:var(--spine)}
+</style></head>
 <body><nav id="ms-homebar" class="ms-homebar" aria-label="All sites"><a href="https://mastery-sites.stenguye.workers.dev/">All sites</a></nav>
 <style>#ms-homebar{height:auto;min-height:0;max-height:none;width:auto;max-width:none;overflow:visible;margin:0;border:0;align-self:auto;flex:none;float:none;transition:none;position:sticky;top:0;z-index:2147483647;display:block;padding:8px 14px;background:#111827;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid #1f2937}#ms-homebar a{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:#93c5fd;text-decoration:none}#ms-homebar a:hover{text-decoration:underline;color:#bfdbfe}</style>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <h1>What Would <em>/ask-matt</em> Say?</h1>
-      </div>
-      <nav class="site-nav" aria-label="Companion pages">
-        <a class="nav-link" href="index.html">Atlas</a>
-        <a class="nav-link" href="paths.html">Paths</a>
-        <a class="nav-link" href="pomodoro.html">Pomodoro</a>
-        <a class="nav-link" href="legacy.html">Legacy</a>
-        <a class="nav-link active" href="drills.html">Drills</a>
-        <a class="nav-link" href="composer.html">Composer</a>
-        <a class="nav-link" href="craft.html">Craft Lab</a>
-      </nav>
-      <button id="themeBtn" class="btn" type="button"><span id="themeText">Obsidian</span></button>
-    </div>
-  </header>
-
-  <main class="page">
-    <section class="hud">
-      <div class="filters" id="catFilters"></div>
-      <div class="stats">
-        <span>Score: <strong id="stScore">0/0</strong></span>
-        <span>Streak: <strong id="stStreak">0</strong></span>
-        <button id="sprintBtn" class="btn" type="button" style="padding:4px 9px; font-size:0.72rem;">Shuffle 8-Card Sprint</button>
-      </div>
-    </section>
-
-    <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
-
-    <article class="drill-card" id="drillCard"></article>
-  </main>
-
-  <script>
+<header class="kit-header" data-kit="site-header">
+  <a class="kit-brand" href="index.html"><img src="assets/img/matt-pocock.jpg" width="36" height="36" alt="Matt Pocock"><span>Skills <em>Atlas</em></span></a>
+  <button class="kit-menu" type="button" aria-expanded="false" aria-controls="kit-site-nav">Pages</button>
+  <nav class="kit-nav" id="kit-site-nav" data-kit="site-nav" aria-label="Site">
+    <div class="kit-nav-group" data-nav-group="understand"><span class="kit-nav-label">Understand</span><a href="index.html">Atlas</a><a href="paths.html">Paths</a></div>
+    <div class="kit-nav-group" data-nav-group="watch"><span class="kit-nav-label">Watch</span><a href="pomodoro.html">Pomodoro</a><a href="legacy.html">Legacy</a></div>
+    <div class="kit-nav-group" data-nav-group="do"><span class="kit-nav-label">Do</span><a href="drills.html">Drills</a><a href="craft.html">Craft Lab</a><a href="composer.html">Composer</a></div>
+  </nav>
+  <div class="kit-tools" data-kit="page-tools"><button class="kit-btn" type="button" data-test="theme">Obsidian</button></div>
+</header>
+<main>
+<div class="mast"><div><p class="kicker">Ask-Matt drills</p><h1>Pick the <em>next skill.</em></h1></div></div>
+<div class="board">
+<figure class="map"><div class="panelhead"><span>Routing map</span><span id="position"></span></div><div id="drawing"></div><figcaption id="destination"></figcaption></figure>
+<article class="quiz" id="quiz" aria-live="polite"></article>
+<section class="progress" aria-label="Deck progress and category filters"><div class="stats">Score <b data-test="score"></b> · Streak <b id="streak"></b></div>
+<div class="filters" id="filters" data-group="categories"></div>
+<div class="controls"><button class="kit-btn" id="all">All cards</button><button class="kit-btn" id="sprint">Shuffle 8-card sprint</button></div></section>
+</div>
+<details class="kit-toggle" id="guide"><summary>Drill guide &amp; source</summary><p>Pick the skill Matt’s guidance calls for. Use keys 1–4 to answer and Enter or → to advance. A category filters the deck. Round filled marks are correct answers. Square marks are misses.</p>
+<a class="kit-source" href="https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/SKILL.md" target="_blank" rel="noopener">Read /ask-matt on GitHub</a><figure class="kit-shot">
+  <div class="kit-shot-frame">
+    <a href="assets/img/github-tdd.webp" aria-label="Open full-size skill file screenshot"><img src="assets/img/github-tdd.webp" width="924" height="475" alt="Rendered TDD skill on GitHub with its name, description and instructions."></a>
+    <button type="button" class="kit-shot-mark" style="--x:45%; --y:5%" data-tip="The breadcrumb locates the TDD file under engineering." aria-label="Mark 1">1</button>
+    <button type="button" class="kit-shot-mark" style="--x:26%; --y:45%" data-tip="GitHub renders the name and description as a table." aria-label="Mark 2">2</button>
+    <button type="button" class="kit-shot-mark" style="--x:54%; --y:71%" data-tip="The heading begins the instructions for the red–green loop." aria-label="Mark 3">3</button>
+  </div>
+  <figcaption><a class="kit-source" href="https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/tdd/SKILL.md" target="_blank" rel="noopener">Skill file on GitHub</a>
+    <ol data-group="marks">
+      <li>The breadcrumb locates the TDD file under engineering.</li>
+      <li>GitHub renders the name and description as a table.</li>
+      <li>The heading begins the instructions for the red–green loop.</li>
+    </ol>
+  </figcaption>
+</figure></details><nav class="kit-pager" data-kit="pager" aria-label="Previous and next page">
+  <a rel="prev" href="legacy.html">Legacy</a>
+  <a rel="next" href="craft.html">Craft Lab</a>
+</nav></main>
+<script type="application/json" id="kit-states">["#card=1", "#card=2", "#card=3", "#card=4", "#card=5", "#card=6", "#card=7", "#card=8", "#card=9", "#card=10", "#card=11", "#card=12", "#card=13", "#card=14", "#card=15", "#card=16", "#card=2&cat=shaping", "#card=4&guide=1", "#card=3&log=3.1", "#card=16&cat=context&log=1.0-16.1&done=1&detail=0-1", "#card=1&log=1.0", "#card=2&log=2.1", "#card=4&deck=4-6-2-1-5-8-13-16", "#card=1&log=1.0&why=1&detail=0"]</script>
+<script>
     const DRILLS = [
       {
         id: 'd1', cat: 'Context & Recovery',
-        q: 'You are mid-planning at 114k tokens after exploring prototypes. The agent is starting to forget earlier constraints.',
-        ctx: 'Auto-compaction is about to trigger on the next turn.',
+        q: 'You just finished grilling a big feature. The chat is at 138k tokens, and /to-spec and /to-tickets are still to come.',
+        ctx: 'Nothing is moving to another tool or person, and the spec needs you in the loop.',
         opts: [
-          { cmd: '/handoff → ✂ /clear', hint: 'Compress state into a handoff doc, then open a fresh 0k window', ok: true },
-          { cmd: 'Let auto-compact run', hint: 'Keep the same session going after the harness summarizes', ok: false },
-          { cmd: '/to-tickets immediately', hint: 'Rush tickets out before tokens run out', ok: false },
-          { cmd: '/retro', hint: 'Audit friction and continue in the same thread', ok: false }
+          { cmd: '/compact', hint: 'Compress at this stopping point, say what the spec needs, then carry on', ok: true },
+          { cmd: 'Push on to /to-spec', hint: 'Keep going past the limit and hope the model stays sharp', ok: false },
+          { cmd: '/handoff', hint: 'Write a handoff note and open a fresh chat from it', ok: false },
+          { cmd: '✂ /clear', hint: 'Start the spec from an empty chat', ok: false }
         ],
-        why: 'Past ~100–125k tokens, clear rather than compact. /handoff distills settled decisions and exact next steps so a brand-new 0k window continues without blurred constraints.',
-        trap: 'Auto-compaction silently drops subtle edge-case decisions and often resurrects rejected design ideas.'
+        why: 'Planning stays in one chat, but not past the point where the model stops being sharp, about 150k tokens. Near that before /to-tickets, /compact at the nearest stopping point and carry on. Nothing is moving, so /handoff buys nothing. /clear would throw away what the spec needs.',
+        trap: 'Pushing on with a tired model, or clearing a chat the next step still needs. The reasons behind a design cannot be read back from the code.'
       },
       {
         id: 'd2', cat: 'Shaping & Planning',
@@ -543,25 +168,25 @@
         q: 'You just finished /to-tickets on a clean 5-ticket feature where T2, T3, and T4 touch independent modules after T1.',
         ctx: 'You are still in the 58k-token planning window.',
         opts: [
-          { cmd: '✂ /clear → /implement-spec', hint: 'Fresh window; dispatches parallel worktree subagents across the DAG', ok: true },
-          { cmd: '/implement-spec in same window', hint: 'Keep the 58k planning context so the orchestrator remembers', ok: false },
+          { cmd: '✂ /clear → /implement-spec', hint: 'Fresh window; builds the ready tickets side by side, each in its own worktree', ok: true },
+          { cmd: '/triage every ticket', hint: 'Label each ticket before anyone builds it', ok: false },
           { cmd: '/wayfinder', hint: 'Map out the ticket graph', ok: false },
           { cmd: '/implement T1..T5 in one thread', hint: 'Build all 5 sequentially without clearing', ok: false }
         ],
-        why: 'Always clear context after /to-tickets, then run /implement-spec (v1.3) to execute unblocked slices concurrently in isolated fresh-context git worktrees.',
-        trap: 'Keeping the planning chat or stacking multiple tickets in one window bloats context and degrades code quality.'
+        why: 'The spec and tickets hold everything the build needs, so the planning chat can go: clear it, then run /implement-spec (v1.3). It works the ticket graph with fresh-context subagents in separate git worktrees and reviews the result. Tickets from /to-tickets are ready already: do not triage them.',
+        trap: 'Stacking five tickets in one chat fills it up and blurs each slice.'
       },
       {
         id: 'd4', cat: 'Bugs & Upkeep',
         q: 'A customer reports an intermittent double-charge bug in your legacy billing webhook handler. You have no idea why.',
         ctx: 'The agent is eager to start editing src/billing.ts right away.',
         opts: [
-          { cmd: '/diagnosing-bugs', hint: 'Force a single deterministic red-repro command before any theorizing', ok: true },
+          { cmd: '/diagnosing-bugs', hint: 'First, one command that fails every time. No theories before that', ok: true },
           { cmd: '/grill-with-docs', hint: 'Interview through a new billing design', ok: false },
           { cmd: '/implement', hint: 'Jump straight into patching the webhook handler', ok: false },
           { cmd: '/improve-codebase-architecture', hint: 'Audit billing module coupling first', ok: false }
         ],
-        why: '/diagnosing-bugs enforces a 6-phase loop: build a single deterministic red-repro command first, minimize it, hypothesize, instrument, fix, and lock in a regression test.',
+        why: '/diagnosing-bugs enforces a 6-phase loop: first build one command that fails every time, then narrow it down, form a theory, measure, fix, and add a test so it stays fixed. Then run /retro in the same chat.',
         trap: 'Letting agents shotgun-edit code on a vague bug report wastes context and creates false-positive "fixes" with no regression guard.'
       },
       {
@@ -569,13 +194,13 @@
         q: 'You have a brand-new product idea over coffee, but you have NOT created a git repository yet.',
         ctx: 'You want the agent to poke holes in your idea before scaffolding anything.',
         opts: [
-          { cmd: '/grill-me', hint: 'Stateless interview — writes nothing to disk', ok: true },
-          { cmd: '/grill-with-docs', hint: 'Stateful interview updating GLOSSARY.md & ADRs', ok: false },
+          { cmd: '/grill-me', hint: 'The same interview, but it writes nothing to disk', ok: true },
+          { cmd: '/grill-with-docs', hint: 'An interview that updates GLOSSARY.md and the decision records (ADRs)', ok: false },
           { cmd: '/setup-matt-pocock-skills', hint: 'Configure docs/agents/ right now', ok: false },
           { cmd: '/to-spec', hint: 'Write the engineering spec directly', ok: false }
         ],
-        why: '/grill-me swaps in for Step 01 when no repo exists yet—same relentless /grilling interview engine, completely stateless.',
-        trap: '/grill-with-docs expects a configured repository with GLOSSARY.md and docs/adr/.'
+        why: '/grill-me swaps in for Step 01 when no repo exists yet—the same relentless /grilling interview, and it saves nothing.',
+        trap: '/grill-with-docs keeps its notes in a project folder. With no folder yet, there is nowhere to keep them.'
       },
       {
         id: 'd6', cat: 'Shaping & Planning',
@@ -587,7 +212,7 @@
           { cmd: '/teach', hint: 'Start a multi-session tutorial', ok: false },
           { cmd: '/wait-what', hint: 'Ask for plain English', ok: false }
         ],
-        why: '/research reads authoritative primary sources (official docs, source code, RFCs) and writes a cited Markdown report into the repo without bloating your planning window.',
+        why: '/research reads authoritative primary sources (official docs, source code, RFCs) and writes a cited Markdown report into the repo while you keep working. Take the file back into the interview.',
         trap: 'Accepting LLM assumptions about third-party platform limits leads to painful rewrites mid-implementation.'
       },
       {
@@ -608,7 +233,7 @@
         q: 'During /grill-with-docs, you hit a compliance question ("Can managers see individual pause counts?") that only Legal/Product can answer.',
         ctx: 'They are offline in another timezone.',
         opts: [
-          { cmd: '/to-questionnaire', hint: 'Generate a clean async Markdown form for the SME', ok: true },
+          { cmd: '/to-questionnaire', hint: 'Generate a clean Markdown form the expert fills in when they can', ok: true },
           { cmd: '/research', hint: 'Search primary sources online', ok: false },
           { cmd: '/handoff', hint: 'Write an agent handoff prompt', ok: false },
           { cmd: '/wizard', hint: 'Generate a bash CLI prompt script', ok: false }
@@ -621,7 +246,7 @@
         q: '12 raw GitHub issues came in from external users overnight — a mix of duplicates, missing repro steps, and valid feature ideas.',
         ctx: 'You want clean, agent-ready work without letting the agent blindly close or code everything.',
         opts: [
-          { cmd: '/triage', hint: 'Label state machine (needs-info / ready-for-agent) with human confirmation', ok: true },
+          { cmd: '/triage', hint: 'A fixed set of labels (needs-info / ready-for-agent), and you confirm each move', ok: true },
           { cmd: '/to-tickets', hint: 'Slice a spec into tickets', ok: false },
           { cmd: '/diagnosing-bugs', hint: 'Debug all 12 right away', ok: false },
           { cmd: '/implement-spec', hint: 'Run parallel subagents on the issues', ok: false }
@@ -631,15 +256,15 @@
       },
       {
         id: 'd10', cat: 'Build & Ship',
-        q: 'Your feature branch passes all tests and /code-review is clean. Teammates are slow to review big AI-generated diffs.',
+        q: 'Your feature branch passes all tests and /code-review cites nothing to fix. Teammates are slow to review big AI-generated diffs.',
         ctx: 'You want human reviewers to approve with confidence in 2 minutes.',
         opts: [
-          { cmd: '/pr', hint: 'Bottom-up PR: concrete proof, blast radius, migration risk & rollback', ok: true },
+          { cmd: '/pr', hint: 'One small picture, before and after, and how risky the merge is', ok: true },
           { cmd: '/handoff', hint: 'Write a session handoff document', ok: false },
           { cmd: '/to-spec', hint: 'Attach the full planning spec as the PR body', ok: false },
           { cmd: '/writing-for-agents', hint: 'Optimize the PR body for LLMs', ok: false }
         ],
-        why: '/pr (graduated in v1.3) structures PR bodies specifically for fast human review—leading with concrete verification proof, blast radius, and rollback options.',
+        why: '/pr (graduated in v1.3) shapes the PR text for a fast human review: the smallest picture that shows the change, before and after evidence, and the merge danger, which is a one-way or two-way door plus the blast radius. The agent also reaches for it on its own.',
         trap: 'Walls of AI-generated changelog prose slow reviewers down and hide real migration risks.'
       },
       {
@@ -647,12 +272,12 @@
         q: 'You just shipped a tricky feature, but noticed the agent kept running `npm test` (hanging in watch mode) and struggled to find DB migrations.',
         ctx: 'The session is still open and you are about to clear the window.',
         opts: [
-          { cmd: '/retro (then /writing-for-agents)', hint: 'Audit session friction before clearing and upgrade AGENTS.md / guardrails', ok: true },
+          { cmd: '/retro', hint: 'Look back before clearing; it suggests checks and standards', ok: true },
           { cmd: '✂ /clear immediately', hint: 'Close the window and move on to the next ticket', ok: false },
           { cmd: '/code-review', hint: 'Re-review the shipped code', ok: false },
           { cmd: '/setup-matt-pocock-skills', hint: 'Re-run repo setup from scratch', ok: false }
         ],
-        why: 'Run /retro BEFORE clearing while friction is visible. It spots wasted tool calls and proposes lean AGENTS.md / lint-rule upgrades so every future session runs smoother.',
+        why: 'Run /retro before clearing, in the chat it looks back on. It suggests fixes to the agent’s surroundings: the npm test habit becomes an automatic check, and a pointer shows where migrations live. AGENTS.md stays short. You decide what to adopt.',
         trap: 'Clearing without capturing repeated environment friction means paying the exact same token tax on every future feature.'
       },
       {
@@ -670,41 +295,41 @@
       },
       {
         id: 'd13', cat: 'Build & Ship',
-        q: 'Your /code-review pass flags a real memory leak: an event listener isn’t cleaned up on unmount.',
+        q: 'Your /code-review report has one Standards finding. It cites a rule in CODING_STANDARDS.md: every event listener needs a matching cleanup.',
         ctx: 'All existing unit tests were green.',
         opts: [
-          { cmd: 'Loop back to /implement (with /tdd)', hint: 'Write a failing leak test first, fix cleanly, then re-run /code-review', ok: true },
+          { cmd: 'Fix it once, then /pr', hint: 'A failing test first where a test fits, one fix, then open the PR', ok: true },
           { cmd: 'Mention it in /pr as a follow-up', hint: 'Ship now and fix later', ok: false },
-          { cmd: 'Go back to /grill-with-docs', hint: 'Re-interview the entire feature', ok: false },
-          { cmd: 'Run /retro', hint: 'Document the leak in AGENTS.md without fixing', ok: false }
+          { cmd: '/code-review again and again', hint: 'Keep fixing and reviewing until it finds nothing', ok: false },
+          { cmd: 'Run /retro', hint: 'Look back on the session without fixing the finding', ok: false }
         ],
-        why: 'When the "Review clean?" gate says No, loop back to /implement: lock in a failing behavioral test (/tdd), fix the leak, and re-verify with /code-review before /pr.',
-        trap: 'Hand-patching review feedback without a regression test lets subtle leaks creep right back in.'
+        why: 'The finding cites a written rule, so it is worth acting on. Fix it once, with a failing test first where a test fits, then stop and open the PR. Do not go back through /implement: it ends with its own /code-review. And do not keep running the review until it comes back clean: each fix adds new code to review, so it never will.',
+        trap: 'Chasing a clean review. Treat the report as a list of leads, and read the citation before you act.'
       },
       {
         id: 'd14', cat: 'Shaping & Planning',
         q: 'You cannot tell from prose alone whether a circular timer ring with cycle dots underneath feels cramped on mobile.',
         ctx: 'You don’t want to wire production React components just to test layout feel.',
         opts: [
-          { cmd: '/prototype → /handoff → /to-spec', hint: 'Throwaway runnable HTML to feel it live, then bridge conclusions back', ok: true },
+          { cmd: '/prototype, with /handoff out and back', hint: 'Throwaway code in its own chat, then bring the answer back to the interview', ok: true },
           { cmd: '/implement T2 directly', hint: 'Build the real component and refactor if ugly', ok: false },
           { cmd: '/research', hint: 'Read UX articles about timer rings', ok: false },
           { cmd: '/wayfinder', hint: 'Create decision tickets about CSS', ok: false }
         ],
-        why: '/prototype builds a fast disposable HTML mockup so you can click and judge feel in 2 minutes, then /handoff bridges only the winning decision back to /to-spec.',
+        why: '/prototype builds throwaway code so you can click and judge feel in 2 minutes. It runs in its own chat: /handoff out, /prototype, then /handoff back to the planning chat. The prototype is kept on its own branch as a record.',
         trap: 'Debating visual ergonomics in prose wastes rounds; building it in production code first creates sunk-cost clutter.'
       },
       {
         id: 'd15', cat: 'Bugs & Upkeep',
-        q: 'A 1,400-line `billing.ts` god-file makes every tiny change fragile and hard to unit test.',
+        q: 'One 1,400-line `billing.ts` file makes every tiny change fragile and hard to unit test.',
         ctx: 'No specific bug right now—just growing architectural drag.',
         opts: [
-          { cmd: '/improve-codebase-architecture', hint: 'Audit shallow modules against /codebase-design & GLOSSARY.md → refactor tickets', ok: true },
+          { cmd: '/improve-codebase-architecture', hint: 'Audit shallow modules against /codebase-design & GLOSSARY.md → visual report, then talk one through', ok: true },
           { cmd: '/diagnosing-bugs', hint: 'Run the 6-phase bug loop', ok: false },
           { cmd: '/implement-spec', hint: 'Ask subagents to rewrite billing.ts', ok: false },
           { cmd: '/triage', hint: 'Label the file as tech debt', ok: false }
         ],
-        why: '/improve-codebase-architecture evaluates coupling and shallow abstractions against deep-module principles and GLOSSARY.md, producing a clear report and scoped refactor tickets.',
+        why: '/improve-codebase-architecture evaluates coupling and shallow abstractions against deep-module principles and GLOSSARY.md, showing the candidates in a visual report and interviewing you about the one you pick. That idea then goes to /grill-with-docs like any other. It writes no tickets.',
         trap: 'Telling an agent "refactor billing.ts" with no seam plan usually creates cosmetic shuffles or breaks callers.'
       },
       {
@@ -724,202 +349,220 @@
 
     const CATS = ['All', 'Context & Recovery', 'Shaping & Planning', 'Build & Ship', 'Bugs & Upkeep'];
 
-    const state = {
-      cat: 'All',
-      deck: [...DRILLS],
-      idx: 0,
-      answered: null,
-      score: 0,
-      total: 0,
-      streak: 0,
-      missed: []
-    };
-
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
+const $ = id => document.getElementById(id);
+const get = key => Kit.state.get(key);
+const zones = ['context','shaping','build','bugs'];
+const zoneNames = Object.fromEntries(zones.map((z,i) => [z,CATS[i+1]]));
+const colors = {context:'--dot-router',shaping:'--dot-shaping',build:'--spine',bugs:'--dot-upkeep'};
+const tips = {context:'Recover decisions or find a starting point.',shaping:'Settle open questions before writing tickets.',build:'Implement a ticket in fresh context, review it, then ship.',bugs:'Take a detour to diagnose, triage or maintain the code.'};
+const phaseGuide = 'https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/PHASE-BOUNDARIES.md';
+const diagnosisSource = 'https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/diagnosing-bugs/SKILL.md';
+const ids = DRILLS.map((_,i) => i+1);
+const drill = n => DRILLS[n-1];
+const inZone = (n,z) => drill(n).cat === zoneNames[z];
+const zoneOf = n => zones.find(z => inZone(n,z));
+const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const illustrative = /138k tokens|4-paragraph|5-ticket|58k-token|all 5|10 minutes|8 unresolved|12 raw GitHub issues|all 12|2 minutes|3 webhook secrets|1,400-line|4 urgent tasks/g;
+function formatted(s) {
+  return escape(s).replace(illustrative, m => '<span data-fig="illustrative">'+m+'</span>')
+    .replace(/6-phase/g,'<span data-fig="sourced" data-src="'+diagnosisSource+'">6-phase</span>')
+ .replace(/about 150k tokens/g,'<span data-fig="sourced" data-src="'+phaseGuide+'">about 150k tokens</span>')
+    .replace(/`([^`]+)`/g,'<code>$1</code>');
+}
+function shuffle(items) {
+  const shuffled = [...items];
+  for(let i=shuffled.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[j]] = [shuffled[j],shuffled[i]];
+  }
+  return shuffled;
+}
+let orders = DRILLS.map(d => shuffle(d.opts.map((_,i)=>i)));
+let deck, card, log, cat;
+function read() {
+  cat = zones.includes(get('cat')) ? get('cat') : null;
+  const pool = ids.filter(n => !cat || inZone(n,cat));
+  const fromHash = (get('deck')||'').split('-').map(Number);
+  deck = fromHash.every(n => pool.includes(n)) && new Set(fromHash).size === fromHash.length ? fromHash : pool;
+  card = deck.includes(Number(get('card'))) ? Number(get('card')) : deck[0];
+  log = new Map();
+  for(const part of (get('log')||'').split('-')) {
+    const m = /^(\d+)\.([0-3])$/.exec(part);
+    if(m && deck.includes(+m[1])) log.set(+m[1],+m[2]);
+  }
+}
+function start(z,items) {
+  previousView=null;
+  orders = DRILLS.map(d => shuffle(d.opts.map((_,i)=>i)));
+  const n = items?.[0] || ids.find(id => !z || inZone(id,z));
+  Kit.state.set({card:n,cat:z,deck:items?.join('-')||null,log:null,why:null,detail:null,done:null});
+}
+function draw(phone) {
+  const w=phone?350:540, h=phone?184:230;
+  const y=phone?93:118, top=phone?40:44, low=phone?151:190;
+  const a=phone?30:46,b=phone?110:170,c=phone?222:338,d=phone?312:483;
+  const cut=(b+c)/2, left=a+35, right=d-20;
+  function stop(x,sy,label,z,name,align='middle',dy=28) {
+    const lx=align==='start'?16:0;
+    return `<g class="station" style="--lane:var(${colors[z]})" transform="translate(${x} ${sy})" data-zone="${z}" data-stop="${name}" role="button" tabindex="0" aria-label="Filter ${zoneNames[z]}" data-tip="${tips[z]}">
+      <rect x="-22" y="-22" width="44" height="44" fill="transparent"/><circle class="kit-node" r="6"/>
+      <path class="pin" d="M0 -10 Q-9 -20 -9 -25 A9 9 0 1 1 9 -25 Q9 -20 0 -10Z"/><circle class="pin-eye" cy="-25" r="2.8" fill="var(--bg)"/>
+      <text class="name" data-name="${label}" x="${lx}" y="${dy}" text-anchor="${align}">${label}</text></g>`;
+  }
+  const branch=(z,path,name)=>`<path data-track="${name}" class="kit-edge track branch" style="--lane:var(${colors[z]})" d="${path}"/>`;
+  return `<svg data-layout="${phone?'phone':'wide'}" data-diagram="routing-board" viewBox="0 0 ${w} ${h}" role="img" aria-label="Workflow map from shaping through tickets, a context reset, build and ship, with recovery and upkeep branches">
+  <path class="kit-edge track" d="M${a} ${y}H${cut-8} M${cut+8} ${y}H${d}"/>
+  <path class="highlight" data-main="shaping" d="M${a} ${y}H${b}"/>
+  <path class="highlight" data-main="build" d="M${cut+8} ${y}H${c}"/>
+  <path class="highlight" data-main="ship" d="M${cut+8} ${y}H${d}"/>
+  ${branch('context',`M${a} ${y} L${a} ${top+20} Q${a} ${top} ${a+20} ${top} H${left}`,'context')}
+  ${branch('bugs',`M${c} ${y} V${low-20} Q${c} ${low} ${c+20} ${low} H${right}`,'bugs')}
+  <path class="kit-cut" d="M${cut} ${y-22}v45"/><text class="cutlabel" x="${cut}" y="${y-31}" text-anchor="middle">/clear</text>
+  ${stop(left,top,'Recovery','context','context','start',5)}
+  ${stop(a,y,'Shape','shaping','shaping')}
+  ${stop(b,y,'Tickets','shaping','tickets')}
+  ${stop(c,y,'Build','build','build', 'middle',-18)}
+  ${stop(d,y,'Ship','build','ship')}
+  ${stop(right,low,'Upkeep','bugs','bugs','end',24)}
+  </svg>`;
+}
+$('drawing').innerHTML = draw(false)+draw(true);
+$('drawing').addEventListener('click',e => {
+  const z=e.target.closest('[data-zone]')?.dataset.zone;
+  if(z) start(z);
+});
+$('drawing').addEventListener('keydown',e => {
+  if(['Enter',' '].includes(e.key) && e.target.matches('[data-zone]')) {
+    e.preventDefault(); e.stopPropagation(); e.target.click ? e.target.click() : start(e.target.dataset.zone);
+  }
+});
+function right(n) {return drill(n).opts[log.get(n)]?.ok}
+function mapAndProgress() {
+  const zone=zoneOf(card), answered=log.has(card);
+  const stop=answered && [10,11,13].includes(card)?'ship':zone;
+  const answer=drill(card).opts.find(o=>o.ok).cmd;
+  const command=answer.match(/\/(?!clear\b)[a-z-]+/)?.[0] ?? answer;
+  document.querySelectorAll('[data-stop]').forEach(el=>{
+    const active=el.dataset.stop===stop;
+    el.classList.toggle('current',active);
+    el.classList.toggle('lit',answered && active);
+    const label=el.querySelector('.name');
+    label.textContent=active && answered?command:label.dataset.name;
+  });
+  document.querySelectorAll('[data-main]').forEach(el=>el.classList.toggle('on',answered && el.dataset.main===stop));
+  document.querySelectorAll('[data-track]').forEach(el=>el.classList.toggle('active-route',answered && el.dataset.track===zone));
+  $('destination').textContent=answered ? answer : zoneNames[zone];
+  $('destination').style.setProperty('--lane','var('+colors[zone]+')');
+  $('position').textContent='Card '+(deck.indexOf(card)+1)+' / '+deck.length;
+  const results=[...log.keys()].map(right);
+  document.querySelector('[data-test="score"]').textContent=results.filter(Boolean).length+'/'+results.length;
+  const miss=results.lastIndexOf(false);
+  $('streak').textContent=results.length-miss-1;
+  $('filters').innerHTML=zones.map(z=>{
+    const marks=ids.filter(n=>inZone(n,z)).map(n=>`<b class="${n===card?'here ':''}${log.has(n)?right(n)?'right':'wrong':''}"></b>`);
+    const groups=[];
+    for(let i=0;i<marks.length;i+=4) groups.push('<i data-group="marks">'+marks.slice(i,i+4).join('')+'</i>');
+    return `<button class="filter" aria-pressed="${z===cat}" data-filter="${z}">${zoneNames[z]}<span class="marks" aria-hidden="true">${groups.join('')}</span></button>`;
+  }).join('');
+}
+function note(original,claim) {
+  return '<details class="kit-toggle" data-kit="unverified-note"><summary>Unverified wording</summary><p>'+formatted(original).replace(claim,'<span data-fig="unverified">'+claim+'</span>')+'</p></details>';
+}
+function reason(n) {
+  const d=drill(n);
+  const guide=n===1?`<p><a class="kit-source" href="${phaseGuide}" target="_blank" rel="noopener">Read the phase guide</a></p>`:'';
+  return '<p>'+formatted(d.why)+'</p><p><b>The trap.</b> '+escape(d.trap)+'</p>'+guide+(n===2?note(d.opts[0].hint,'3-line'):'');
+}
+function choose(i) {
+  if(log.has(card)||finished()) return;
+  log.set(card,i);
+  Kit.state.set({card,log:[...log].map(([n,a])=>n+'.'+a).join('-')});
+  $('next')?.focus({preventScroll:true});
+  const board=document.querySelector('.map');
+  if(matchMedia('(max-width:700px)').matches && board.getBoundingClientRect().top<33) {
+    board.scrollIntoView({block:'start'});
+  }
+}
+function next() {
+  if(!log.has(card)||finished()) return;
+  const remaining=deck.slice(deck.indexOf(card)+1).concat(deck.slice(0,deck.indexOf(card))).find(n=>!log.has(n));
+  Kit.state.set(remaining?{card:remaining,why:null,detail:null}:{done:'1',why:null,detail:null});
+  $('question')?.focus({preventScroll:true});
+  if(matchMedia('(max-width:700px)').matches) document.querySelector('.map').scrollIntoView({block:'start'});
+}
+function finished() {return get('done')==='1' && log.size===deck.length}
+let previousView;
+function render() {
+  read();
+  const view=JSON.stringify([card,cat,deck,[...log],finished()]);
+  if(view===previousView) {restoreDetails();return}
+  previousView=view;
+  mapAndProgress();
+  const d=drill(card),answered=log.has(card);
+  if(finished()) {
+    const misses=deck.filter(n=>!right(n));
+    const score=log.size-misses.length;
+    $('quiz').innerHTML=`<p class="meta">Drill complete</p><h2>${score} of ${log.size} correct</h2><meter min="0" max="${log.size}" value="${score}" aria-label="Accuracy" data-tip="${Math.round(100*score/log.size)}% accuracy from your answers.">${score} / ${log.size}</meter>
+    ${misses.length?'<p>Review missed cards</p><div id="misses" data-group="missed-categories"></div>':'<p>Flawless run — you’ve internalized the v1.3 workflow.</p>'}
+    <div class="controls"><button class="kit-btn" id="again">Run again (shuffled)</button><a class="kit-source" href="index.html">Return to Atlas</a></div>`;
+    if(misses.length) {
+      $('misses').innerHTML=zones.map(z=>{
+        const items=misses.filter(n=>inZone(n,z)).map(n=>
+          '<details><summary>Card '+n+'</summary><small>Illustrative figures</small><p>'+formatted(drill(n).q)+'</p><b>'+escape(drill(n).opts.find(o=>o.ok).cmd)+'</b>'+reason(n)+'</details>');
+        if(!items.length) return '';
+        const more=items.length>5?'<details><summary>More missed cards</summary><div data-group="more-misses">'+items.splice(4).join('')+'</div></details>':'';
+        return '<details class="kit-toggle"><summary>'+zoneNames[z]+'</summary><div data-group="missed-cards">'+items.join('')+more+'</div></details>';
+      }).join('');
     }
-
-    function startDeck(items) {
-      state.deck = items.map(d => ({ ...d, opts: shuffle(d.opts) }));
-      state.idx = 0;
-      state.answered = null;
-      state.score = 0;
-      state.total = 0;
-      state.streak = 0;
-      state.missed = [];
-      render();
-    }
-
-    function pickOption(optIdx) {
-      if (state.answered !== null) return;
-      const cur = state.deck[state.idx];
-      const chosen = cur.opts[optIdx];
-      state.answered = optIdx;
-      state.total++;
-      if (chosen.ok) {
-        state.score++;
-        state.streak++;
-      } else {
-        state.streak = 0;
-        const right = cur.opts.find(o => o.ok);
-        state.missed.push({ q: cur.q, right: right.cmd, why: cur.why });
-      }
-      render();
-    }
-
-    function nextCard() {
-      if (state.idx < state.deck.length) {
-        state.idx++;
-        state.answered = null;
-        render();
-      }
-    }
-
-    function renderFilters() {
-      const wrap = document.getElementById('catFilters');
-      wrap.innerHTML = CATS.map(c => `
-        <button type="button" class="f-chip ${state.cat === c ? 'active' : ''}" data-cat="${c}">${c}</button>
-      `).join('');
-      wrap.querySelectorAll('[data-cat]').forEach(b => {
-        b.onclick = () => {
-          state.cat = b.dataset.cat;
-          const items = state.cat === 'All' ? DRILLS : DRILLS.filter(d => d.cat === state.cat);
-          startDeck(items);
-        };
-      });
-    }
-
-    function render() {
-      renderFilters();
-      document.getElementById('stScore').textContent = `${state.score}/${state.total}`;
-      document.getElementById('stStreak').textContent = `${state.streak}`;
-
-      const pct = state.deck.length ? Math.round((Math.min(state.idx, state.deck.length) / state.deck.length) * 100) : 0;
-      document.getElementById('progFill').style.width = `${pct}%`;
-
-      const card = document.getElementById('drillCard');
-      if (state.idx >= state.deck.length) {
-        const acc = state.total ? Math.round((state.score / state.total) * 100) : 0;
-        card.innerHTML = `
-          <div class="summary-box">
-            <span class="cat-pill">Drill Complete</span>
-            <div class="summary-score">${acc}%</div>
-            <p style="color:var(--ink-2); font-size:0.95rem;">You routed <strong>${state.score} of ${state.total}</strong> engineering scenarios accurately.</p>
-            ${state.missed.length ? `
-              <div class="missed-list">
-                <div style="font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; color:var(--ink-3);">Review Missed Cards (${state.missed.length})</div>
-                ${state.missed.map(m => `
-                  <div class="missed-item">
-                    <strong>${m.right}</strong>
-                    <div>${m.q}</div>
-                    <div style="margin-top:4px; color:var(--ink-3);">${m.why}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : `<p style="color:var(--ok); font-weight:600;">Flawless run — you’ve internalized the v1.3 workflow.</p>`}
-            <div style="display:flex; gap:10px; margin-top:8px;">
-              <button class="btn primary" type="button" id="restartBtn">Run Again (Shuffled)</button>
-              <a class="btn" href="index.html" style="text-decoration:none;">Return to Atlas</a>
-            </div>
-          </div>
-        `;
-        document.getElementById('restartBtn').onclick = () => startDeck(shuffle(state.deck));
-        return;
-      }
-
-      const cur = state.deck[state.idx];
-      const answered = state.answered !== null;
-      const chosenOk = answered && cur.opts[state.answered].ok;
-
-      card.innerHTML = `
-        <div class="drill-head">
-          <div class="drill-meta">
-            <span class="cat-pill">${cur.cat}</span>
-            <span>Card ${state.idx + 1} of ${state.deck.length}</span>
-          </div>
-          <h2 class="scenario-text">${cur.q}</h2>
-          <p class="scenario-context">${cur.ctx}</p>
-        </div>
-
-        <div class="drill-body">
-          <div class="options-grid">
-            ${cur.opts.map((o, i) => {
-              let cls = 'opt-btn';
-              if (answered) {
-                if (o.ok) cls += ' correct';
-                else if (i === state.answered) cls += ' wrong';
-                else cls += ' faded';
-              }
-              return `
-                <button type="button" class="${cls}" data-opt="${i}" ${answered ? 'disabled' : ''}>
-                  <div class="opt-top">
-                    <span class="opt-key">${i + 1}</span>
-                    <span class="opt-cmd">${o.cmd}</span>
-                  </div>
-                  <div class="opt-hint">${o.hint}</div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          <div class="feedback ${answered ? 'visible' : ''} ${chosenOk ? 'is-ok' : 'is-err'}">
-            <div class="fb-head">
-              <span>${chosenOk ? '✓ Spot On' : '✕ Not Quite — Watch Out for the Trap'}</span>
-              <span>Optimal: ${cur.opts.find(o => o.ok).cmd}</span>
-            </div>
-            <div class="fb-body">${cur.why}</div>
-            <div class="fb-trap"><strong>The Trap:</strong> ${cur.trap}</div>
-          </div>
-        </div>
-
-        <div class="drill-foot">
-          <span class="kbd-hint">Keys: <code>1–4</code> pick · <code>Enter</code> or <code>→</code> next</span>
-          <button type="button" class="btn primary" id="nextBtn" ${!answered ? 'disabled' : ''}>
-            ${state.idx === state.deck.length - 1 ? 'See Results →' : 'Next Scenario →'}
-          </button>
-        </div>
-      `;
-
-      card.querySelectorAll('[data-opt]').forEach(b => {
-        b.onclick = () => pickOption(Number(b.dataset.opt));
-      });
-      document.getElementById('nextBtn').onclick = nextCard;
-    }
-
-    document.getElementById('sprintBtn').onclick = () => {
-      state.cat = 'All';
-      startDeck(shuffle(DRILLS).slice(0, 8));
-    };
-
-    document.addEventListener('keydown', e => {
-      if (state.idx >= state.deck.length) return;
-      if (['1', '2', '3', '4'].includes(e.key) && state.answered === null) {
-        pickOption(Number(e.key) - 1);
-      } else if ((e.key === 'Enter' || e.key === 'ArrowRight') && state.answered !== null) {
-        e.preventDefault();
-        nextCard();
-      }
-    });
-
-    // Synced Paper / Obsidian Theme
-    function setTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      document.getElementById('themeText').textContent = t === 'obsidian' ? 'Paper' : 'Obsidian';
-      try { localStorage.setItem('pocock-atlas-theme', t); } catch (e) {}
-    }
-    const savedTheme = (() => { try { return localStorage.getItem('pocock-atlas-theme'); } catch (e) { return null; } })();
-    setTheme(savedTheme || 'paper');
-    document.getElementById('themeBtn').onclick = () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      setTheme(cur === 'obsidian' ? 'paper' : 'obsidian');
-    };
-
-    startDeck(DRILLS);
-  </script>
-</body>
-</html>
+    $('again').onclick=()=>start(cat,shuffle(deck));
+    restoreDetails();
+    return;
+  }
+  const hasFigures=[d.q,d.ctx,d.why,...d.opts.map(o=>o.hint)].some(s=>s.match(illustrative));
+  const optButtons=orders[card-1].map((i,key)=>{
+    const o=d.opts[i], selected=log.get(card)===i;
+    const cls=answered?(o.ok?'right':selected?'wrong':''):'';
+    return `<button class="option ${cls}" data-test="option" data-opt="${i}" aria-disabled="${answered}"><span class="key">${key+1}</span> ${escape(o.cmd)} ${cls==='right'?'✓':cls==='wrong'?'×':''}</button>`;
+  }).join('');
+  const hints=d.opts.map(o=>'<p><b>'+escape(o.cmd)+'</b> · '+formatted(o.hint.replace('3-line brake: plain','Plain'))+'</p>').join('');
+  $('quiz').innerHTML=`<div class="meta">Situation${hasFigures?' · Illustrative figures':''}</div>
+    <h2 id="question" tabindex="-1">${formatted(d.q)}</h2><p class="context">${formatted(d.ctx)}</p>
+    <div class="options" data-group="answers">${optButtons}</div>
+    <details class="kit-toggle reason" id="why" ${get('why')==='1'?'open':''}><summary>${answered?'Why this route?':'Option hints'}</summary>${answered?reason(card):''}<div data-group="hints">${hints}</div>${!answered && card===2?note(d.opts[0].hint,'3-line'):''}</details>
+    ${answered?`<div class="foot"><span class="feedback">${right(card)?'✓ Correct':'× Not quite'}</span><button class="kit-btn kit-btn-primary" id="next">${log.size===deck.length?'See results':'Next scenario'} →</button></div>`:''}`;
+  restoreDetails();
+  $('next')?.addEventListener('click',next);
+}
+$('filters').addEventListener('click',e=>{const z=e.target.closest('[data-filter]')?.dataset.filter;if(z) start(z===cat?null:z)});
+$('quiz').addEventListener('click',e=>{const opt=e.target.closest('[data-opt]');if(opt)choose(+opt.dataset.opt)});
+$('all').onclick=()=>start(null);
+$('sprint').onclick=()=>start(null,shuffle(ids).slice(0,8));
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.repeat || finished()) return;
+  if(/^[1-4]$/.test(e.key)) {e.preventDefault();choose(orders[card-1][Number(e.key)-1]);}
+  else if(log.has(card) && (e.key==='ArrowRight' || (e.key==='Enter' && (!e.target.closest('button,a,summary') || e.target.id==='next')))) {e.preventDefault();next();}
+});
+function restoreDetails() {
+  const open=new Set((get('detail')||'').split('-'));
+  const extra=[...$('quiz').querySelectorAll('details:not(#why)')];
+  extra.forEach((el,i)=>{el.dataset.detail=i;el.open=open.has(String(i))});
+  if($('why')) $('why').open=get('why')==='1';
+  $('guide').open=get('guide')==='1';
+}
+document.querySelector('main').addEventListener('click',e=>{
+  const summary=e.target.closest('summary');
+  if(!summary) return;
+  const details=summary.parentElement;
+  e.preventDefault();
+  if(details.id==='why' || details.id==='guide') {
+    Kit.state.set({card,[details.id]:details.open?null:'1'});
+  } else {
+    const open=new Set((get('detail')||'').split('-').filter(Boolean));
+    if(details.open) open.delete(details.dataset.detail);
+    else open.add(details.dataset.detail);
+    Kit.state.set({card,detail:[...open].join('-')||null});
+  }
+});
+Kit.state.onChange(render);
+render();
+</script></body></html>

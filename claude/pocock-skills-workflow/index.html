@@ -13,1582 +13,182 @@ ingested: 2026-11-23T16:01:00-07:00
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      /* Calm Editorial Paper Palette */
-      --bg: #F6F4EE;
-      --surface: #FFFFFF;
-      --surface-recessed: #EFECE4;
-      --surface-hover: #FAF9F6;
-      --ink: #181715;
-      --ink-2: #57534C;
-      --ink-3: #868076;
-      --hairline: #E4DFD4;
-      --hairline-strong: #CEC7B8;
-
-      /* Disciplined Accent Hierarchy */
-      --spine: #0D6E64;
-      --spine-tint: rgba(13, 110, 100, 0.065);
-      --spine-border: rgba(13, 110, 100, 0.28);
-
-      --reset: #C25E12;
-      --reset-tint: rgba(194, 94, 18, 0.08);
-      --reset-border: rgba(194, 94, 18, 0.35);
-
-      /* Muted secondary lane markers */
-      --dot-shaping: #7C4DDB;
-      --dot-upkeep: #C94038;
-      --dot-helpers: #2573A7;
-      --dot-setup: #3B5CCC;
-      --dot-router: #B8740B;
-      --dot-ref: #6B665C;
-
-      /* Diff markers */
-      --diff-new: #147A42;
-      --diff-new-bg: #E2F6EB;
-      --diff-upd: #9E620A;
-      --diff-upd-bg: #FEF1D2;
-      --diff-rem: #B42318;
-      --diff-rem-bg: #FEE4E2;
-
-      --shadow-card: 0 1px 2px rgba(24, 23, 21, 0.04), 0 4px 12px rgba(24, 23, 21, 0.03);
-      --shadow-hover: 0 4px 16px rgba(24, 23, 21, 0.08), 0 1px 3px rgba(24, 23, 21, 0.05);
-      --shadow-drawer: -12px 0 40px rgba(24, 23, 21, 0.14);
-
-      --r-sm: 8px;
-      --r-md: 12px;
-      --r-lg: 16px;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    [data-theme="obsidian"] {
-      --bg: #0F1114;
-      --surface: #171A1F;
-      --surface-recessed: #13161B;
-      --surface-hover: #1D2128;
-      --ink: #F0EDE6;
-      --ink-2: #A6A198;
-      --ink-3: #706C65;
-      --hairline: #252A32;
-      --hairline-strong: #373E49;
-
-      --spine: #2DD4BF;
-      --spine-tint: rgba(45, 212, 191, 0.075);
-      --spine-border: rgba(45, 212, 191, 0.28);
-
-      --reset: #F59E0B;
-      --reset-tint: rgba(245, 158, 11, 0.10);
-      --reset-border: rgba(245, 158, 11, 0.35);
-
-      --dot-shaping: #A78BFA;
-      --dot-upkeep: #FB7185;
-      --dot-helpers: #38BDF8;
-      --dot-setup: #818CF8;
-      --dot-router: #FBBF24;
-      --dot-ref: #9CA3AF;
-
-      --diff-new: #4ADE80;
-      --diff-new-bg: rgba(74, 222, 128, 0.15);
-      --diff-upd: #FACC15;
-      --diff-upd-bg: rgba(250, 204, 21, 0.15);
-      --diff-rem: #F87171;
-      --diff-rem-bg: rgba(248, 113, 113, 0.15);
-
-      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
-      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.45);
-      --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.6);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-    }
-
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.88em;
-    }
-
-    /* ================= COMPACT TOP BAR ================= */
-    .topbar {
-      position: sticky;
-      top: 33px;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .topbar-inner {
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 12px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .brand h1 {
-      font-family: var(--font-serif);
-      font-size: 1.75rem;
-      font-weight: 400;
-      letter-spacing: -0.015em;
-      line-height: 1;
-    }
-
-    .brand h1 em {
-      font-style: italic;
-      color: var(--spine);
-    }
-
-    .ver-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--ink-3);
-      letter-spacing: 0.04em;
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Segmented View Switch (Full Map | Happy Path) */
-    .segmented {
-      display: inline-flex;
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 2px;
-    }
-
-    .seg-btn {
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 5px 11px;
-      border: none;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--ink-2);
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-
-    .seg-btn:hover { color: var(--ink); }
-
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-box input {
-      width: 190px;
-      padding: 6px 28px 6px 28px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-family: var(--font-sans);
-      outline: none;
-      transition: width 180ms ease, border-color 150ms ease;
-    }
-
-    .search-box input:focus {
-      width: 240px;
-      border-color: var(--spine);
-    }
-
-    .search-box .s-ico {
-      position: absolute;
-      left: 9px;
-      color: var(--ink-3);
-      font-size: 0.82rem;
-      pointer-events: none;
-    }
-
-    .search-box .s-kbd {
-      position: absolute;
-      right: 7px;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--ink-3);
-      border: 1px solid var(--hairline);
-      padding: 0 4px;
-      border-radius: 4px;
-      pointer-events: none;
-    }
-
-    .ctrl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 0.78rem;
-      font-weight: 500;
-      font-family: var(--font-sans);
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-
-    .ctrl-btn:hover {
-      border-color: var(--hairline-strong);
-      color: var(--ink);
-    }
-
-    .ctrl-btn.active {
-      background: var(--spine-tint);
-      border-color: var(--spine-border);
-      color: var(--spine);
-      font-weight: 600;
-    }
-
-    /* ================= PAGE SHELL ================= */
-    .page {
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 22px 28px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    /* Diff Drawer Banner (only visible when v1.3 Diff is ON) */
-    .diff-banner {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-left: 3px solid var(--diff-new);
-      border-radius: var(--r-md);
-      padding: 14px 18px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .diff-banner.visible { display: block; }
-
-    .diff-banner-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .diff-banner-head strong {
-      font-size: 0.85rem;
-    }
-
-    .diff-banner-head span {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--ink-3);
-    }
-
-    .diff-items {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-
-    .diff-pill {
-      background: var(--surface-recessed);
-      border-radius: var(--r-sm);
-      padding: 9px 12px;
-      font-size: 0.79rem;
-      color: var(--ink-2);
-    }
-
-    .diff-pill b {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 3px;
-    }
-
-    /* ================= TIER 1: HAPPY PATH HERO ================= */
-    .hero-panel {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-
-    /* Pre-step entry strip (Setup + Router) */
-    .entry-strip {
-      background: var(--surface-recessed);
-      border-bottom: 1px solid var(--hairline);
-      padding: 10px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .entry-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .entry-prompt {
-      font-size: 0.76rem;
-      color: var(--ink-3);
-      font-weight: 500;
-    }
-
-    .entry-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--hairline-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.77rem;
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-
-    .entry-chip:hover {
-      border-color: var(--spine);
-      box-shadow: var(--shadow-card);
-      transform: translateY(-1px);
-    }
-
-    .entry-chip.selected,
-    .entry-chip.lit {
-      border-color: var(--spine);
-      background: var(--spine-tint);
-    }
-
-    .entry-chip.related-glow {
-      border-color: var(--spine-border);
-      box-shadow: 0 0 0 2px var(--spine-tint);
-    }
-
-    .entry-chip.dimmed { opacity: 0.25; }
-
-    .entry-chip code {
-      font-weight: 600;
-      font-size: 0.76rem;
-    }
-
-    .entry-chip .chip-sub {
-      color: var(--ink-3);
-      font-size: 0.73rem;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* Main Horizontal Spine Canvas */
-    .spine-body {
-      padding: 22px 22px 20px;
-    }
-
-    .spine-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .section-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .section-eyebrow h2 {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-    }
-
-    .eyebrow-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--spine-tint);
-      color: var(--spine);
-      border: 1px solid var(--spine-border);
-    }
-
-    .spine-hint {
-      font-size: 0.8rem;
-      color: var(--ink-3);
-    }
-
-    /* Horizontal 2-Phase Pipeline Grid */
-    .pipeline {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) auto minmax(0, 4.1fr);
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .phase-box {
-      border-radius: var(--r-md);
-      padding: 14px 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .phase-plan {
-      background: var(--spine-tint);
-      border: 1px solid var(--spine-border);
-    }
-
-    .phase-build {
-      background: color-mix(in srgb, var(--surface-recessed) 55%, var(--surface));
-      border: 1px solid var(--hairline);
-    }
-
-    .phase-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .phase-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--spine);
-    }
-
-    .phase-build .phase-label { color: var(--ink-2); }
-
-    .phase-rule {
-      font-size: 0.72rem;
-      color: var(--ink-3);
-    }
-
-    /* Step Row inside each Phase */
-    .steps-row {
-      display: flex;
-      align-items: stretch;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .step-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink-3);
-      font-size: 0.85rem;
-      flex-shrink: 0;
-      user-select: none;
-    }
-
-    .phase-plan .step-arrow { color: var(--spine); opacity: 0.65; }
-
-    /* Vertical Context Reset Divider */
-    .clear-barrier {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 4px 2px;
-      user-select: none;
-    }
-
-    .clear-line {
-      flex: 1;
-      width: 0;
-      border-left: 2px dashed var(--reset-border);
-      min-height: 24px;
-    }
-
-    .clear-pill {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--reset);
-      background: var(--reset-tint);
-      border: 1px solid var(--reset-border);
-      padding: 10px 5px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Spine Skill Cards (Primary Visual Weight) */
-    .spine-card {
-      flex: 1;
-      min-width: 0;
-      text-align: left;
-      font-family: inherit;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 12px 12px 11px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-      transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease, opacity 180ms ease;
-    }
-
-    .spine-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--spine);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .spine-card.selected,
-    .spine-card.lit {
-      border-color: var(--spine);
-      box-shadow: 0 0 0 2px var(--spine-tint), var(--shadow-hover);
-    }
-
-    .spine-card.related-glow {
-      border-color: var(--spine-border);
-      box-shadow: 0 0 0 2px var(--spine-tint);
-    }
-
-    .spine-card.dimmed { opacity: 0.22; }
-
-    .spine-card.optional-step {
-      border-style: dashed;
-      background: color-mix(in srgb, var(--surface) 75%, var(--bg));
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .step-num {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--spine);
-      letter-spacing: 0.04em;
-    }
-
-    .card-cmd {
-      font-family: var(--font-mono);
-      font-size: 0.81rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-top: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .card-desc {
-      font-size: 0.76rem;
-      color: var(--ink-2);
-      line-height: 1.38;
-      margin-top: 4px;
-    }
-
-    .card-foot {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--ink-3);
-      padding-top: 6px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-
-    /* Fork Stack (4A /implement + 4B /implement-spec) */
-    .fork-col {
-      flex: 1.25;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .fork-col .spine-card {
-      padding: 9px 11px;
-      gap: 4px;
-    }
-
-    .fork-or {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      color: var(--ink-3);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin: -3px 0;
-    }
-
-    /* Diff Badges (consistent: visible ONLY when Diff Mode is ON) */
-    .diff-badge {
-      display: none;
-      font-family: var(--font-mono);
-      font-size: 0.59rem;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-
-    body.diff-on .diff-badge { display: inline-block; }
-
-    .diff-badge.b-new { background: var(--diff-new-bg); color: var(--diff-new); }
-    .diff-badge.b-upd { background: var(--diff-upd-bg); color: var(--diff-upd); }
-
-    /* Journey Tracer Footer inside Hero */
-    .journey-strip {
-      border-top: 1px solid var(--hairline);
-      padding: 11px 22px;
-      background: color-mix(in srgb, var(--surface-recessed) 45%, var(--surface));
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .journey-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .journey-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-3);
-      margin-right: 4px;
-    }
-
-    .j-chip {
-      font-family: var(--font-sans);
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--ink-2);
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-
-    .j-chip:hover {
-      border-color: var(--hairline-strong);
-      color: var(--ink);
-    }
-
-    .j-chip.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .journey-detail {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px dashed var(--hairline-strong);
-      font-size: 0.81rem;
-      color: var(--ink-2);
-    }
-
-    .journey-detail.visible { display: flex; }
-
-    .journey-path {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-bottom: 3px;
-    }
-
-    .jp-btn {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 1px solid var(--spine-border);
-      background: var(--spine-tint);
-      color: var(--spine);
-      cursor: pointer;
-    }
-
-    .jp-btn:hover { background: var(--spine); color: #FFFFFF; }
-    [data-theme="obsidian"] .jp-btn:hover { color: #0F1114; }
-
-    /* ================= TIER 2: NON-HAPPY PATHS (INTENT-GROUPED) ================= */
-    .secondary-section {
-      transition: opacity 200ms ease;
-    }
-
-    body.happy-only .secondary-section {
-      display: none;
-    }
-
-    .tier-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .tier-header h2 {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 400;
-    }
-
-    .tier-header p {
-      font-size: 0.82rem;
-      color: var(--ink-3);
-    }
-
-    .detour-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .detour-col {
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .col-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .col-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .col-sub {
-      font-size: 0.76rem;
-      color: var(--ink-3);
-      margin-top: 2px;
-    }
-
-    .plug-tag {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 500;
-      color: var(--ink-3);
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Calm Secondary Skill Rows */
-    .calm-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .calm-card {
-      width: 100%;
-      text-align: left;
-      font-family: inherit;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 10px 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, opacity 180ms ease;
-    }
-
-    .calm-card:hover {
-      transform: translateY(-1px);
-      border-color: var(--hairline-strong);
-      box-shadow: var(--shadow-card);
-    }
-
-    .calm-card.selected,
-    .calm-card.lit {
-      border-color: var(--spine);
-      box-shadow: 0 0 0 2px var(--spine-tint);
-    }
-
-    .calm-card.related-glow {
-      border-color: var(--spine-border);
-      background: var(--surface-hover);
-    }
-
-    .calm-card.dimmed { opacity: 0.22; }
-
-    .calm-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .calm-cmd {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .calm-desc {
-      font-size: 0.77rem;
-      color: var(--ink-2);
-      line-height: 1.38;
-    }
-
-    /* ================= TIER 3: BEDROCK + CONTEXT HYGIENE ================= */
-    .foundation-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .foundation-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .bedrock-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .bedrock-list .calm-card {
-      background: var(--surface-recessed);
-    }
-
-    .hygiene-rules {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .h-rule {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.81rem;
-      color: var(--ink-2);
-    }
-
-    .h-num {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--reset-tint);
-      color: var(--reset);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .h-rule strong { color: var(--ink); }
-
-    .meter-wrap {
-      background: var(--surface-recessed);
-      border-radius: var(--r-sm);
-      padding: 10px 12px;
-    }
-
-    .meter-labels {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      color: var(--ink-3);
-      margin-bottom: 6px;
-    }
-
-    .meter-bar {
-      height: 7px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--spine) 0%, var(--spine) 58%, var(--reset) 80%, var(--dot-upkeep) 100%);
-    }
-
-    /* Footer / Experimental Strip */
-    .footer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-top: 14px;
-      border-top: 1px solid var(--hairline);
-      font-size: 0.77rem;
-      color: var(--ink-3);
-    }
-
-    .beta-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px dashed var(--hairline-strong);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 0.77rem;
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-
-    .beta-pill-btn:hover {
-      border-color: var(--dot-shaping);
-      color: var(--ink);
-    }
-
-    .beta-tag {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--dot-shaping);
-      letter-spacing: 0.05em;
-    }
-
-    /* ================= SLIDE-OVER FIELD CARD DRAWER ================= */
-    .scrim {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 17, 20, 0.36);
-      backdrop-filter: blur(2px);
-      z-index: 70;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 200ms ease;
-    }
-
-    .scrim.open { opacity: 1; pointer-events: auto; }
-
-    .drawer {
-      position: fixed;
-      top: 45px;
-      right: 12px;
-      bottom: 12px;
-      width: min(440px, calc(100vw - 24px));
-      background: var(--surface);
-      border: 1px solid var(--hairline-strong);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-drawer);
-      z-index: 80;
-      transform: translateX(calc(100% + 24px));
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .drawer.open { transform: translateX(0); }
-
-    .drawer-head {
-      padding: 20px 22px 16px;
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .drawer-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--spine);
-      margin-bottom: 4px;
-    }
-
-    .drawer-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .drawer-cmd {
-      font-family: var(--font-mono);
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .drawer-body {
-      padding: 18px 22px 24px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .d-sec h4 {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--ink-3);
-      margin-bottom: 5px;
-    }
-
-    .d-sec p {
-      font-size: 0.87rem;
-      color: var(--ink-2);
-      line-height: 1.55;
-    }
-
-    .d-io {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .d-io-box {
-      background: var(--surface-recessed);
-      border-radius: var(--r-sm);
-      padding: 10px 12px;
-      font-size: 0.79rem;
-      color: var(--ink-2);
-    }
-
-    .d-io-box b {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      margin-bottom: 3px;
-    }
-
-    .d-delta {
-      background: var(--diff-new-bg);
-      color: var(--diff-new);
-      border-radius: var(--r-sm);
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-
-    .d-jumps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .d-jump {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      padding: 5px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--hairline-strong);
-      background: var(--surface-recessed);
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 120ms ease;
-    }
-
-    .d-jump:hover {
-      border-color: var(--spine);
-      color: var(--spine);
-      background: var(--spine-tint);
-    }
-
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 1220px) {
-      .pipeline {
-        grid-template-columns: 1fr;
-      }
-      .clear-barrier {
-        flex-direction: row;
-        padding: 4px 0;
-      }
-      .clear-line {
-        width: auto;
-        height: 0;
-        border-left: none;
-        border-top: 2px dashed var(--reset-border);
-        min-height: 0;
-      }
-      .clear-pill {
-        writing-mode: horizontal-tb;
-        transform: none;
-        padding: 4px 12px;
-      }
-    }
-
-    @media (max-width: 980px) {
-      .detour-grid,
-      .foundation-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .steps-row {
-        flex-direction: column;
-      }
-      .step-arrow {
-        transform: rotate(90deg);
-        padding: 2px 0;
-      }
-      .bedrock-list {
-        grid-template-columns: 1fr;
-      }
-      .topbar-inner, .page {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-    }
-
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--spine-border);
-      background: var(--spine-tint);
-      color: var(--spine);
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-    .sync-pill:hover { filter: brightness(1.05); }
-    .sync-pill.drift {
-      border-color: var(--reset-border);
-      background: var(--reset-tint);
-      color: var(--reset);
-    }
-    .sync-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    /* 1-Page Landscape Printable Desk Cheat Sheet */
-    @media print {
-      @page { size: landscape; margin: 8mm; }
-      #ms-homebar, .topbar, .journey-strip, .diff-banner, .scrim, .drawer, .footer-bar { display: none !important; }
-      body { background: #FFFFFF !important; color: #111111 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .page { max-width: none !important; padding: 0 !important; gap: 10px !important; }
-      .hero-panel, .detour-col, .foundation-card { box-shadow: none !important; break-inside: avoid; }
-      .entry-strip { padding: 5px 10px !important; }
-      .spine-body { padding: 10px 12px !important; }
-      .spine-header { margin-bottom: 8px !important; }
-      .section-eyebrow h2, .tier-header h2 { font-size: 1.15rem !important; }
-      .phase-box { padding: 8px !important; gap: 6px !important; }
-      .spine-card { padding: 6px 7px !important; gap: 3px !important; }
-      .card-cmd, .calm-cmd { font-size: 0.7rem !important; }
-      .card-desc, .calm-desc { font-size: 0.64rem !important; line-height: 1.25 !important; }
-      .card-foot { display: none !important; }
-      .detour-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
-      .detour-col { padding: 8px 10px !important; gap: 6px !important; }
-      .calm-list { gap: 4px !important; }
-      .calm-card { padding: 5px 7px !important; }
-      .foundation-grid { grid-template-columns: 1.35fr 1fr !important; gap: 10px !important; }
-      .foundation-card { padding: 8px 10px !important; gap: 6px !important; }
-      .tier-header { margin-bottom: 6px !important; }
-      .h-rule { font-size: 0.68rem !important; }
-    }
-  </style>
-</head>
+<script src="assets/kit.js"></script><link rel="stylesheet" href="assets/kit.css"><style>*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:var(--font-sans)}main{width:min(1380px,94%);margin:auto}h1,h2,p,figure{margin:0}h1,h2{font-family:var(--font-serif);font-weight:400}h1{font-size:clamp(48px,5.8vw,88px);letter-spacing:-.045em;line-height:1}h1 em{color:var(--spine)}.intro{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:36px 0 23px}.intro p{color:var(--ink-2);margin-top:10px}.provenance{font-size:13px;line-height:1.8;color:var(--ink-2)}.provenance img{width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:7px}.provenance strong{color:var(--ink)}.provenance p{margin:2px 0}.map{border-block:1px solid var(--hairline-strong);background:var(--surface-code)}.maphead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid var(--hairline)}.maphead h2{font-size:28px}.maphead select,input{border:1px solid var(--hairline-strong);border-radius:5px;background:var(--surface);color:var(--ink);font:inherit;min-height:40px;padding:0 8px}.maphead label{font-size:13px;color:var(--ink-2)}.kit-tools input{width:112px;font-size:13px}.kit-tools .kit-segment button{font-size:12px}.route text{pointer-events:none}.route .phase{font:400 32px var(--font-serif);fill:var(--ink)}.route .caption{font:500 13px var(--font-sans);fill:var(--ink-2)}.route .section{font:400 23px var(--font-serif);fill:var(--ink)}.route .command{font:500 13px var(--font-mono);fill:var(--ink)}.route .station:hover .command,.route .station:focus .command{text-decoration:underline}.route .station:focus-visible{outline:none}.station:focus-visible .kit-node{stroke-width:5}.route .step{font:600 11px var(--font-mono);fill:var(--spine)}.route .cutlabel{fill:var(--reset);font:600 13px var(--font-mono)}.track{stroke-width:4}.station .hit{fill:transparent}.route .station .kit-node{stroke:var(--lane,var(--spine))}.route .is-selected .kit-node{fill:var(--lane,var(--spine))}.route .is-dim,.route .faded{opacity:.22}.route .branch{stroke:var(--lane);stroke-width:1.8}.route .diff-new .kit-node{stroke:var(--diff-new);fill:var(--diff-new-bg);stroke-width:4}.route .diff-updated .kit-node{stroke:var(--diff-upd);fill:var(--diff-upd-bg);stroke-width:4}.journey{padding:12px 20px;border-top:1px solid var(--hairline);line-height:1.55}.route .disk{fill:var(--surface-recessed)}.resources{margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;align-items:start}.resources summary{min-height:44px}.content{padding:14px;line-height:1.55;overflow-wrap:anywhere}.content>*+*{margin-top:14px}.kit-shot{max-width:780px}.drawer{margin:0 0 0 auto;width:min(480px,100%);max-width:100%;height:100dvh;max-height:100dvh;padding:28px;background:var(--surface-code);color:var(--ink);border:0;border-left:1px solid var(--hairline-strong);box-shadow:var(--shadow-drawer);overflow:auto}.drawer::backdrop{background:color-mix(in srgb,var(--ink) 38%,transparent)}.drawer .top{display:flex;justify-content:space-between;align-items:center;color:var(--ink-2);gap:16px;font-size:13px}.drawer h2{font:500 clamp(21px,2vw,28px) var(--font-mono);overflow-wrap:anywhere;margin:24px 0 8px;color:var(--spine)}.drawer section{border-top:1px solid var(--hairline);margin-top:20px;padding-top:14px}.drawer h3{margin:0 0 6px;font-size:14px}.drawer p{font-size:15px;line-height:1.55}.jumps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.meter{display:block;width:min(100%,450px);height:auto}.install code{display:block;overflow-wrap:anywhere;margin:8px 0}button,select,summary{cursor:pointer}.kit-toggle{margin:0}#sync{min-height:40px}.route .retired{fill:var(--diff-rem);font:12px var(--font-mono);text-decoration:line-through}.route .statusmark{fill:var(--ink);font:600 11px var(--font-mono)}.kit-tools .mobile-tools{display:none}
+@media(max-width:1120px){.kit-tools .wide-tools{display:none}.kit-tools .mobile-tools{display:block}.intro{align-items:start;flex-direction:column;gap:12px}.provenance p{display:inline}.provenance{width:100%}}
+@media(max-width:800px){.route[data-layout="wide"]{display:none}.route[data-layout="phone"]{display:block;max-width:480px;margin:auto}.resources{grid-template-columns:1fr}.intro{padding:24px 0 18px}.intro p{font-size:14px}.provenance p{display:block}.maphead{padding:8px;flex-wrap:wrap}.maphead h2{font-size:24px}.maphead select{max-width:156px}.kit-header .kit-brand span{display:none}.kit-header .kit-btn,.kit-menu,.kit-tool-menu summary{min-height:40px}.kit-shot-mark{min-width:40px;min-height:40px}}
+@page{size:landscape;margin:8mm}@media print{#ms-homebar,.kit-header,.resources,.kit-pager,.provenance,.maphead,.journey,.drawer{display:none!important}main{width:100%}.intro{padding:0 0 7px}.intro h1{font-size:30px}.intro p{font-size:11px}.map{border:0}.route[data-layout="wide"]{display:block!important;width:100%;max-height:165mm}.route[data-layout="phone"]{display:none!important}.route .is-dim,.route .faded{opacity:1}}
+.wide-tools{display:flex}.kit-tools .kit-segment button{min-height:40px}
+@media(max-width:800px){.kit-tools #search{width:75px}.kit-header{gap:5px;flex-wrap:nowrap;padding-inline:8px}.kit-tools{gap:3px;flex-wrap:nowrap}.kit-tools .kit-btn,.kit-tools .kit-tool-menu summary{padding-inline:6px}.provenance{font-size:12px}.maphead label{white-space:nowrap}}
+.meter-wrap{position:relative;width:min(100%,450px)}#meterLimit{position:absolute;right:6%;top:7%;font:500 14px var(--font-mono);color:var(--spine)}
+.route .faded .is-dim{opacity:1}.drawer .top span::first-letter{text-transform:uppercase}@media(max-width:800px){.drawer .kit-btn,.install .kit-btn{min-height:40px}}
+.provenance .release-row {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#repoStats time {white-space:nowrap}
+.maphead.finder {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(245px,.8fr);align-items:center;gap:24px;padding:16px 22px}
+.finder h2 {font-size:30px;line-height:1.1;margin-bottom:9px}
+.trace-groups {display:grid;gap:6px}
+.trace-row,.trace-choices {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.trace-row>span {font:500 12px var(--font-sans);color:var(--ink-2);width:101px}
+.trace-choices button {font:500 13px var(--font-sans);border:0;border-bottom:1px solid var(--hairline-strong);color:var(--ink);background:transparent;padding:6px 4px}
+.trace-choices button:hover,.trace-choices [aria-pressed=true]{color:var(--spine);border-color:var(--spine);background:var(--spine-tint)}
+.finder .journey {border:0;padding:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.journey > strong {display:block;font-size:15px;color:var(--ink);margin-bottom:3px}
+.fork {position:relative;display:grid;padding-left:47px}
+.fork svg {position:absolute;left:0;top:0;height:100%;width:49px;pointer-events:none}
+.fork a {display:flex;gap:9px;align-items:center;min-height:40px;color:var(--spine);font-size:13px;text-decoration:none;padding-left:8px}
+.fork a:hover .landing,.fork a:focus-visible .landing{text-decoration:underline}
+.fork .purpose {color:var(--ink);font-weight:600}
+.finder select {display:none}
+@media(min-width:801px) and (max-width:1180px){.maphead.finder{grid-template-columns:1fr 1fr;gap:12px}.picker{grid-column:1 / -1}.trace-groups{grid-template-columns:1fr 1fr}.trace-row>span{width:auto}}
+@media(max-width:800px){
+ .maphead.finder{grid-template-columns:1fr;gap:6px;padding:10px 12px}.trace-groups{display:none}.finder select{display:block;max-width:45%;min-width:0;font-size:13px}
+ .picker{display:flex;justify-content:space-between;gap:6px;align-items:center}.finder h2{font-size:24px;margin:0}.finder .journey{font-size:13px}.journey > strong{display:inline;margin-right:4px}.fork{margin-left:4px}.fork .purpose{min-width:105px}
+}
+.trace-row>span {width:112px;white-space:nowrap}
+[data-test="scenario-note"] {color:var(--ink);margin:4px 0}
+.journey #trace-choices {margin:14px 0}
+.journey details summary {color:var(--spine);width:fit-content;cursor:pointer}
+.journey details[open] p {margin:4px 0}
+.entry-markers {pointer-events:none}
+.entry-tag {stroke:var(--spine);fill:var(--spine);stroke-width:1.4}
+.entry-tag.alternative {fill:var(--surface-code)}
+.entry-title {font:600 11px var(--font-mono);fill:var(--surface-code)}
+.entry-title.alternative {fill:var(--spine)}
+.entry-condition {font:500 12px var(--font-sans);fill:var(--ink)}
+.route .shaping-caption {font-size:12px}
+.route .foggy-optional {display:none}
+.route.foggy .foggy-optional {display:block}
+.route.foggy [data-skill="grill-with-docs"] .kit-node {fill:var(--surface);stroke-dasharray:3 2}
+.route.foggy .foggy-branch {stroke-dasharray:5 7}
+.route.foggy [data-edge="grill-with-docs to-spec"] {opacity:.22;stroke-dasharray:5 7}
+@media(max-width:800px){
+ .journey details summary {min-height:40px;align-content:center}
+ .finder:has([data-test="scenario-note"]) {gap:2px;padding-block:7px}
+}
+.fork .phone-rails {display:none}
+@media(max-width:800px){
+ .finder:has([data-test="scenario-note"]) .journey {position:relative;padding-top:3px}
+ .finder:has([data-test="scenario-note"]) .journey > strong {display:flex;align-items:center;min-height:40px;padding-right:86px;margin:0}
+ .journey:has([data-test="scenario-note"]) details summary {position:absolute;right:0;top:3px}
+ .finder:has([data-test="scenario-note"]) .fork {display:block;margin:2px 0 0;padding:25px 0 0}
+ .finder:has([data-test="scenario-note"]) .fork svg {display:none}
+ .finder:has([data-test="scenario-note"]) .fork .phone-rails {display:block;width:100%;height:25px}
+ .finder:has([data-test="scenario-note"]) #forward-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .finder:has([data-test="scenario-note"]) .fork a {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:3px;padding:4px 2px;font-size:12px}
+ .finder:has([data-test="scenario-note"]) .fork .purpose {min-width:0}
+}
+.route .rejoin-tag {font:600 11px var(--font-mono);fill:var(--lane,var(--spine))}
+.route .shortcut {stroke-width:2;stroke-dasharray:5 6}
+.route .shortcut-label {font:500 12px var(--font-mono);fill:var(--spine)}
+@media(min-width:801px){
+ .finder:has(#trace-choices){grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}
+ .finder:has(#trace-choices) .picker{grid-area:1/1}
+ .finder:has(#trace-choices) .journey{grid-area:1/2/3/3}
+ .finder:has(#trace-choices) .fork{grid-area:2/1}
+}
+</style></head>
 <body><nav id="ms-homebar" class="ms-homebar" aria-label="All sites"><a href="https://mastery-sites.stenguye.workers.dev/">All sites</a></nav>
 <style>#ms-homebar{height:auto;min-height:0;max-height:none;width:auto;max-width:none;overflow:visible;margin:0;border:0;align-self:auto;flex:none;float:none;transition:none;position:sticky;top:0;z-index:2147483647;display:block;padding:8px 14px;background:#111827;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid #1f2937}#ms-homebar a{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:#93c5fd;text-decoration:none}#ms-homebar a:hover{text-decoration:underline;color:#bfdbfe}</style>
+<header class="kit-header" data-kit="site-header">
+  <a class="kit-brand" href="index.html"><img src="assets/img/matt-pocock.jpg" width="36" height="36" alt="Matt Pocock"><span>Skills <em>Atlas</em></span></a>
+  <button class="kit-menu" type="button" aria-expanded="false" aria-controls="kit-site-nav">Pages</button>
+  <nav class="kit-nav" id="kit-site-nav" data-kit="site-nav" aria-label="Site">
+    <div class="kit-nav-group" data-nav-group="understand"><span class="kit-nav-label">Understand</span><a href="index.html">Atlas</a><a href="paths.html">Paths</a></div>
+    <div class="kit-nav-group" data-nav-group="watch"><span class="kit-nav-label">Watch</span><a href="pomodoro.html">Pomodoro</a><a href="legacy.html">Legacy</a></div>
+    <div class="kit-nav-group" data-nav-group="do"><span class="kit-nav-label">Do</span><a href="drills.html">Drills</a><a href="craft.html">Craft Lab</a><a href="composer.html">Composer</a></div>
+  </nav>
+  <div class="kit-tools" data-kit="page-tools"><div class="wide-tools" style="align-items:center;gap:4px"><div class="kit-segment" role="group" aria-label="Map view"><button data-view="full">Full map</button><button data-view="happy">Happy path</button></div><button class="kit-btn" data-test="print">Print</button></div><input id="search" data-test="search" type="search" aria-label="Find a skill" placeholder="Find…"><details class="kit-tool-menu mobile-tools"><summary>Tools</summary><div><div class="kit-segment" role="group" aria-label="Map view"><button data-view="full">Full map</button><button data-view="happy">Happy path</button></div><button class="kit-btn" data-test="print">Print</button></div></details><button class="kit-btn" type="button" data-test="theme">Obsidian</button></div>
+</header>
+<main>
+<div class="intro"><div><h1>Plan together. <em>Build fresh.</em></h1><p>Keep one chat through planning. Start a fresh one with the ticket.</p></div>
+<div class="provenance"><img src="assets/img/matt-pocock.jpg" alt=""><strong>Matt Pocock</strong> / <a class="kit-source" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">skills</a>
+<p id="repoStats"></p><div class="release-row"><button class="kit-btn" id="sync" data-test="sync">Checking sync…</button> <span id="release"></span></div></div></div>
+<figure class="map"><figcaption class="maphead finder">
+  <div class="picker"><h2 id="finder-question">What is happening?</h2>
+    <div class="trace-groups" role="group" aria-labelledby="finder-question"></div>
+    <select id="trace" aria-labelledby="finder-question"><option value="">Choose a journey</option></select>
+  </div>
+  <div class="journey" aria-live="polite"></div>
+  <nav class="fork" aria-label="Ways forward"><svg viewBox="0 0 49 120" preserveAspectRatio="none" aria-hidden="true"><path class="kit-edge" d="M1 60H12Q18 60 22 50L30 28Q33 20 39 20H44 M12 60H44 M12 60Q18 60 22 70L30 92Q33 100 39 100H44"/><g class="kit-node"><circle cx="44" cy="20" r="3.5"/><circle cx="44" cy="60" r="3.5"/><circle cx="44" cy="100" r="3.5"/></g></svg><svg class="phone-rails" viewBox="0 0 300 25" preserveAspectRatio="none" aria-hidden="true"><path class="kit-edge" d="M150 1v20m0-20q0 7-9 7H59q-9 0-9 10v3m100-20q0 7 9 7h82q9 0 9 10v3"/><g class="kit-node"><circle cx="50" cy="21" r="3"/><circle cx="150" cy="21" r="3"/><circle cx="250" cy="21" r="3"/></g></svg><div id="forward-links" data-group="Three ways forward"></div></nav>
+</figcaption>
+<svg class="route" data-diagram="workflow-atlas" data-layout="wide" viewBox="0 0 1250 650" role="img" aria-label="Plan, clear the chat, and build from tickets. Select a station for its skill."></svg>
+<svg class="route" data-diagram="workflow-atlas" data-layout="phone" viewBox="0 0 360 1700" role="img" aria-label="Vertical route from planning through a fresh build, with detours and supporting skills."></svg>
+</figure>
+<div class="resources" data-group="Field notes">
+<details class="kit-toggle" data-key="hygiene"><summary>Context window hygiene</summary><div class="content"><ol data-group="Three habits"><li><strong>Plan unbroken.</strong> Keep <code>/grill-with-docs → /to-spec → /to-tickets</code> in one window.</li><li><strong>Build.</strong> <span id="build-rule"></span></li><li><strong>Long chat? Decide at a stopping point.</strong> First that fits: carry on, <code>/clear</code>, <code>/handoff</code>, a subagent, <code>/compact</code>.</li></ol>
+<div id="hygiene-choices"></div><div class="meter-wrap"><span id="meterLimit"></span><svg class="meter" viewBox="0 0 355 78" role="img" aria-label="Context meter with the upstream smart zone"><path d="M10 47H330" stroke="var(--spine)" stroke-width="8"/><path d="M330 31V59" class="kit-cut"/><text x="10" y="25" class="kit-caption">Fresh window</text><text x="10" y="73" class="kit-caption">Model still reasons sharply</text></svg></div><p id="threshold"></p>
+<details class="kit-toggle" data-kit="unverified-note" data-key="claims"><summary>Unverified figures from the original Atlas</summary><div class="content">The release comparison counted <span data-fig="unverified">25 skills</span> on the Aug 15 map and <span data-fig="unverified">11 skills</span> with glossary renames. The original /wait-what label was “<span data-fig="unverified">3-line brake</span>”.</div></details></div></details>
+<details class="kit-toggle" data-key="diff"><summary>What changed in v1.3</summary><div class="content"><p>Changes since the Aug 15 map</p><ul data-group="Release changes"><li>New (+): <code>/implement-spec</code> for parallel worktrees, <code>/pr</code> for reviewable pull requests and <code>/retro</code> for session audits.</li><li>Removed (−): <code>/resolving-merge-conflicts</code>. Conflicts are handled inline as of v1.3.0.</li><li>Updated (•): CONTEXT.md became GLOSSARY.md or GLOSSARY-MAP.md across the skills. Subagents start fresh. /ask-matt reads live SKILL.md.</li><li>Experimental: /chief-of-staff pursues a long-running goal in one session, using subagents and a commit-cited wiki (in in-progress/).</li></ul><figure class="kit-shot">
+  <div class="kit-shot-frame">
+    <a href="assets/img/github-release.webp" aria-label="Open full-size release notes screenshot"><img src="assets/img/github-release.webp" width="1228" height="262" alt="GitHub release title, tag, commit and first patch note."></a>
+    <button type="button" class="kit-shot-mark" style="--x:20%; --y:19%" data-tip="The title and Latest badge identify v1.3.2." aria-label="Mark 1">1</button>
+    <button type="button" class="kit-shot-mark" style="--x:66%; --y:39%" data-tip="The tag points to commit d1478fc." aria-label="Mark 2">2</button>
+    <button type="button" class="kit-shot-mark" style="--x:37%; --y:91%" data-tip="The first patch makes ask-matt read the skill file before advising." aria-label="Mark 3">3</button>
+  </div>
+  <figcaption><a class="kit-source" href="https://github.com/mattpocock/skills/releases/tag/v1.3.2" target="_blank" rel="noopener">Release notes on GitHub</a>
+    <ol data-group="marks">
+      <li>The title and Latest badge identify v1.3.2.</li>
+      <li>The tag points to commit d1478fc.</li>
+      <li>The first patch makes ask-matt read the skill file before advising.</li>
+    </ol>
+  </figcaption>
+</figure></div></details>
+<details class="kit-toggle" data-key="sources"><summary>Where this comes from</summary><div class="content"><p id="asof"></p><figure class="kit-shot">
+  <div class="kit-shot-frame">
+    <a href="assets/img/github-repo.webp" aria-label="Open full-size repository screenshot"><img src="assets/img/github-repo.webp" width="1220" height="550" alt="Repository file list and About sidebar on GitHub."></a>
+    <button type="button" class="kit-shot-mark" style="--x:11%; --y:89%" data-tip="The skills/ folder holds the skill definitions." aria-label="Mark 1">1</button>
+    <button type="button" class="kit-shot-mark" style="--x:89%; --y:61%" data-tip="The About sidebar shows the rounded star count." aria-label="Mark 2">2</button>
+    <button type="button" class="kit-shot-mark" style="--x:90%; --y:93%" data-tip="Releases links to the latest tagged version." aria-label="Mark 3">3</button>
+  </div>
+  <figcaption><a class="kit-source" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Repository on GitHub</a>
+    <ol data-group="marks">
+      <li>The skills/ folder holds the skill definitions.</li>
+      <li>The About sidebar shows the rounded star count.</li>
+      <li>Releases links to the latest tagged version.</li>
+    </ol>
+  </figcaption>
+</figure></div></details>
+<details class="kit-toggle" data-key="install"><summary>Install &amp; in-progress skill</summary><div class="content install"><div><code>npx skills@latest add mattpocock/skills</code><button class="kit-btn" data-copy>Copy</button></div><div><code>claude plugin install mattpocock-skills@claude-plugins-official</code><button class="kit-btn" data-copy>Copy</button></div><button class="kit-btn" data-open="chief-of-staff">/chief-of-staff</button></div></details></div>
+<nav class="kit-pager" data-kit="pager" aria-label="Previous and next page">
+  <a rel="next" href="paths.html">Paths</a>
+</nav></main><dialog class="drawer" data-test="drawer" aria-labelledby="drawerTitle"><div class="top"><span id="kicker"></span><button class="kit-btn" id="close">Close</button></div><h2 id="drawerTitle"></h2><div id="drawerContent"></div></dialog>
 
-  <!-- COMPACT SINGLE-ROW HEADER -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <h1>Matt Pocock’s <em>Skills</em></h1>
-        <button id="syncPill" class="sync-pill" type="button" title="Inspect live sync status against github.com/mattpocock/skills">
-          <span class="sync-dot"></span><span id="syncPillText">v1.3.2 · 27/27 Synced</span>
-        </button>
-      </div>
-      <div class="controls">
-        <div class="segmented" role="group" aria-label="View density">
-          <button id="viewFull" class="seg-btn active" type="button">Full Map</button>
-          <button id="viewHappy" class="seg-btn" type="button">Happy Path</button>
-        </div>
-        <div class="search-box">
-          <span class="s-ico">⌕</span>
-          <input id="searchInput" type="text" placeholder="Filter skills..." aria-label="Filter skills" />
-          <span class="s-kbd">/</span>
-        </div>
-        <button id="diffBtn" class="ctrl-btn" type="button" title="Highlight additions, renames, and removals since Aug 15">
-          v1.3 Diff
-        </button>
-        <a class="ctrl-btn" href="paths.html" style="text-decoration:none;">Paths</a>
-        <a class="ctrl-btn" href="pomodoro.html" style="text-decoration:none;">Pomodoro</a>
-        <a class="ctrl-btn" href="legacy.html" style="text-decoration:none;">Legacy</a>
-        <a class="ctrl-btn" href="drills.html" style="text-decoration:none;">Drills</a>
-        <a class="ctrl-btn" href="composer.html" style="text-decoration:none;">Composer</a>
-        <a class="ctrl-btn" href="craft.html" style="text-decoration:none;">Craft Lab</a>
-        <button class="ctrl-btn" type="button" onclick="window.print()" title="Print 1-page landscape desk sheet">Print</button>
-        <button id="themeBtn" class="ctrl-btn" type="button" title="Toggle Paper / Obsidian theme">
-          <span id="themeText">Obsidian</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="page">
-    <!-- OPTIONAL v1.3 DIFF SUMMARY -->
-    <section class="diff-banner" id="diffBanner" aria-label="Changes since August 15 map">
-      <div class="diff-banner-head">
-        <strong>What changed from the Aug 15 map (25) to v1.3.2 (27 core)</strong>
-        <span>+3 graduated · −1 removed · 11 doc renames</span>
-      </div>
-      <div class="diff-items">
-        <div class="diff-pill">
-          <b style="color:var(--diff-new)">+3 New Core Skills</b>
-          <code>/implement-spec</code> (parallel git worktree subagents), <code>/pr</code> (reviewable PRs), and <code>/retro</code> (session audits).
-        </div>
-        <div class="diff-pill">
-          <b style="color:var(--diff-rem)">−1 Retired</b>
-          <code>/resolving-merge-conflicts</code> removed in v1.3.0; conflict resolution is now handled natively inline.
-        </div>
-        <div class="diff-pill">
-          <b style="color:var(--diff-upd)">CONTEXT.md → GLOSSARY.md</b>
-          Renamed across 11 skills (<code>GLOSSARY.md</code> &amp; <code>GLOSSARY-MAP.md</code>). Subagents enforce fresh contexts; <code>/ask-matt</code> reads live <code>SKILL.md</code>.
-        </div>
-        <div class="diff-pill">
-          <b style="color:var(--dot-shaping)">Experimental Track</b>
-          <code>/chief-of-staff</code> evolves in <code>in-progress/</code> with a commit-cited LLM wiki for multi-session coordination.
-        </div>
-      </div>
-    </section>
-
-    <!-- TIER 1: HAPPY PATH HERO (ABOVE THE FOLD) -->
-    <section class="hero-panel" aria-label="The Happy Path">
-      <!-- Pre-step Entry Rail -->
-      <div class="entry-strip">
-        <div class="entry-group">
-          <span class="entry-prompt">Before you start:</span>
-          <span data-slot="entry-setup"></span>
-          <span data-slot="entry-router"></span>
-        </div>
-        <span class="entry-prompt">Click any skill for inputs, outputs &amp; copy</span>
-      </div>
-
-      <!-- Horizontal 2-Phase Spine -->
-      <div class="spine-body">
-        <div class="spine-header">
-          <div class="section-eyebrow">
-            <h2>The Happy Path</h2>
-            <span class="eyebrow-tag">Idea → Shipped</span>
-          </div>
-          <span class="spine-hint">Plan in one continuous thread, clear context, then build fresh.</span>
-        </div>
-
-        <div class="pipeline">
-          <!-- PHASE 1: PLAN -->
-          <div class="phase-box phase-plan">
-            <div class="phase-head">
-              <span class="phase-label">Phase I · Plan</span>
-              <span class="phase-rule">One unbroken context window</span>
-            </div>
-            <div class="steps-row">
-              <div data-slot="s-01" style="flex:1; display:flex;"></div>
-              <span class="step-arrow" aria-hidden="true">→</span>
-              <div data-slot="s-02" style="flex:1; display:flex;"></div>
-              <span class="step-arrow" aria-hidden="true">→</span>
-              <div data-slot="s-03" style="flex:1; display:flex;"></div>
-            </div>
-          </div>
-
-          <!-- CONTEXT RESET BARRIER -->
-          <div class="clear-barrier" title="Clear your chat window after tickets are created">
-            <div class="clear-line"></div>
-            <span class="clear-pill">✂ Clear Context</span>
-            <div class="clear-line"></div>
-          </div>
-
-          <!-- PHASE 2: BUILD & SHIP -->
-          <div class="phase-box phase-build">
-            <div class="phase-head">
-              <span class="phase-label">Phase II · Build &amp; Ship</span>
-              <span class="phase-rule">Fresh context window per ticket or worktree subagent</span>
-            </div>
-            <div class="steps-row">
-              <div class="fork-col">
-                <div data-slot="s-04a" style="display:flex;"></div>
-                <div class="fork-or">or full spec</div>
-                <div data-slot="s-04b" style="display:flex;"></div>
-              </div>
-              <span class="step-arrow" aria-hidden="true">→</span>
-              <div data-slot="s-05" style="flex:1; display:flex;"></div>
-              <span class="step-arrow" aria-hidden="true">→</span>
-              <div data-slot="s-06" style="flex:1; display:flex;"></div>
-              <span class="step-arrow" aria-hidden="true">→</span>
-              <div data-slot="s-07" style="flex:1; display:flex;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Calm Interactive Journey Strip -->
-      <div class="journey-strip">
-        <div class="journey-row">
-          <span class="journey-label">Trace:</span>
-          <div id="journeyChips" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
-        </div>
-        <div class="journey-detail" id="journeyDetail">
-          <div>
-            <div class="journey-path" id="journeyPath"></div>
-            <div id="journeyNote"></div>
-          </div>
-          <button id="clearJourney" class="ctrl-btn" type="button" style="padding:4px 10px; font-size:0.74rem;">Clear</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TIER 2: NON-HAPPY PATHS (ORGANIZED BY INTENT) -->
-    <section class="secondary-section" aria-label="Non-Happy Paths">
-      <div class="tier-header">
-        <h2>When Things Aren’t Straightforward</h2>
-        <p>Non-happy-path detours, upkeep on-ramps, and recovery helpers — grouped by what’s happening right now.</p>
-      </div>
-
-      <div class="detour-grid">
-        <!-- Col A: Shaping -->
-        <div class="detour-col">
-          <div class="col-head">
-            <div>
-              <div class="col-title"><span class="dot" style="background:var(--dot-shaping)"></span>Idea Is Too Big or Foggy</div>
-              <div class="col-sub">Branch after <code>01</code> when talking isn’t enough.</div>
-            </div>
-            <span class="plug-tag">↩ back to 02</span>
-          </div>
-          <div class="calm-list" data-slot="shaping"></div>
-        </div>
-
-        <!-- Col B: Upkeep -->
-        <div class="detour-col">
-          <div class="col-head">
-            <div>
-              <div class="col-title"><span class="dot" style="background:var(--dot-upkeep)"></span>Work Comes In or Breaks</div>
-              <div class="col-sub">External issues, nasty bugs, debt &amp; manual setup.</div>
-            </div>
-            <span class="plug-tag">↳ joins 04</span>
-          </div>
-          <div class="calm-list" data-slot="upkeep"></div>
-        </div>
-
-        <!-- Col C: Helpers & Recovery -->
-        <div class="detour-col">
-          <div class="col-head">
-            <div>
-              <div class="col-title"><span class="dot" style="background:var(--dot-helpers)"></span>Recovery &amp; Anytime Helpers</div>
-              <div class="col-sub">No fixed sequence — invoke whenever useful.</div>
-            </div>
-            <span class="plug-tag">anytime</span>
-          </div>
-          <div class="calm-list" data-slot="helpers"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TIER 3: REFERENCE BEDROCK & CONTEXT HYGIENE -->
-    <section class="foundation-grid" aria-label="Reference bedrock and context hygiene">
-      <div class="foundation-card secondary-section">
-        <div>
-          <div class="col-head" style="border-bottom:none; padding-bottom:0; margin-bottom:10px;">
-            <div>
-              <div class="col-title"><span class="dot" style="background:var(--dot-ref)"></span>Reference Bedrock — Underneath Everything</div>
-              <div class="col-sub">4 model-invoked disciplines that power the workflow automatically. You can also call <code>/tdd</code> directly.</div>
-            </div>
-          </div>
-          <div class="bedrock-list" data-slot="reference"></div>
-        </div>
-      </div>
-
-      <div class="foundation-card">
-        <div>
-          <div class="col-head" style="border-bottom:none; padding-bottom:0; margin-bottom:12px;">
-            <div>
-              <div class="col-title"><span class="dot" style="background:var(--reset)"></span>Context Window Hygiene</div>
-              <div class="col-sub">The three habits that keep agent quality sharp.</div>
-            </div>
-          </div>
-          <div class="hygiene-rules">
-            <div class="h-rule">
-              <span class="h-num">1</span>
-              <div><strong>Plan unbroken:</strong> Keep <code>/grill-with-docs → /to-spec → /to-tickets</code> in one window.</div>
-            </div>
-            <div class="h-rule">
-              <span class="h-num">2</span>
-              <div><strong>Build fresh:</strong> Start each <code>/implement</code> clean (<code>/implement-spec</code> isolates subagents automatically).</div>
-            </div>
-            <div class="h-rule">
-              <span class="h-num">3</span>
-              <div><strong>Clear, don’t compact:</strong> Past ~100–125k tokens, run <code>/handoff</code> and open a fresh session.</div>
-            </div>
-          </div>
-        </div>
-        <div class="meter-wrap">
-          <div class="meter-labels">
-            <span>0k · Fresh</span>
-            <span>60k · Peak</span>
-            <span style="color:var(--reset); font-weight:600;">100–125k · /handoff + clear</span>
-          </div>
-          <div class="meter-bar" role="img" aria-label="Context window health meter"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- QUIET FOOTER + BETA SKILL -->
-    <footer class="footer-bar">
-      <div>
-        Install: <code>npx skills@latest add mattpocock/skills</code> · <code>claude plugin install mattpocock-skills@claude-plugins-official</code>
-      </div>
-      <div data-slot="beta"></div>
-    </footer>
-  </main>
-
-  <!-- FIELD CARD INSPECTOR DRAWER -->
-  <div class="scrim" id="scrim"></div>
-  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Skill inspector">
-    <div class="drawer-head">
-      <div>
-        <div class="drawer-kicker" id="dKicker">LANE</div>
-        <div class="drawer-title-row">
-          <span class="drawer-cmd" id="dCmd">/skill</span>
-          <button id="dCopy" class="ctrl-btn" type="button" style="padding:3px 8px; font-size:0.7rem;">Copy</button>
-        </div>
-      </div>
-      <button id="dClose" class="ctrl-btn" type="button" style="padding:4px 9px;" aria-label="Close">✕</button>
-    </div>
-    <div class="drawer-body" id="dBody"></div>
-  </aside>
-
-  <script>
+<script type="application/json" id="kit-deeplinks">
+[{"trace": "default", "href": "composer.html#situation=feature", "expect": "Shape a feature", "label": "Composer · feature"},
+{"trace": "default", "href": "pomodoro.html#step=1", "expect": "Interrogate the Pomodoro design", "label": "Pomodoro · step 2"},
+{"trace": "default", "href": "drills.html#card=3", "expect": "touch independent modules", "label": "Drills · card 3"},
+{"trace": "new-repo", "href": "composer.html#situation=setup", "expect": "Set up a repository", "label": "Composer · setup"},
+{"trace": "new-repo", "href": "pomodoro.html#step=0", "expect": "Wire up the repo once", "label": "Pomodoro · step 1"},
+{"trace": "new-repo", "href": "drills.html#card=5", "expect": "before scaffolding anything", "label": "Drills · card 5"},
+{"trace": "foggy", "href": "composer.html#situation=foggy", "expect": "Explore a big idea", "label": "Composer · foggy idea"},
+{"trace": "foggy", "href": "paths.html#play=e2e-foggy", "expect": "Foggy \"Team Study Rooms\" Feature", "label": "Paths · team rooms"},
+{"trace": "foggy", "href": "drills.html#card=7", "expect": "Too sprawling", "label": "Drills · card 7"},
+{"trace": "bug", "href": "composer.html#situation=bug", "expect": "Trace a stubborn bug", "label": "Composer · bug"},
+{"trace": "bug", "href": "legacy.html#step=2", "expect": "Fix, and a missing-seam note", "label": "Legacy · step 3"},
+{"trace": "bug", "href": "drills.html#card=4", "expect": "intermittent double-charge bug", "label": "Drills · card 4"},
+{"trace": "context", "href": "composer.html#situation=handoff", "expect": "Decide at a stopping point", "label": "Composer · long chat"},
+{"trace": "context", "href": "paths.html#path=context-full", "expect": "Wait for a stopping point", "label": "Paths · long chat"},
+{"trace": "context", "href": "drills.html#card=1", "expect": "just finished grilling", "label": "Drills · card 1"},
+{"trace": "stuck", "href": "index.html#skill=ask-matt", "expect": "Plain-English description of your goal or roadblock", "label": "Atlas · /ask-matt"},
+{"trace": "stuck", "href": "paths.html#path=totally-lost", "expect": "Not sure which skill (or sequence)", "label": "Paths · unsure where to start"},
+{"trace": "stuck", "href": "drills.html#card=16", "expect": "genuinely have no idea", "label": "Drills · card 16"},
+{"trace": "happy-parallel", "href": "composer.html#situation=feature", "expect": "Shape a feature", "label": "Composer · feature"},
+{"trace": "happy-parallel", "href": "pomodoro.html#step=5&track=parallel", "expect": "/implement-spec .scratch/pomodoro-timer/spec.md", "label": "Pomodoro · parallel build"},
+{"trace": "happy-parallel", "href": "drills.html#card=3", "expect": "touch independent modules", "label": "Drills · card 3"}]
+</script>
+<script type="application/json" id="kit-states">["#skill=tdd", "#skill=grill-with-docs", "#skill=implement-spec", "#trace=happy-parallel", "#trace=new-repo", "#trace=foggy", "#trace=bug", "#trace=context", "#trace=stuck", "#view=happy", "#diff=1", "#sync=1", "#hygiene=1", "#sources=1", "#install=1", "#q=tdd", "#hygiene=1&claims=1", "#skill=handoff", "#skill=chief-of-staff", "#skill=diagnosing-bugs", "#skill=ask-matt", "#trace=context&notes=1"]</script>
+<script>
     const SKILLS = [
       // Pre-step Entry Rail (2)
       {
         id: 'setup-matt-pocock-skills', cmd: '/setup-matt-pocock-skills', slot: 'entry-setup', kind: 'entry',
         entryPrompt: 'New repo?', entrySub: 'once per repo', dot: 'var(--dot-setup)', laneLabel: 'Setup · Once per Repo',
-        short: 'Configure issue tracker, triage labels & GLOSSARY.md → docs/agents/',
-        invocation: 'User-invoked', status: 'updated',
-        v13Note: 'Updated in v1.3: scaffolds GLOSSARY.md / GLOSSARY-MAP.md instead of CONTEXT.md.',
+        short: 'Records your issue tracker, triage labels and glossary layout in docs/agents/',
+        invocation: 'You start it', status: 'updated',
+        v13Note: 'Updated in v1.3: the glossary files are named GLOSSARY.md and GLOSSARY-MAP.md, not CONTEXT.md. Setup records where they will live. They are written later, as terms are settled.',
         what: 'Inspects your repo (git remotes, structure, monorepo markers) and interactively writes durable Markdown conventions so every downstream skill knows your issue tracker and domain docs layout.',
         when: 'Run once per repository before using the engineering spine.',
         inputs: 'Repo layout & tracker preference (GitHub, GitLab, local .scratch/, or custom prose)',
-        outputs: 'docs/agents/, GLOSSARY.md (or GLOSSARY-MAP.md), docs/adr/, updated AGENTS.md / CLAUDE.md',
+        outputs: 'docs/agents/ (issue tracker, triage labels, domain docs) and an Agent skills block in AGENTS.md or CLAUDE.md',
         context: 'Run once in a standalone session, then clear.',
         related: ['ask-matt', 'grill-with-docs', 'triage']
       },
@@ -1596,7 +196,7 @@ ingested: 2026-11-23T16:01:00-07:00
         id: 'ask-matt', cmd: '/ask-matt', slot: 'entry-router', kind: 'entry',
         entryPrompt: 'Lost?', entrySub: 'picks your skill', dot: 'var(--dot-router)', laneLabel: 'Router · Meta-Skill',
         short: 'Describe your situation → recommends the exact skill or sequence',
-        invocation: 'User-invoked', status: 'updated',
+        invocation: 'You start it', status: 'updated',
         v13Note: 'Updated in v1.3: reads each skill’s live SKILL.md before routing rather than relying on short summaries.',
         what: 'Acts as an intelligent map across all 27 skills. Rather than jumping straight into code, it reads your situation and prescribes the exact skill sequence and human decision checkpoints.',
         when: 'Anytime you’re unsure where to begin or which detour fits.',
@@ -1612,13 +212,13 @@ ingested: 2026-11-23T16:01:00-07:00
         laneLabel: 'Happy Path · Plan',
         short: 'Relentless design interview; updates GLOSSARY.md & ADRs live.',
         foot: 'GLOSSARY.md · ADRs',
-        invocation: 'User-invoked', status: 'updated',
-        v13Note: 'Updated in v1.3: maintains ubiquitous language in GLOSSARY.md (renamed from CONTEXT.md) alongside docs/adr/.',
+        invocation: 'You start it', status: 'updated',
+        v13Note: 'Updated in v1.3: keeps the shared vocabulary in GLOSSARY.md (renamed from CONTEXT.md) alongside docs/adr/.',
         what: 'Interrogates you down every branch of a design tree before writing code, checking assumptions against the codebase and recording settled terms and architectural choices on disk.',
-        when: 'First step for every feature or meaningful change inside a configured repo.',
+        when: 'First step for any idea when you are working in a project folder. No folder yet? Use /grill-me.',
         inputs: 'Feature idea, codebase, GLOSSARY.md, docs/adr/',
         outputs: 'Updated GLOSSARY.md, new ADRs, settled design decisions',
-        context: 'Starts the unbroken planning window (keep open through /to-spec and /to-tickets).',
+        context: 'Starts the planning chat. Small job: run /implement right here. Bigger: keep this chat open through /to-spec and /to-tickets.',
         related: ['grill-me', 'wayfinder', 'research', 'prototype', 'to-spec', 'domain-modeling', 'grilling']
       },
       {
@@ -1626,9 +226,9 @@ ingested: 2026-11-23T16:01:00-07:00
         laneLabel: 'Happy Path · Plan',
         short: 'Turns the grilled thread into a crisp written spec.',
         foot: 'Written spec',
-        invocation: 'User-invoked', status: 'stable',
+        invocation: 'You start it', status: 'stable',
         what: 'Distills all decisions, edge cases, and constraints from grilling (plus any shaping detours) into an unambiguous engineering specification.',
-        when: 'Immediately after /grill-with-docs, or after returning from /wayfinder, /research, or /prototype.',
+        when: 'After /grill-with-docs, when the build needs more than one chat. Also when a /wayfinder map is clear.',
         inputs: 'Grilled conversation + shaping outputs',
         outputs: 'Written engineering specification',
         context: 'Stay in the same unbroken context window as /grill-with-docs.',
@@ -1637,10 +237,10 @@ ingested: 2026-11-23T16:01:00-07:00
       {
         id: 'to-tickets', cmd: '/to-tickets', slot: 's-03', kind: 'spine', step: '03',
         laneLabel: 'Happy Path · Plan',
-        short: 'Slices spec into small tracer-bullet tickets with blockers.',
-        foot: 'Ticket DAG',
-        invocation: 'User-invoked', status: 'stable',
-        what: 'Breaks the spec into thin, vertical, independently verifiable tracer-bullet tickets with explicit dependency edges so execution can run sequentially or in parallel.',
+        short: 'Slices the spec into thin tickets you can demo, each naming what blocks it.',
+        foot: 'Ticket graph',
+        invocation: 'You start it', status: 'stable',
+        what: 'Breaks the spec into thin tickets. Each one cuts through every layer and can be demoed and checked on its own. Each names the tickets that block it, so the work can run one at a time or side by side.',
         when: 'Right after /to-spec is finalized.',
         inputs: 'Written spec + tracker config from docs/agents/',
         outputs: 'Dependency-ordered tickets in GitHub, GitLab, or local tracker',
@@ -1650,24 +250,24 @@ ingested: 2026-11-23T16:01:00-07:00
       {
         id: 'implement', cmd: '/implement', slot: 's-04a', kind: 'spine', step: '4A · Single',
         laneLabel: 'Happy Path · Build',
-        short: '1 ticket · fresh window · drives /tdd · ends with review.',
+        short: '1 ticket or small job · drives /tdd · ends with review.',
         foot: '',
-        invocation: 'User-invoked', status: 'stable',
+        invocation: 'You start it', status: 'stable',
         what: 'Builds a single ready ticket test-first using /tdd on your current branch, verifies acceptance criteria, and closes with a /code-review pass.',
-        when: 'When you want tight, single-slice control over a ticket or upkeep item.',
-        inputs: 'One ready ticket + clean context window',
+        when: 'One ticket at a time. Or straight after 01, when the whole job fits in one chat.',
+        inputs: 'One ready ticket, or the planning chat of a small job',
         outputs: 'Tested commits + review pass',
-        context: 'Always launch in a FRESH context window.',
+        context: 'From tickets: a fresh chat for each ticket, cleared in between. Small job: stay in the planning chat.',
         related: ['to-tickets', 'implement-spec', 'tdd', 'code-review', 'triage', 'diagnosing-bugs']
       },
       {
         id: 'implement-spec', cmd: '/implement-spec', slot: 's-04b', kind: 'spine', step: '4B · Parallel',
         laneLabel: 'Happy Path · Build',
-        short: 'Whole spec DAG via parallel worktree subagents.',
+        short: 'The whole spec: every ready ticket at once, each in its own worktree.',
         foot: '',
-        invocation: 'User-invoked · Orchestrator', status: 'new',
-        v13Note: 'NEW in v1.3: graduated from in-progress/. Reads spec tickets as a DAG, dispatches fresh-context subagents in isolated git worktrees for unblocked slices, merges branches, and verifies.',
-        what: 'Executes an entire multi-ticket spec in one coordinated run by dispatching fresh-context subagents in parallel git worktrees for every unblocked slice, then integrating and reviewing.',
+        invocation: 'You start it · Orchestrator', status: 'new',
+        v13Note: 'NEW in v1.3: graduated from in-progress/. Reads the tickets as a graph and builds every ready ticket at once, each in a fresh chat and its own git worktree. Then it merges them onto one branch and reviews it.',
+        what: 'Builds a whole multi-ticket spec in one run. Every ticket that is ready is built at once by its own subagent, each in its own worktree. The run then merges the work onto one branch and reviews it once.',
         when: 'When a spec is cleanly sliced into independent tickets and you want parallel velocity.',
         inputs: 'Spec + dependency-linked tickets from /to-tickets',
         outputs: 'Integrated feature branch with all tickets implemented & reviewed',
@@ -1677,93 +277,93 @@ ingested: 2026-11-23T16:01:00-07:00
       {
         id: 'code-review', cmd: '/code-review', slot: 's-05', kind: 'spine', step: '05',
         laneLabel: 'Happy Path · Verify',
-        short: 'Parallel multi-axis audit vs. spec & repo standards.',
-        foot: '↺ rework → 04 if dirty',
-        invocation: 'User- or skill-invoked', status: 'updated',
-        v13Note: 'Updated in v1.3: dispatches fresh-context review subagents across multiple axes (spec fidelity, architecture, smells).',
-        what: 'Reviews the full slice across parallel axes—checking spec compliance, architectural seams, and code smells. If findings appear, loop back to /implement before opening a PR.',
-        when: 'Automatically at the end of /implement, or manually across a full slice before /pr.',
+        short: 'Two reviews side by side: repo standards, and the spec.',
+        foot: 'fix cited findings once',
+        invocation: 'You or the agent', status: 'updated',
+        v13Note: 'Updated in v1.3: two fresh-context review subagents, one per axis. Standards: the repo’s written standards plus a fixed list of code smells. Spec: what the ticket or spec asked for.',
+        what: 'Reviews the change on two axes and reports them separately. Standards: does the code follow the repo’s written standards and avoid common code smells? Spec: does it do what the ticket or spec asked? Fix the findings that cite a rule or a line of the spec, then stop: do not keep re-running it until it comes back clean.',
+        when: 'Runs by itself at the end of /implement and /implement-spec. Type it yourself to review any branch or PR against a fixed point.',
         inputs: 'Branch diff, spec, coding standards',
-        outputs: 'Pass/rework findings',
+        outputs: 'Findings per axis, each with a citation',
         context: 'Uses fresh-context review subagents for unbiased signal.',
         related: ['implement', 'implement-spec', 'pr', 'codebase-design']
       },
       {
         id: 'pr', cmd: '/pr', slot: 's-06', kind: 'spine', step: '06 · Ship',
         laneLabel: 'Happy Path · Ship',
-        short: 'Bottom-up PR: proof, blast radius, risk & rollback.',
+        short: 'PR text: one small picture, before and after, merge danger.',
         foot: 'Ready to merge',
-        invocation: 'User-invoked', status: 'new',
-        v13Note: 'NEW in v1.3: graduated from in-progress/ to eliminate human review bottlenecks.',
-        what: 'Crafts high-signal pull request descriptions structured for fast human review—leading with concrete verification evidence, blast radius, migration risk, and rollback strategy.',
-        when: 'Once /code-review is clean and you are ready for human review.',
+        invocation: 'You or the agent', status: 'new',
+        v13Note: 'NEW in v1.3: graduated from in-progress/. The router now sends you to it when a pull request is written.',
+        what: 'Shapes the pull request text in three short parts. Summary: the smallest picture that shows the change, such as a tree, a diff sketch or a diagram. Evidence: before and after. Merge Danger: a one-way or two-way door, and the blast radius in one word.',
+        when: 'Whenever a pull request is written. The agent reaches for it on its own. You can also type it.',
         inputs: 'Clean branch diff, test output, spec context',
-        outputs: 'Evidence-first Pull Request description',
+        outputs: 'Pull request text: Summary, Evidence, Merge Danger',
         context: 'Final step on the feature branch.',
         related: ['code-review', 'retro']
       },
       {
         id: 'retro', cmd: '/retro', slot: 's-07', kind: 'spine', step: '07 · Optional', optional: true,
         laneLabel: 'Post-Ship Loop',
-        short: 'Audits session friction → upgrades AGENTS.md & lint rules.',
+        short: 'Looks back at the session → suggests checks, standards and pointers.',
         foot: 'Compounds repo quality',
-        invocation: 'User-invoked · Self-improvement', status: 'new',
-        v13Note: 'NEW in v1.3: graduated from in-progress/. Turns bumpy sessions into compounding repo guardrails.',
-        what: 'Reviews a completed session to spot wasted tokens, file-finding friction, and avoidable mistakes—then proposes concrete steering fixes (AGENTS.md updates, lint rules, helper scripts).',
+        invocation: 'You start it · Self-improvement', status: 'new',
+        v13Note: 'NEW in v1.3: graduated from in-progress/. Turns a bumpy session into checks and standards for the next one.',
+        what: 'Looks back over a session and suggests changes to the agent’s surroundings, not the code. A mistake a machine could catch becomes an automatic check: a lint rule, a pre-commit hook or a CI job. A judgement call becomes a coding standard that /code-review reads. AGENTS.md stays short, mostly pointers to other files. You decide what to adopt.',
         when: 'After shipping a feature or finishing a rocky session, before clearing context.',
         inputs: 'Session history + repo steering docs',
-        outputs: 'Proposed AGENTS.md, linter, or guardrail upgrades',
-        context: 'Run BEFORE clearing the session while friction is visible.',
+        outputs: 'Suggested checks, coding standards, pointers and tool fixes, worst first',
+        context: 'Run it in the chat it looks back on, before you clear. Already cleared? Point it at that session’s log.',
         related: ['pr', 'writing-for-agents', 'improve-codebase-architecture']
       },
 
       // Non-Happy Path Col A: Shaping Detours (3)
       {
         id: 'wayfinder', cmd: '/wayfinder', slot: 'shaping', kind: 'calm',
-        laneLabel: 'Shaping Detour · Returns to 02',
+        laneLabel: 'Shaping Detour · Then 02',
         short: 'Breaks sprawling, ambiguous goals into a map of decision tickets.',
-        invocation: 'User-invoked', status: 'updated',
+        invocation: 'You start it', status: 'updated',
         v13Note: 'Updated in v1.3: dispatches fresh-context subagents for exploration.',
         what: 'Carves oversized, foggy initiatives into an explicit map of decision tickets so unknowns are resolved methodically before committing to a spec.',
         when: 'When an idea is too big or cloudy for a single /grill-with-docs session.',
         inputs: 'High-level goal + codebase',
-        outputs: 'Map of decision tickets & milestones',
-        context: 'Standalone shaping session; bring settled choices back to /to-spec.',
+        outputs: 'Shared map of decision tickets on the issue tracker',
+        context: 'One decision ticket per chat, except research, which starts in the background as soon as the map is drawn. It makes decisions, not code. When the map is clear, go to 02 /to-spec.',
         related: ['grill-with-docs', 'research', 'prototype', 'to-spec']
       },
       {
         id: 'research', cmd: '/research', slot: 'shaping', kind: 'calm',
-        laneLabel: 'Shaping Detour · Returns to 02',
+        laneLabel: 'Shaping Detour · Feeds 01',
         short: 'Investigates primary sources (docs, RFCs, code) → cited Markdown brief.',
-        invocation: 'User-invoked · Delegated', status: 'stable',
+        invocation: 'You or the agent · Delegated', status: 'stable',
         what: 'Reads authoritative primary sources rather than guessing, traces every claim back to its origin, and writes a cited Markdown report directly into your repo.',
         when: 'When an external technical fact is blocking a design choice.',
         inputs: 'Focused technical question',
         outputs: 'Cited Markdown brief in repo',
-        context: 'Delegated so heavy reading doesn’t bloat your planning window.',
-        related: ['wayfinder', 'grill-with-docs', 'to-spec']
+        context: 'Runs in the background while you keep working. Take its file into 01 /grill-with-docs.',
+        related: ['wayfinder', 'grill-with-docs']
       },
       {
         id: 'prototype', cmd: '/prototype', slot: 'shaping', kind: 'calm',
-        laneLabel: 'Shaping Detour · Returns to 02',
-        short: 'Builds throwaway runnable HTML/UI to validate feel; bridge via /handoff.',
-        invocation: 'User-invoked', status: 'stable',
-        what: 'Rapidly scaffolds a disposable interactive prototype to test UX flows, layout ergonomics, or state toggles before investing in production code.',
+        laneLabel: 'Shaping Detour · Back to 01',
+        short: 'Throwaway code that answers one design question; /handoff out and back.',
+        invocation: 'You or the agent', status: 'stable',
+        what: 'Builds a small throwaway program to answer one design question: does this logic feel right, or what should this look like? The answer goes into the real code. The prototype itself is kept on its own prototype branch as a record.',
         when: 'When prose can’t settle a UI or interaction question—you need to click it live.',
         inputs: 'Design hypothesis or UX question',
-        outputs: 'Disposable runnable prototype + /handoff summary',
-        context: 'Isolated from production code; bridge conclusions back with /handoff.',
-        related: ['grill-with-docs', 'handoff', 'to-spec']
+        outputs: 'Runnable prototype, kept on a prototype branch, plus the answer',
+        context: 'Runs in its own fresh chat: /handoff out, /prototype, then /handoff back to the planning chat at 01.',
+        related: ['grill-with-docs', 'handoff']
       },
 
       // Non-Happy Path Col B: Upkeep & Debugging (4)
       {
         id: 'triage', cmd: '/triage', slot: 'upkeep', kind: 'calm',
-        laneLabel: 'Upkeep On-Ramp · Joins 04',
+        laneLabel: 'Upkeep On-Ramp · Then 04',
         short: 'Turns incoming bug reports & requests into ready-for-agent tickets.',
-        invocation: 'User-invoked', status: 'stable',
-        what: 'Walks external issues and PRs through a compact label state machine (needs-triage → needs-info / ready-for-agent / ready-for-human / wontfix) with human confirmation.',
-        when: 'Working through a backlog of user bug reports or team feature requests.',
+        invocation: 'You start it', status: 'stable',
+        what: 'Walks external issues and PRs through a fixed set of labels (needs-triage → needs-info / ready-for-agent / ready-for-human / wontfix), asking you to confirm each move.',
+        when: 'Working through bug reports and requests you did not write. Tickets from /to-tickets are ready already: do not triage them.',
         inputs: 'Raw issues + triage labels from docs/agents/',
         outputs: 'Structured, ready-for-agent tickets for /implement',
         context: 'Standalone upkeep session.',
@@ -1771,34 +371,34 @@ ingested: 2026-11-23T16:01:00-07:00
       },
       {
         id: 'diagnosing-bugs', cmd: '/diagnosing-bugs', slot: 'upkeep', kind: 'calm',
-        laneLabel: 'Upkeep On-Ramp · Joins 04',
-        short: 'Forces a red-repro command first → minimizes, fixes & regression-tests.',
-        invocation: 'User-invoked · 6-phase loop', status: 'stable',
+        laneLabel: 'Upkeep On-Ramp · Then 07',
+        short: 'First, one command that fails every time. Then it narrows the cause, fixes it and adds a test where there is a good place for one.',
+        invocation: 'You or the agent · 6-phase loop', status: 'stable',
         what: 'Prevents guesswork debugging: requires a single deterministic command that fails on the exact bug, then minimizes, hypothesizes, instruments, fixes, and locks in a regression test.',
         when: 'Tackling hard bugs, flaky failures, or performance regressions.',
         inputs: 'Bug report or failing symptom',
-        outputs: 'Verified fix + deterministic regression test',
-        context: 'Fresh focused session.',
-        related: ['triage', 'tdd', 'implement', 'codebase-design']
+        outputs: 'Verified fix, with a regression test or a note that there is no good place for one',
+        context: 'After the fix, run 07 /retro in the same chat and ask what would have prevented the bug.',
+        related: ['triage', 'retro', 'improve-codebase-architecture']
       },
       {
         id: 'improve-codebase-architecture', cmd: '/improve-codebase-architecture', slot: 'upkeep', kind: 'calm',
-        laneLabel: 'Upkeep On-Ramp · Joins 04',
-        short: 'Audits coupling & shallow modules → visual debt report & refactor plan.',
-        invocation: 'User-invoked', status: 'updated',
+        laneLabel: 'Upkeep On-Ramp · Feeds 01',
+        short: 'Finds shallow, tangled modules → visual report, then talks one through.',
+        invocation: 'You start it', status: 'updated',
         v13Note: 'Updated in v1.3: informed by GLOSSARY.md domain boundaries.',
         what: 'Evaluates module boundaries, coupling, and architectural seams against /codebase-design principles, surfacing high-leverage refactoring candidates.',
         when: 'Periodically during maintenance, or when features start feeling brittle to change.',
         inputs: 'Codebase + GLOSSARY.md + docs/adr/',
-        outputs: 'Architecture report & refactor tickets',
-        context: 'Standalone analysis session.',
-        related: ['codebase-design', 'retro', 'implement']
+        outputs: 'Visual HTML report of candidates, then one idea to take into 01 /grill-with-docs',
+        context: 'It writes no tickets. Pick a candidate, talk it through, then plan it like any idea at 01.',
+        related: ['codebase-design', 'grill-with-docs', 'diagnosing-bugs']
       },
       {
         id: 'wizard', cmd: '/wizard', slot: 'upkeep', kind: 'calm',
         laneLabel: 'Upkeep Utility',
         short: 'Turns human-only setup steps (keys, dashboards) into an interactive CLI script.',
-        invocation: 'User-invoked', status: 'stable',
+        invocation: 'You or the agent', status: 'stable',
         what: 'Generates an interactive terminal wizard walking a human through tasks agents cannot perform alone (OAuth consoles, CI secrets, manual migrations) and saving values cleanly to .env or secret stores.',
         when: 'Onboarding developers, configuring third-party credentials, or running manual A→B transitions.',
         inputs: 'Manual procedure or secret inventory',
@@ -1812,9 +412,9 @@ ingested: 2026-11-23T16:01:00-07:00
         id: 'grill-me', cmd: '/grill-me', slot: 'helpers', kind: 'calm',
         laneLabel: 'Anytime Helper · Swaps in for 01',
         short: 'No repo yet — same relentless interview, writes nothing to disk.',
-        invocation: 'User-invoked', status: 'stable',
-        what: 'Runs the full adversarial design-tree interview completely statelessly—no repository setup required and zero files written.',
-        when: 'Greenfield brainstorming or standing in for Step 01 before a repo exists.',
+        invocation: 'You start it', status: 'stable',
+        what: 'Runs the full relentless interview, one branch of the design at a time, and keeps nothing: no repository setup needed and no files written.',
+        when: 'Brainstorming a brand-new idea, or standing in for Step 01 before a repo exists.',
         inputs: 'Any rough idea, draft, or decision',
         outputs: 'Clarified decisions in conversation',
         context: 'Swaps in for /grill-with-docs when there is no repo.',
@@ -1822,21 +422,21 @@ ingested: 2026-11-23T16:01:00-07:00
       },
       {
         id: 'handoff', cmd: '/handoff', slot: 'helpers', kind: 'calm',
-        laneLabel: 'Recovery Helper · Context Reset',
-        short: 'Compresses active thread into a crisp handoff doc before clearing context.',
-        invocation: 'User-invoked', status: 'stable',
-        what: 'Distills settled decisions, tried dead ends, and exact next steps into a self-contained handoff document so a fresh context window or another agent picks up cleanly.',
-        when: 'Past ~100–125k tokens, ending a session, switching agents, or bridging /prototype to /to-spec.',
+        laneLabel: 'Recovery Helper · Work on the Move',
+        short: 'Writes a note file so work can move to another tool, folder or person.',
+        invocation: 'You start it', status: 'stable',
+        what: 'Writes a handoff note so a fresh agent can continue. It saves the note in the computer’s temp folder, names the skills the next agent should use, and points to specs and tickets instead of copying them.',
+        when: 'Only when the work is moving: to another tool, another folder, a colleague, or a side task you found in the middle of a step.',
         inputs: 'Active session history',
-        outputs: 'Self-contained handoff document',
-        context: 'Always run this BEFORE clearing context instead of auto-compacting.',
-        related: ['prototype', 'implement', 'retro']
+        outputs: 'Handoff note file in the temp folder',
+        context: 'It buys portability. Point the new chat at the note’s path. If nothing is moving, you do not need it.',
+        related: ['prototype', 'retro']
       },
       {
         id: 'wait-what', cmd: '/wait-what', slot: 'helpers', kind: 'calm',
         laneLabel: 'Recovery Helper · Clarity Brake',
         short: 'Agent got dense or confusing → plain English in your GLOSSARY.md terms.',
-        invocation: 'User-invoked · 3-line brake', status: 'updated',
+        invocation: 'You start it · 3-line brake', status: 'updated',
         v13Note: 'Updated in v1.3: explicitly re-pitches answers using your project’s GLOSSARY.md vocabulary.',
         what: 'An instant clarity reset. Stops the agent cold and forces a concise, plain-English restatement anchored in your domain glossary.',
         when: 'The exact moment an agent’s reply feels verbose, jargony, or off-track.',
@@ -1848,21 +448,21 @@ ingested: 2026-11-23T16:01:00-07:00
       {
         id: 'to-questionnaire', cmd: '/to-questionnaire', slot: 'helpers', kind: 'calm',
         laneLabel: 'Anytime Helper · Async',
-        short: 'Turns questions only a colleague/SME can answer into an async Markdown form.',
-        invocation: 'User-invoked', status: 'stable',
+        short: 'Turns questions only a colleague or expert can answer into a Markdown form they fill in when they can.',
+        invocation: 'You start it', status: 'stable',
         what: 'Interviews you about the recipient and exact decisions needed, then produces a clean Markdown questionnaire (to-questionnaire-<slug>.md) to send asynchronously.',
         when: 'Blocked on product, legal, or domain questions outside the codebase.',
         inputs: 'Open questions + recipient context',
         outputs: 'to-questionnaire-<slug>.md',
-        context: 'Anytime during grilling or shaping.',
-        related: ['grill-with-docs', 'wayfinder']
+        context: 'Anytime. The answers feed 01 /grill-with-docs or 02 /to-spec.',
+        related: ['grill-with-docs', 'to-spec']
       },
       {
         id: 'writing-for-agents', cmd: '/writing-for-agents', slot: 'helpers', kind: 'calm',
         laneLabel: 'Anytime Helper · Meta',
         short: 'Authors lean SKILL.md, AGENTS.md & prompts optimized for context load.',
-        invocation: 'User-invoked', status: 'stable',
-        what: 'Canonical playbook for writing agent-consumed documents. Cuts redundant fluff models already know to minimize Context Load and Cognitive Load.',
+        invocation: 'You or the agent', status: 'stable',
+        what: 'Canonical playbook for writing agent-consumed documents. Cuts what the model already knows, to keep the always-loaded text small (context load). The effort it asks of you (cognitive load) is not there to be cut: spend it where your judgement matters.',
         when: 'Creating custom skills, tightening AGENTS.md after /retro, or documenting repo rules.',
         inputs: 'Draft skill, AGENTS.md, or prompt',
         outputs: 'Lean, high-signal agent documentation',
@@ -1872,8 +472,8 @@ ingested: 2026-11-23T16:01:00-07:00
       {
         id: 'teach', cmd: '/teach', slot: 'helpers', kind: 'calm',
         laneLabel: 'Anytime Helper · Learning',
-        short: 'Stateful, multi-session interactive tutor for mastering a topic or subsystem.',
-        invocation: 'User-invoked', status: 'stable',
+        short: 'An interactive tutor for a topic or subsystem. It keeps your progress across sessions.',
+        invocation: 'You start it', status: 'stable',
         what: 'Builds a persistent learning workspace that teaches you a concept, library, or codebase area step-by-step across sessions with exercises and comprehension checks.',
         when: 'When you want genuine mastery instead of delegating blindly.',
         inputs: 'Topic or unfamiliar codebase area',
@@ -1885,11 +485,11 @@ ingested: 2026-11-23T16:01:00-07:00
       // Reference Bedrock (4)
       {
         id: 'grilling', cmd: '/grilling', slot: 'reference', kind: 'calm',
-        laneLabel: 'Reference Bedrock · Model-Invoked',
+        laneLabel: 'Reference Bedrock · You or the Agent',
         short: 'Adversarial interview engine powering /grill-with-docs & /grill-me.',
-        invocation: 'Model-invoked', status: 'stable',
+        invocation: 'You or the agent', status: 'stable',
         what: 'Core interviewing discipline that probes edge cases recursively down every design branch and resists premature coding.',
-        when: 'Loaded automatically by /grill-with-docs and /grill-me.',
+        when: 'Runs inside /grill-with-docs and /grill-me, and inside /triage, /wayfinder and /improve-codebase-architecture.',
         inputs: 'Active design conversation',
         outputs: 'Branch-resolving questions',
         context: 'Reference layer underneath planning skills.',
@@ -1897,35 +497,35 @@ ingested: 2026-11-23T16:01:00-07:00
       },
       {
         id: 'domain-modeling', cmd: '/domain-modeling', slot: 'reference', kind: 'calm',
-        laneLabel: 'Reference Bedrock · Model-Invoked',
-        short: 'Guards ubiquitous language, GLOSSARY.md & hard-to-reverse ADRs.',
-        invocation: 'Model-invoked', status: 'updated',
+        laneLabel: 'Reference Bedrock · You or the Agent',
+        short: 'Keeps the shared vocabulary in GLOSSARY.md and hard-to-undo decisions in ADRs (decision records).',
+        invocation: 'You or the agent', status: 'updated',
         v13Note: 'Updated in v1.3: writes domain vocabulary directly into GLOSSARY.md.',
         what: 'Stress-tests domain terminology during planning—interrupting when terms clash or stay vague, updating GLOSSARY.md inline, and flagging ADRs.',
         when: 'Active underneath /grill-with-docs and architecture discussions.',
         inputs: 'Domain terms, GLOSSARY.md, proposals',
-        outputs: 'Consistent ubiquitous language & ADRs',
+        outputs: 'One shared vocabulary, and decision records',
         context: 'Reference layer.',
         related: ['grill-with-docs', 'wait-what', 'codebase-design']
       },
       {
         id: 'codebase-design', cmd: '/codebase-design', slot: 'reference', kind: 'calm',
-        laneLabel: 'Reference Bedrock · Model-Invoked',
-        short: 'Deep modules: rich behavior behind small, testable interfaces at seams.',
-        invocation: 'Model-invoked', status: 'stable',
+        laneLabel: 'Reference Bedrock · You or the Agent',
+        short: 'Deep modules: a lot of behaviour behind a small interface you can test.',
+        invocation: 'You or the agent', status: 'stable',
         what: 'Shared architectural vocabulary advocating deep modules—hiding complexity behind narrow, clean, testable seams.',
-        when: 'Guides /to-spec, /implement, /code-review, and /improve-codebase-architecture.',
+        when: 'The shared words for module design. /tdd and /improve-codebase-architecture both use them.',
         inputs: 'Module boundaries & interfaces',
         outputs: 'Maintainable, testable seams',
         context: 'Reference layer.',
-        related: ['improve-codebase-architecture', 'code-review', 'tdd']
+        related: ['improve-codebase-architecture', 'tdd']
       },
       {
         id: 'tdd', cmd: '/tdd', slot: 'reference', kind: 'calm',
-        laneLabel: 'Reference Bedrock · Model- or User-Invoked',
-        short: 'Red-green-refactor loop; driven by /implement or invoked directly.',
-        invocation: 'Model- or user-invoked', status: 'stable',
-        what: 'Enforces strict test-driven development: failing behavioral test first, minimal passing code, then refactor.',
+        laneLabel: 'Reference Bedrock · You or the Agent',
+        short: 'Red → green loop, one test at a time; driven by /implement or typed directly.',
+        invocation: 'You or the agent', status: 'stable',
+        what: 'Test-first building: one failing test, then only enough code to pass it, at seams agreed with you first. Refactoring is not part of the loop. It belongs to review.',
         when: 'Driven inside /implement and /implement-spec, or call /tdd directly anytime.',
         inputs: 'Acceptance criteria or bug repro',
         outputs: 'Behavioral tests + clean implementation',
@@ -1939,11 +539,11 @@ ingested: 2026-11-23T16:01:00-07:00
         laneLabel: 'Experimental · in-progress/',
         short: 'Long-horizon coordinator with commit-cited LLM wiki & subagent delegation.',
         invocation: 'Experimental · in-progress/', status: 'beta',
-        v13Note: 'Lives outside the 27-skill core plugin under in-progress/: maintains a dated, commit-cited markdown wiki (index.md + topic pages), delegates tasks to fresh subagents, and triggers periodic /retro runs.',
+        v13Note: 'Lives outside the 27-skill core plugin under in-progress/: maintains a dated, commit-cited markdown wiki (index.md + topic pages), delegates tasks to fresh subagents, and suggests recurring schedules.',
         what: 'High-level coordinator agent for multi-task, long-running goals. Keeps its own window thin by maintaining structured project memory and delegating heavy execution to background subagents.',
-        when: 'Experimenting with semi-autonomous multi-session project orchestration.',
+        when: 'Experimenting with a long-running goal in one long session, with subagents doing the work.',
         inputs: 'Overarching project goal + repo state',
-        outputs: 'Commit-cited LLM wiki, delegated runs, periodic retros',
+        outputs: 'Commit-cited LLM wiki, delegated runs, suggested schedules',
         context: 'Coordinator stays thin; all implementation runs in fresh subagents.',
         related: ['implement-spec', 'retro', 'handoff']
       }
@@ -1952,420 +552,334 @@ ingested: 2026-11-23T16:01:00-07:00
     const JOURNEYS = [
       {
         id: 'happy-parallel',
+        plainNote: "Know what you want built? Start at 01 /grill-with-docs. Small enough to build in one chat? Run /implement right there. Bigger? Plan 01 to 03 in one chat, clear it, then build: /implement one ticket at a time, or /implement-spec all at once.",
+        entries: [{"skill": "grill-with-docs", "when": ""}],
         label: 'Ship a Feature Fast',
-        skills: ['grill-with-docs', 'to-spec', 'to-tickets', 'implement-spec', 'code-review', 'pr', 'retro'],
-        note: 'Keep 01 → 02 → 03 in one window, clear context, dispatch parallel worktrees with /implement-spec, then land via /code-review → /pr → /retro.'
+        skills: ['grill-with-docs', 'to-spec', 'to-tickets', 'implement', 'implement-spec', 'code-review', 'pr', 'retro'],
+        note: 'Keep 01 → 02 → 03 in one chat, clear it, then build. /implement and /implement-spec drive /tdd and finish with /code-review themselves. /pr shapes the pull request. /retro closes the loop before you clear.'
       },
       {
         id: 'new-repo',
+        plainNote: "Skills not set up in this project yet? Run /setup-matt-pocock-skills once, then start at 01 /grill-with-docs. No project folder yet? Shape the idea with /grill-me first; it saves no files.",
+        entries: [{"skill": "setup-matt-pocock-skills", "when": "Skills not set up"}, {"skill": "grill-me", "when": "No project folder yet"}],
         label: 'New Repo',
         skills: ['setup-matt-pocock-skills', 'grill-with-docs', 'to-spec', 'to-tickets', 'implement'],
-        note: 'Run /setup-matt-pocock-skills once to wire docs/agents/ and GLOSSARY.md, then enter the Happy Path.'
+        note: 'Run /setup-matt-pocock-skills once to write docs/agents/, then enter the Happy Path.'
       },
       {
         id: 'foggy',
+        plainNote: "Too big for one chat? Start at /wayfinder. Found out while grilling? Branch after 01. Both return to 02 /to-spec.",
+        entries: [{"skill": "wayfinder", "when": "Too big for one chat"}, {"skill": "grill-with-docs", "when": "Found out while grilling"}],
         label: 'Big, Foggy Idea',
         skills: ['grill-with-docs', 'wayfinder', 'research', 'prototype', 'handoff', 'to-spec'],
-        note: 'Branch after 01 into Shaping (/wayfinder, /research, or /prototype + /handoff), then return straight to 02 /to-spec.'
+        note: '/wayfinder maps the open decisions and settles one per chat, then joins at 02 /to-spec. Only one open question? /research or /prototype answers it and feeds 01 /grill-with-docs.'
       },
       {
         id: 'bug',
+        plainNote: "Hard bug that resists a first look? Start at /diagnosing-bugs: it finds the cause, fixes it and adds a test. Then run 07 /retro in the same chat. Report from someone else? Start at /triage, then build at 04 /implement.",
+        entries: [{"skill": "diagnosing-bugs", "when": "Hard bug"}, {"skill": "triage", "when": "Reported by someone else"}],
         label: 'Incoming Issue / Hard Bug',
-        skills: ['triage', 'diagnosing-bugs', 'tdd', 'implement', 'code-review', 'pr'],
-        note: 'Shape external reports with /triage, isolate deterministically with /diagnosing-bugs + /tdd, build via /implement, and open /pr.'
+        skills: ['triage', 'diagnosing-bugs', 'tdd', 'implement', 'code-review', 'pr', 'retro'],
+        note: '/triage sorts reports you did not write and marks the ones ready for /implement. A confirmed bug that needs a root cause goes to /diagnosing-bugs, which will not guess until one command shows the bug every time. No clean place to test it? That is a job for /improve-codebase-architecture.'
       },
       {
         id: 'context',
-        label: 'Context > 100k',
-        skills: ['handoff', 'retro', 'writing-for-agents'],
-        note: 'Never auto-compact. Compress state cleanly with /handoff, optionally capture friction with /retro, then start a fresh window.'
+        plainNote: "Chat getting long? Wait for a stopping point, then take the first that fits: carry on, /clear, /handoff, a subagent, /compact.",
+        entries: [],
+        label: 'Chat getting long',
+        skills: ['handoff', 'retro'],
+        note: 'Decide only at a stopping point: compacting in the middle of a step makes the agent lose the thread. Still planning? Stay in one chat until /to-tickets. If it nears about 150k tokens first, /compact at the nearest stopping point and carry on. Run /retro before you clear.'
       },
       {
         id: 'stuck',
+        plainNote: "Not sure which command fits? Run /ask-matt and describe your situation. Agent's last reply made no sense? Type /wait-what and it explains again in plain English.",
+        entries: [{"skill": "ask-matt", "when": "Not sure which command"}, {"skill": "wait-what", "when": "Reply made no sense"}],
         label: 'Stuck / Agent Confusing',
         skills: ['ask-matt', 'wait-what'],
         note: 'Ask /ask-matt to pick your exact skill sequence; if an agent turn gets dense or off-track, hit /wait-what for a plain-English reset.'
       }
     ];
 
-    const state = {
-      happyOnly: false,
-      journey: null,
-      search: '',
-      diffOn: false,
-      selected: null,
-      hovered: null
-    };
+const byId = Object.fromEntries(SKILLS.map(s => [s.id,s]));
+const $ = selector => document.querySelector(selector);
+$('#build-rule').textContent=byId.implement.context;
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr = (x,y) => `x="${x}" y="${y}"`;
+const label = (x,y,value,style='caption',anchor='start') => `<text ${attr(x,y)} class="${style}" text-anchor="${anchor}">${esc(value)}</text>`;
+const path = (d,style='track',extra='') => `<path class="kit-edge ${style}" d="${d}" ${extra}/>`;
+const group = (name,children) => `<g data-group="${name}">${children}</g>`;
+const lane = (name,markup) => `<g data-lane="${name}" style="--lane:var(--dot-${name})">${markup}</g>`;
+const edge = (d,ids,opts='') => path(d,'track',`data-edge="${ids}" ${opts}`);
+const disk = (x,y,w,h) => `<rect ${attr(x,y)} width="${w}" height="${h}" class="disk"/>`;
+const sides = {shaping:'wayfinder research prototype',upkeep:'triage diagnosing-bugs improve-codebase-architecture wizard', recovery:'handoff wait-what', helpers:'grill-me to-questionnaire writing-for-agents teach',ref:'grilling domain-modeling codebase-design tdd'};
+const returnsTo={
+ wayfinder:['to-spec','then 02'],
+ research:['grill-with-docs','feeds 01'],
+ prototype:['grill-with-docs','back to 01'],
+ triage:['implement','then 04'],
+ 'diagnosing-bugs':['retro','then 07'],
+ 'improve-codebase-architecture':['grill-with-docs','feeds 01'],
+ wizard:['none','']
+};
+function station(id,x,y,layout='list',w=220,tagRight=0) {
+  const s=byId[id], spine=s.kind==='spine', centered=layout==='center', r=spine?8:5;
+  const step=s.step?.split(' · ')[0];
+  const rejoin=returnsTo[id];
+  const tag=rejoin?.[1]?label(tagRight,4,rejoin[1],'rejoin-tag','end'):'';
+  const text=centered?label(0,-19,s.cmd,'command','middle')+label(0,26,step+(s.optional?' · optional':''),'step','middle'):
+    (spine?label(layout==='leftfork'?39:15,5,step,'step'):'')+label(spine?(layout==='leftfork'?67:43):14,5,s.cmd,'command');
+  return `<g class="station" role="button" tabindex="0" aria-label="${s.cmd}" data-test="skill" data-skill="${id}" ${rejoin?'data-rejoin="'+rejoin[0]+'"':''} data-tip="${esc(s.short)}" transform="translate(${x} ${y})">
+  <rect class="hit" x="${centered?-w/2:-11}" y="${centered?-37:-20}" width="${w}" height="${centered?67:40}"/>
+  <circle class="kit-node" r="${r}" ${s.optional?'stroke-dasharray="3 2"':''}/>${text}${tag}${id==='grill-with-docs'?label(centered?-17:195,centered?44:5,'optional','foggy-optional step',centered?'end':'start'):''}<text class="statusmark" x="-7" y="-10"></text></g>`;
+}
+function list(key,x,y,spacing=33,tagRight=0,ids=sides[key]){
+ return group(key,ids.split(' ').map((id,i)=>station(id,x,y+i*spacing,'list',220,tagRight-x)).join(''));
+}
+function smallJob(d,x,y){
+ return '<g class="small-job">'+path(d,'shortcut')+label(x,y,'small job: same chat','shortcut-label')+'</g>';
+}
+function cut(x,y,w,h){
+  return `<g role="button" tabindex="0" data-hygiene data-tip="The glossary, spec and tickets stay on disk when you clear the planning chat."><rect class="hit" fill="transparent" ${attr(x-10,y-8)} width="${w+20}" height="${h+16}"/><path class="kit-cut" d="M${x} ${y}l${w} ${h}"/></g>`;
+}
+const shapingCaption='Start here, or branch after 01';
+function wide(){
+  const p=184, [a,b,c,d,e,f,g]=[274,416,534,752,929,1070,1184];
+  const plan=group('Plan',station('grill-with-docs',a,p,'center',145)+station('to-spec',b,p,'center',105)+station('to-tickets',c,p,'center',115));
+  const build=group('Build and ship',station('implement',d,151,'center',140)+station('implement-spec',d,225,'center',141)+station('code-review',e,p,'center',121)+station('pr',f,p,'center',80)+station('retro',g,p,'center',85));
+  return label(26,44,'Entry points','section')+label(255,51,'Plan','phase')+label(255,77,'One unbroken chat')+label(685,51,'Build & ship','phase')+label(685,77,'A fresh start for every ticket')+
+  edge('M34 125H170Q183 125 192 143L208 172Q215 184 230 184H274','setup-matt-pocock-skills grill-with-docs','style="stroke:var(--dot-setup);stroke-width:2"')+
+  edge('M34 240H170Q183 240 192 225L208 198Q215 184 230 184','ask-matt grill-with-docs','style="stroke:var(--dot-router);stroke-width:2"')+
+  lane('setup',label(24,86,'New repo?')+station('setup-matt-pocock-skills',34,104,'list',219)+path('M34 110v15','branch'))+
+  lane('router',label(24,279,'Lost?')+station('ask-matt',34,255)+path('M34 240v10','branch'))+
+  edge('M274 184H388','grill-with-docs to-spec')+edge('M388 184H416','to-spec')+edge('M416 184H534','to-spec to-tickets')+edge('M534 184H588','to-tickets')+
+  smallJob('M366 184v-73q0-15 15-15h432q17 0 17 14v5q0 9-7 17l-9 10q-8 9-22 9h-40',442,85)+
+  cut(610,132,0,137)+label(610,121,'Clear chat','cutlabel','middle')+
+  edge('M635 184H655Q666 184 678 169L685 160Q692 151 705 151H799Q813 151 822 163L833 177Q839 184 852 184H929','implement code-review')+
+  edge('M655 184Q666 184 678 201L685 213Q692 225 705 225H799Q813 225 822 211L833 192Q839 184 852 184','implement-spec')+
+  edge('M929 184H1070','code-review pr')+edge('M1070 184H1184','pr retro','stroke-dasharray="5 7"')+
+  label(929,238,'Fix cited findings once','caption','middle')+
+  plan+build+
+  disk(657,301,425,32)+label(670,322,'On disk   /   GLOSSARY.md   ·   spec   ·   tickets','caption')+
+  lane('shaping',path('M309 184v137q0 16-16 16','branch foggy-branch')+
+  path('M37 434H24V351q0-14 14-14h335q15 0 15-15V184','branch')+
+  path('M291 184v104q0 16-16 16H24q-14 0-14 14v182h27M10 467h27M287 201l4-8 4 8','branch')+path('M384 200l4-8 4 8','branch')+
+  label(31,380,'Idea too big or foggy?','section')+label(27,402,shapingCaption)+list('shaping',37,434,33,382))+
+  lane('upkeep',path('M428 434h-24v-79q0-12 12-12h207q12 0 12-12V184','branch')+path('M631 200l4-8 4 8','branch')+
+  label(419,380,'Work comes in or breaks','section')+label(419,402,'Tags show what comes next')+list('upkeep',428,434,33,783))+
+  lane('helpers',label(808,380,'Helpers in any order','section')+label(808,403,'Recovery')+label(985,403,'Anytime')+list('recovery',817,434)+list('helpers',993,434))+
+  disk(0,566,1250,84)+lane('ref',label(26,597,'Bedrock disciplines','section')+label(26,626,'The agent uses these on its own')+
+  group('Bedrock',sides.ref.split(' ').map((s,i)=>station(s,322+234*i,612,'list',206)).join('')))+
+  '<g data-retired visibility="hidden">'+label(805,341,'− /resolving-merge-conflicts','retired')+'</g>';
+}
+function phone(){
+  return label(15,32,'Entry points','section')+
+  lane('setup',label(16,56,'New repo?')+station('setup-matt-pocock-skills',25,79)+path('M25 87v35q0 12 12 12h28','branch'))+
+  lane('router',station('ask-matt',182,134,'list',160)+label(183,115,'Lost?')+path('M176 134H65q-26 0-26 26v32','branch'))+
+  label(67,170,'Plan','phase')+label(67,191,'One unbroken chat')+
+  edge('M39 191V426','grill-with-docs to-spec')+edge('M39 426v13','to-spec')+edge('M39 439v53','to-spec to-tickets')+edge('M39 492v28','to-tickets')+
+  smallJob('M39 216H25q-13 0-13 13v460q0 11 10 16l17 7',24,535)+
+  group('Plan',station('grill-with-docs',39,216)+station('to-spec',39,439)+station('to-tickets',39,492))+
+  lane('shaping',path('M39 257q16 0 16 14v106q0 13 13 13h21','branch foggy-branch')+
+  path('M89 390v9q0 13-13 13H52q-13 0-13 14m-4-7 4 7 4-7','branch')+
+  path('M39 229q0 13 15 13h8q12 0 12 12v97h15M74 312h15M45 235l-6-6 1 8','branch')+label(88,272,'Idea too big or foggy?','section')+label(85,293,shapingCaption,'caption shaping-caption')+list('shaping',89,312,39,346,'research prototype wayfinder'))+
+  cut(32,542,309,0)+label(203,535,'Clear chat','cutlabel')+disk(32,555,315,33)+label(38,577,'On disk  /  GLOSSARY.md · spec · tickets')+
+  label(67,634,'Build & ship','phase')+label(67,656,'A fresh start for every ticket')+
+  edge('M39 603v69q0 10 -9 17l-5 4q-9 8 -9 18v96q0 14 12 23l11 9v27','implement-spec code-review')+
+  edge('M39 668v171','implement code-review')+station('implement',39,712)+station('implement-spec',16,776,'leftfork')+
+  edge('M39 866v65','code-review pr')+edge('M39 931v57','pr retro','stroke-dasharray="5 7"')+
+  label(88,898,'Fix cited findings once')+
+  group('Ship',station('code-review',39,866)+station('pr',39,931)+station('retro',39,988))+label(162,992,'Optional')+
+  lane('upkeep',path('M25 1092H10v-45q0-8-3-12t-3-14V685q0-12 5-15m7-4h23m-9-4 9 4-9 4','branch')+
+  label(16,1040,'Work comes in or breaks','section')+label(16,1062,'Tags show what comes next')+list('upkeep',25,1092,42,346))+
+  lane('helpers',label(16,1284,'Helpers in any order','section')+label(16,1309,'Recovery')+label(158,1309,'Anytime')+list('recovery',25,1338,43)+list('helpers',166,1338,43))+
+  disk(0,1510,360,224)+lane('ref',label(16,1544,'Bedrock disciplines','section')+label(16,1566,'The agent uses these on its own')+list('ref',25,1597,43))+
+  '<g data-retired visibility="hidden">'+label(16,1260,'− /resolving-merge-conflicts','retired')+'</g>';
+}
+$('.route[data-layout="wide"]').innerHTML=wide();
+$('.route[data-layout="phone"]').setAttribute('viewBox','0 0 360 1745');
+$('.route[data-layout="phone"]').innerHTML=phone();
+// Offsets from each station leave room for command names and adjacent tracks.
+const entryOffsets={
+ wide:{
+  'grill-with-docs':[-79,-47], 'setup-matt-pocock-skills':[7,40], 'grill-me':[97,0],
+  wayfinder:[111,0], 'diagnosing-bugs':[158,0], triage:[113,0],
+  'ask-matt':[37,21], 'wait-what':[12,21]
+ },
+ phone:{
+  'grill-with-docs':[44,20], 'setup-matt-pocock-skills':[14,22], 'grill-me':[14,21],
+  wayfinder:[14,20], 'diagnosing-bugs':[14,21], triage:[14,21],
+  'ask-matt':[-25,21], 'wait-what':[14,21]
+ }
+};
+function renderEntries(svg,journey){
+ const foggy=journey?.id==='foggy';
+ svg.classList.toggle('foggy',foggy);
+ svg.querySelector('.entry-markers')?.remove();
+ if(!journey?.entries.length)return;
+ const layout=svg.dataset.layout;
+ const markers=journey.entries.map(({skill,when},index)=>{
+  const station=svg.querySelector('[data-skill="'+skill+'"]');
+  const [x,y]=entryOffsets[layout][skill];
+  const alt=index>0?' alternative':'';
+  const width=index>0?24:45;
+  return '<g data-entry="'+skill+'" transform="'+station.getAttribute('transform')+'"><g transform="translate('+x+' '+y+')">'+
+   '<rect class="entry-tag'+alt+'" x="0" y="-9" width="'+width+'" height="18" rx="9"/>'+
+   label(width/2,4,index>0?'or':'Start','entry-title'+alt,'middle')+
+   (when?label(width+6,4,when,'entry-condition'):'')+'</g></g>';
+ });
+ svg.insertAdjacentHTML('beforeend','<g class="entry-markers">'+markers.join('')+'</g>');
+}
+const {get,set,onChange}=Kit.state;
+const link=(url,txt)=>`<a class="kit-source" target="_blank" rel="noopener" href="${esc(url)}">${esc(txt)}</a>`;
+const section=(title,body)=>`<section><h3>${esc(title)}</h3>${body}</section>`;
+const sourced=(figure,url)=>`<span data-fig="sourced" data-src="${esc(url)}">${esc(figure)}</span>`;
+const phaseSource='https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/PHASE-BOUNDARIES.md';
+let snapshot,sync,loadError='';
+const drawer=$('.drawer'), find=$('#search'), trace=$('#trace');
+const routeName=j=>j.id==='context'?'Chat getting long':j.label;
+for(const [name,ids] of [['Start or ship',['happy-parallel','new-repo','foggy']],['Resolve a problem',['bug','context','stuck']]]){
+ const opts=document.createElement('optgroup');opts.label=name;
+ const row=document.createElement('div');
+ row.className='trace-row';
+ row.innerHTML='<span>'+esc(name)+'</span><div class="trace-choices" role="group" data-group="'+esc(name)+'" aria-label="'+esc(name)+'"></div>';
+ for(const id of ids){
+  const choice=document.createElement('button');
+  choice.type='button';choice.dataset.trace=id;
+  choice.textContent={'happy-parallel':'Ship a feature','new-repo':'New repo',foggy:'Foggy idea',bug:'Stubborn bug',context:'Chat getting long',stuck:'Stuck or confused'}[id];
+  choice.onclick=()=>set({trace:get('trace')===id?null:id,view:null,notes:null});
+  row.lastElementChild.append(choice);
+  opts.append(new Option(choice.textContent,id));
+ }
+ $('.trace-groups').append(row);
+ trace.append(opts);
+}
+const destinations=JSON.parse($('#kit-deeplinks').textContent);
+const needs=['Next command','Worked example','Try the decision'];
+function renderFinder(j){
+ const id=j?.id||'default';
+ const caption=$('.journey');
+ const note=get('view')==='happy'?'Plan, clear the chat, build and ship.':'Plan, build and ship a feature.';
+ const heading='<strong>'+esc(j?routeName(j):'Happy path')+'</strong>';
+ if(j){
+  const expanded=get('notes')==='1';
+  const choices=j.id==='context'?'<div id="trace-choices"></div>':'';
+  caption.innerHTML=heading+'<p data-test="scenario-note">'+esc(j.plainNote)+'</p>'+choices+
+   '<details'+(expanded?' open':'')+'><summary>More detail</summary><p>'+
+   esc(j.note).replace('about 150k tokens',sourced('about 150k tokens',phaseSource))+'</p></details>';
+  caption.querySelector('summary').onclick=e=>{e.preventDefault();set({notes:expanded?null:'1'});caption.querySelector('summary').focus()};
+ }else caption.innerHTML=heading+note;
+ document.querySelectorAll('[data-trace]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trace===id)));
+ const links=$('#forward-links');
+ if(links.dataset.journey===id)return;
+ links.dataset.journey=id;
+ links.innerHTML=destinations.filter(d=>d.trace===id).map((d,i)=>
+  '<a data-test="deep-link" href="'+esc(d.href)+'"><span class="purpose">'+needs[i]+'</span><span class="landing">'+esc(d.label)+'</span></a>').join('');
+}
+// Move the shared drawing when the journey changes, including when hygiene is open.
+const boundaryChoices=document.createElement('div');
+if(Kit.ladder)Kit.ladder(boundaryChoices);
+function placeChoices(){
+ const target=$('#trace-choices')||$('#hygiene-choices');
+ if(boundaryChoices.parentElement!==target)target.append(boundaryChoices);
+}
+function renderDrawer(skill){
+ const inspect=get('sync')==='1'&&!skill;
+ if(!skill&&!inspect){if(drawer.open)drawer.close();return}
+ const chunks=(items,fn)=>{let groups='';for(let i=0;i<items.length;i+=5)groups+='<div class="jumps" data-group="Related items">'+items.slice(i,i+5).map(fn).join('')+'</div>';return groups};
+ if(skill){
+  const source=snapshot?.skills.find(s=>s.id===skill.id);
+  const parts=skill.laneLabel.split(' · ').filter(part=>part.toLowerCase()!=='you or the agent');
+  const kicker=[...new Set([...parts,...skill.invocation.split(' · ')])].filter(part=>part!=='3-line brake');
+  $('#kicker').innerHTML=kicker.map(part=>part==='6-phase loop'&&source?sourced(part,source.url):esc(part)).join(' · ');
+  $('#drawerTitle').textContent=skill.cmd;
+  $('#drawerContent').innerHTML=`<button class="kit-btn" id="copyCommand">Copy command</button>`+
+  section('What it does','<p>'+esc(skill.what)+'</p>'+(skill.foot||skill.entrySub?'<p>'+esc(skill.foot||skill.entrySub)+'</p>':''))+section('When to use it','<p>'+esc(skill.when)+'</p>')+
+  section('Inputs','<p>'+esc(skill.inputs)+'</p>')+section('Outputs','<p>'+esc(skill.outputs)+'</p>')+
+  section('Context rule','<p>'+esc(skill.context)+'</p>')+
+  (skill.v13Note?section('Version note','<p>'+esc(skill.v13Note)+'</p>'):'')+
+  section('Related skills',chunks(skill.related||[],id=>`<button class="kit-btn" data-open="${esc(id)}">/${esc(id)}</button>`))+
+  (source?section('Source',link(source.url,'Read SKILL.md on GitHub')):'');
+  $('#copyCommand').onclick=e=>Kit.copy(skill.cmd,e.currentTarget);
+ }else{
+  $('#kicker').textContent='Upstream sync · '+(sync?.repo||'mattpocock/skills');
+  $('#drawerTitle').textContent=sync?sync.release_tag+(sync.in_sync?' · In sync':' · Drift detected'):'Sync status';
+  $('#drawerContent').innerHTML=sync?section('Core skills',sync.in_sync?`All ${sync.mapped_count} mapped skills match upstream (${sync.categories.engineering.length} engineering + ${sync.categories.productivity.length} productivity).`:`Added: ${esc(sync.added_upstream.join(', ')||'none')}. Removed: ${esc(sync.removed_upstream.join(', ')||'none')}.`)+
+   section('Latest release',link(sync.repo_url+'/releases/tag/'+encodeURIComponent(sync.release_tag),sync.release_tag+' · '+sync.release_published.slice(0,10)))+
+   section('Weekly check',esc(sync.checked_at.slice(0,10)))+
+   section('Experimental · skills/in-progress/',chunks(sync.categories.in_progress,id=>'<code>/'+esc(id)+'</code>'))+
+   section('Utilities · skills/misc/',chunks(sync.categories.misc,id=>'<code>/'+esc(id)+'</code>'))+link(sync.repo_url,'Open repository'):esc(loadError||'Loading…');
+ }
+ if(!drawer.open)drawer.showModal();
+}
+function render(){
+ const j=JOURNEYS.find(s=>s.id===get('trace')), happy=get('view')==='happy',diff=get('diff')==='1',q=get('q')||'',skill=byId[get('skill')];
+ const lit=new Set(j?[...j.skills,...j.entries.map(entry=>entry.skill)]:[]);
+ document.querySelectorAll('.route').forEach(svg=>renderEntries(svg,j));
+ find.value=q;trace.value=j?.id||'';
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.view==='happy')===happy)));
+ document.querySelectorAll('.station').forEach(n=>{
+  const s=byId[n.dataset.skill],match=(s.cmd+' '+s.short).toLowerCase().includes(q.toLowerCase());
+  n.classList.toggle('is-dim',!match||(happy&&s.kind!=='spine')||(!!j&&!lit.has(s.id)));
+  n.classList.toggle('is-selected',skill===s||lit.has(s.id)||!!q&&match);
+  n.classList.toggle('diff-new',diff&&s.status==='new');n.classList.toggle('diff-updated',diff&&s.status==='updated');
+  n.querySelector('.statusmark').textContent=diff?({new:'+',updated:'•'}[s.status]||''):'';
+ });
+ document.querySelectorAll('.small-job').forEach(g=>g.classList.toggle('faded',!!j&&j.id!=='happy-parallel'));
+ document.querySelectorAll('[data-edge]').forEach(p=>p.classList.toggle('faded',!!j&&!p.dataset.edge.split(' ').every(id=>j.skills.includes(id))));
+ document.querySelectorAll('[data-lane]').forEach(g=>g.classList.toggle('faded',happy||!!j&&![...g.querySelectorAll('.station')].some(n=>lit.has(n.dataset.skill))));
+ document.querySelectorAll('[data-retired]').forEach(n=>n.setAttribute('visibility',diff?'visible':'hidden'));
+ renderFinder(j);
+ placeChoices();
+ document.querySelectorAll('details[data-key]').forEach(el=>{el.open=get(el.dataset.key)==='1'||(el.dataset.key==='hygiene'&&get('claims')==='1')});
+ renderDrawer(skill);
+}
+let priorTap=null;
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.station')||!document.querySelector('[role=tooltip]:not([hidden])')) priorTap=null},true);
+document.querySelectorAll('[data-layout=phone] .station').forEach(n=>n.dataset.tip+=' Tap again for the skill card.');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-skill],[data-open],[data-view],[data-test="print"],[data-copy],[data-hygiene]');
+ if(!b)return;
+ if(b.dataset.skill && e.pointerType==='touch' && priorTap!==b){priorTap=b;return}
+ if(b.dataset.skill||b.dataset.open){priorTap=null;set({skill:b.dataset.skill||b.dataset.open,sync:null});drawer.scrollTop=0}
+ else if(b.hasAttribute('data-view'))set({view:b.dataset.view==='happy'?'happy':null,trace:null});
+ else if(b.hasAttribute('data-copy'))Kit.copy(b.previousElementSibling.textContent,b);
+ else if(b.hasAttribute('data-hygiene')){set({hygiene:'1'});$('details[data-key="hygiene"]').scrollIntoView({block:'center'})}
+ else window.print();
+});
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.station,[data-hygiene]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+ if(e.key==='/'&&!drawer.open&&e.target!==find){e.preventDefault();find.focus()}
+});
+find.oninput=()=>set({q:find.value||null});
+trace.onchange=()=>set({trace:trace.value||null,view:null,notes:null});
+$('#sync').onclick=()=>set({sync:1,skill:null});
+const closeDrawer=()=>set({skill:null,sync:null});
+$('#close').onclick=closeDrawer;
+drawer.oncancel=e=>{e.preventDefault();closeDrawer()};
+drawer.onclick=e=>{if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)closeDrawer()};
+document.querySelectorAll('details[data-key]').forEach(el=>el.ontoggle=()=>{
+ if(el.open===(get(el.dataset.key)==='1'))return;
+ const change={[el.dataset.key]:el.open?'1':null};
+ if(el.dataset.key==='claims'&&el.open)change.hygiene='1';
+ if(el.dataset.key==='hygiene'&&!el.open)change.claims=null;
+ set(change);
+});
+onChange(render);render();
+Kit.facts().then(data=>{
+ snapshot=data;
+ const metric=(key,unit)=>sourced(data.repo[key].value.toLocaleString('en-US')+' '+unit,data.repo[key].source);
+ $('#repoStats').innerHTML=metric('stars','stars')+' · '+metric('forks','forks')+' · <time datetime="'+esc(data.fetched_at)+'">as of '+esc(data.fetched_at.slice(0,10))+'</time>';
+ $('#release').innerHTML=link(data.latest.url,data.latest.tag+' · '+data.latest.published_at.slice(0,10));
+ $('#asof').textContent='GitHub snapshot · '+data.fetched_at.slice(0,10);
+ const smart=data.claims.find(c=>c.status==='sourced'&&c.claim.includes('about 150k'));
+ const marker=$('#meterLimit');
+ marker.textContent=smart.claim.match(/150k tokens/)[0].replace(/^/,'~');
+ marker.dataset.fig='sourced';marker.dataset.src=smart.source;
+ $('#threshold').textContent='The tagged guide gives this approximate smart zone for state-of-the-art models.';
+ render();
+});
+fetch('./sync-status.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ sync=data;$('#sync').textContent=data.release_tag+' · '+(data.in_sync?data.mapped_count+'/'+data.upstream_core_count+' synced':'Drift detected');render();
+}).catch(()=>{loadError='The weekly sync status could not be loaded.';$('#sync').textContent='Sync unavailable';render()});
 
-    const byId = Object.fromEntries(SKILLS.map(s => [s.id, s]));
-
-    function diffBadgeHtml(s) {
-      if (s.status === 'new') return '<span class="diff-badge b-new">+ new</span>';
-      if (s.status === 'updated') return '<span class="diff-badge b-upd">Δ upd</span>';
-      return '';
-    }
-
-    function bindCardEvents(el, s) {
-      el.dataset.skillId = s.id;
-      el.addEventListener('click', () => openDrawer(s.id));
-      el.addEventListener('mouseenter', () => {
-        state.hovered = s.id;
-        updateHoverGlow();
-      });
-      el.addEventListener('mouseleave', () => {
-        if (state.hovered === s.id) {
-          state.hovered = null;
-          updateHoverGlow();
-        }
-      });
-    }
-
-    function mountSkills() {
-      SKILLS.forEach(s => {
-        const slot = document.querySelector(`[data-slot="${s.slot}"]`);
-        if (!slot) return;
-
-        if (s.kind === 'entry') {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'entry-chip';
-          btn.innerHTML = `
-            <span class="dot" style="background:${s.dot}"></span>
-            <span class="chip-sub">${s.entryPrompt}</span>
-            <code>${s.cmd}</code>
-            ${diffBadgeHtml(s)}
-          `;
-          bindCardEvents(btn, s);
-          slot.appendChild(btn);
-        } else if (s.kind === 'spine') {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'spine-card' + (s.optional ? ' optional-step' : '');
-          btn.innerHTML = `
-            <div>
-              <div class="card-top">
-                <span class="step-num">${s.step}</span>
-                ${diffBadgeHtml(s)}
-              </div>
-              <div class="card-cmd">${s.cmd}</div>
-              <div class="card-desc">${s.short}</div>
-            </div>
-            ${s.foot ? `<div class="card-foot"><span>${s.foot}</span></div>` : ''}
-          `;
-          bindCardEvents(btn, s);
-          slot.appendChild(btn);
-        } else if (s.kind === 'calm') {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'calm-card';
-          btn.innerHTML = `
-            <div class="calm-top">
-              <span class="calm-cmd">${s.cmd}</span>
-              ${diffBadgeHtml(s)}
-            </div>
-            <div class="calm-desc">${s.short}</div>
-          `;
-          bindCardEvents(btn, s);
-          slot.appendChild(btn);
-        } else if (s.kind === 'beta') {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'beta-pill-btn';
-          btn.innerHTML = `
-            <span class="beta-tag">in-progress</span>
-            <code>${s.cmd}</code>
-            <span>Long-horizon wiki coordinator</span>
-          `;
-          bindCardEvents(btn, s);
-          slot.appendChild(btn);
-        }
-      });
-    }
-
-    function mountJourneys() {
-      const wrap = document.getElementById('journeyChips');
-      JOURNEYS.forEach(j => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'j-chip';
-        b.dataset.journey = j.id;
-        b.textContent = j.label;
-        b.addEventListener('click', () => {
-          state.journey = state.journey === j.id ? null : j.id;
-          // If user picks a journey with non-happy skills while in Happy Path mode, gently reveal Full Map
-          if (state.journey && state.happyOnly) {
-            const jObj = JOURNEYS.find(x => x.id === state.journey);
-            if (jObj && jObj.skills.some(id => byId[id].kind !== 'spine')) {
-              state.happyOnly = false;
-            }
-          }
-          render();
-        });
-        wrap.appendChild(b);
-      });
-    }
-
-    // Calm hover glow: never dims the page on accidental mouse pass-through
-    function updateHoverGlow() {
-      const h = state.hovered ? byId[state.hovered] : null;
-      const rel = h ? new Set(h.related || []) : null;
-      document.querySelectorAll('[data-skill-id]').forEach(el => {
-        el.classList.toggle('related-glow', Boolean(rel && rel.has(el.dataset.skillId)));
-      });
-    }
-
-    function render() {
-      const q = state.search.trim().toLowerCase();
-      const activeJ = JOURNEYS.find(j => j.id === state.journey);
-
-      // View toggle
-      document.body.classList.toggle('happy-only', state.happyOnly);
-      document.getElementById('viewFull').classList.toggle('active', !state.happyOnly);
-      document.getElementById('viewHappy').classList.toggle('active', state.happyOnly);
-
-      // Diff toggle
-      document.body.classList.toggle('diff-on', state.diffOn);
-      document.getElementById('diffBtn').classList.toggle('active', state.diffOn);
-      document.getElementById('diffBanner').classList.toggle('visible', state.diffOn);
-
-      // Journey strip
-      document.querySelectorAll('.j-chip').forEach(ch => {
-        ch.classList.toggle('active', ch.dataset.journey === state.journey);
-      });
-      const detail = document.getElementById('journeyDetail');
-      if (activeJ) {
-        detail.classList.add('visible');
-        document.getElementById('journeyNote').textContent = activeJ.note;
-        document.getElementById('journeyPath').innerHTML = activeJ.skills
-          .map(id => `<button type="button" class="jp-btn" data-open="${id}">${byId[id].cmd}</button>`)
-          .join('<span style="color:var(--ink-3); font-size:0.75rem;">→</span>');
-        document.querySelectorAll('[data-open]').forEach(b => {
-          b.addEventListener('click', () => openDrawer(b.dataset.open));
-        });
-      } else {
-        detail.classList.remove('visible');
-      }
-
-      // Explicit filtering / highlighting (Search or Journey only — never on hover)
-      document.querySelectorAll('[data-skill-id]').forEach(el => {
-        const s = byId[el.dataset.skillId];
-        const hay = `${s.cmd} ${s.short} ${s.what} ${s.inputs} ${s.outputs} ${s.laneLabel}`.toLowerCase();
-        const matchQ = !q || hay.includes(q);
-        const matchJ = !activeJ || activeJ.skills.includes(s.id);
-
-        const lit = (q && matchQ) || (activeJ && matchJ);
-        const dim = (q && !matchQ) || (activeJ && !matchJ);
-
-        el.classList.toggle('lit', Boolean(lit));
-        el.classList.toggle('dimmed', Boolean(dim));
-        el.classList.toggle('selected', state.selected === s.id);
-      });
-    }
-
-    function openDrawer(id) {
-      const s = byId[id];
-      if (!s) return;
-      state.selected = id;
-      render();
-
-      document.getElementById('dKicker').textContent = `${s.laneLabel} · ${s.invocation}`;
-      document.getElementById('dCmd').textContent = s.cmd;
-
-      const copyBtn = document.getElementById('dCopy');
-      copyBtn.textContent = 'Copy';
-      copyBtn.onclick = () => {
-        navigator.clipboard?.writeText(s.cmd).catch(() => {});
-        copyBtn.textContent = 'Copied ✓';
-        setTimeout(() => (copyBtn.textContent = 'Copy'), 1400);
-      };
-
-      const jumps = (s.related || [])
-        .map(rid => byId[rid])
-        .filter(Boolean)
-        .map(r => `<button type="button" class="d-jump" data-jump="${r.id}">${r.cmd}</button>`)
-        .join('');
-
-      document.getElementById('dBody').innerHTML = `
-        ${s.v13Note ? `<div class="d-delta">${s.v13Note}</div>` : ''}
-        <div class="d-sec">
-          <h4>What It Does</h4>
-          <p>${s.what}</p>
-        </div>
-        <div class="d-sec">
-          <h4>When to Reach for It</h4>
-          <p>${s.when}</p>
-        </div>
-        <div class="d-io">
-          <div class="d-io-box"><b>Inputs</b>${s.inputs}</div>
-          <div class="d-io-box"><b>Outputs</b>${s.outputs}</div>
-        </div>
-        <div class="d-sec">
-          <h4>Context Window Rule</h4>
-          <p>${s.context}</p>
-        </div>
-        ${jumps ? `
-          <div class="d-sec">
-            <h4>Connected Skills</h4>
-            <div class="d-jumps">${jumps}</div>
-          </div>
-        ` : ''}
-      `;
-
-      document.querySelectorAll('[data-jump]').forEach(b => {
-        b.addEventListener('click', () => openDrawer(b.dataset.jump));
-      });
-
-      document.getElementById('scrim').classList.add('open');
-      const d = document.getElementById('drawer');
-      d.classList.add('open');
-      d.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeDrawer() {
-      state.selected = null;
-      document.getElementById('scrim').classList.remove('open');
-      const d = document.getElementById('drawer');
-      d.classList.remove('open');
-      d.setAttribute('aria-hidden', 'true');
-      render();
-    }
-
-    // Mount & Bind
-    mountSkills();
-    mountJourneys();
-
-    document.getElementById('viewFull').addEventListener('click', () => {
-      state.happyOnly = false;
-      render();
-    });
-    document.getElementById('viewHappy').addEventListener('click', () => {
-      state.happyOnly = true;
-      state.journey = null;
-      render();
-    });
-
-    const searchInput = document.getElementById('searchInput');
-    searchInput.addEventListener('input', e => {
-      state.search = e.target.value;
-      if (state.search && state.happyOnly) state.happyOnly = false;
-      render();
-    });
-
-    document.getElementById('diffBtn').addEventListener('click', () => {
-      state.diffOn = !state.diffOn;
-      render();
-    });
-
-    document.getElementById('clearJourney').addEventListener('click', () => {
-      state.journey = null;
-      render();
-    });
-
-    document.getElementById('dClose').addEventListener('click', closeDrawer);
-    document.getElementById('scrim').addEventListener('click', closeDrawer);
-
-    // Theme Switch (synced with companion walkthrough)
-    function setTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      document.getElementById('themeText').textContent = t === 'obsidian' ? 'Paper' : 'Obsidian';
-      try { localStorage.setItem('pocock-atlas-theme', t); } catch (e) {}
-    }
-    const savedTheme = (() => { try { return localStorage.getItem('pocock-atlas-theme'); } catch (e) { return null; } })();
-    setTheme(savedTheme || 'paper');
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      setTheme(cur === 'obsidian' ? 'paper' : 'obsidian');
-    });
-
-    // Keyboard shortcuts
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeDrawer();
-      else if (e.key === '/' && document.activeElement !== searchInput) {
-        e.preventDefault();
-        searchInput.focus();
-      }
-    });
-
-    // Live Upstream Sync Inspector (reads sync-status.json refreshed weekly by GitHub Actions)
-    let syncData = {
-      repo: 'mattpocock/skills',
-      repo_url: 'https://github.com/mattpocock/skills',
-      release_tag: 'v1.3.2',
-      release_published: '2026-10-29T10:27:41Z',
-      checked_at: '2026-11-23T22:40:00Z',
-      in_sync: true,
-      mapped_count: 27,
-      upstream_core_count: 27,
-      added_upstream: [],
-      removed_upstream: [],
-      categories: {
-        in_progress: ['chief-of-staff', 'claude-handoff', 'loop-me', 'setup-ts-deep-modules', 'software-factory', 'writing-beats', 'writing-fragments', 'writing-shape'],
-        misc: ['git-guardrails-claude-code', 'migrate-to-shoehorn', 'scaffold-exercises', 'setup-pre-commit']
-      }
-    };
-
-    function updateSyncPill(data) {
-      const pill = document.getElementById('syncPill');
-      const txt = document.getElementById('syncPillText');
-      if (!pill || !txt) return;
-      pill.classList.toggle('drift', !data.in_sync);
-      if (data.in_sync) {
-        txt.textContent = `${data.release_tag} · ${data.mapped_count}/${data.upstream_core_count} Synced`;
-      } else {
-        txt.textContent = `${data.release_tag} · Drift (+${data.added_upstream.length}/-${data.removed_upstream.length})`;
-      }
-    }
-
-    function openSyncDrawer() {
-      const d = syncData;
-      state.selected = null;
-      render();
-      document.getElementById('dKicker').textContent = `Upstream Sync · ${d.repo}`;
-      document.getElementById('dCmd').textContent = `${d.release_tag} ${d.in_sync ? '(In Sync)' : '(Drift Detected)'}`;
-      const copyBtn = document.getElementById('dCopy');
-      copyBtn.textContent = 'Open Repo';
-      copyBtn.onclick = () => window.open(d.repo_url, '_blank', 'noopener');
-
-      const checkedDate = (d.checked_at || '').slice(0, 10);
-      const wipList = (d.categories?.in_progress || []).map(x => `<span class="d-jump">/${x}</span>`).join('');
-      const miscList = (d.categories?.misc || []).map(x => `<span class="d-jump">/${x}</span>`).join('');
-
-      document.getElementById('dBody').innerHTML = `
-        <div class="d-delta" style="${d.in_sync ? '' : 'background:var(--reset-tint); color:var(--reset);'}">
-          ${d.in_sync
-            ? `All ${d.mapped_count} core skills (20 engineering + 7 productivity) match upstream ${d.repo}@main.`
-            : `Drift detected vs. upstream! Added: ${d.added_upstream.join(', ') || 'none'} · Removed: ${d.removed_upstream.join(', ') || 'none'}`}
-        </div>
-        <div class="d-io">
-          <div class="d-io-box"><b>Latest Release</b>${d.release_tag} (${(d.release_published || '').slice(0, 10)})</div>
-          <div class="d-io-box"><b>Last Checked</b>${checkedDate} (weekly GH Action)</div>
-        </div>
-        <div class="d-sec">
-          <h4>Experimental · skills/in-progress/ (${(d.categories?.in_progress || []).length})</h4>
-          <p style="margin-bottom:8px;">Active beta skills incubating outside the 27-skill core plugin:</p>
-          <div class="d-jumps">${wipList}</div>
-        </div>
-        <div class="d-sec">
-          <h4>Utilities · skills/misc/ (${(d.categories?.misc || []).length})</h4>
-          <p style="margin-bottom:8px;">Standalone setup &amp; guardrail helpers in the upstream repo:</p>
-          <div class="d-jumps">${miscList}</div>
-        </div>
-      `;
-
-      document.getElementById('scrim').classList.add('open');
-      const drawer = document.getElementById('drawer');
-      drawer.classList.add('open');
-      drawer.setAttribute('aria-hidden', 'false');
-    }
-
-    document.getElementById('syncPill').addEventListener('click', openSyncDrawer);
-    updateSyncPill(syncData);
-    fetch('./sync-status.json')
-      .then(r => (r.ok ? r.json() : null))
-      .then(data => { if (data && data.release_tag) { syncData = data; updateSyncPill(syncData); } })
-      .catch(() => {});
-
-    render();
-  </script>
-</body>
-</html>
+</script></body></html>

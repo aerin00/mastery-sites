@@ -1,0 +1,320 @@
+[
+  {
+    "figure": "18k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /grill-with-docs"
+  },
+  {
+    "figure": "3 crisp edge cases",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /grill-with-docs"
+  },
+  {
+    "figure": "60 seconds",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /grill-with-docs"
+  },
+  {
+    "figure": "4 chats",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts totals"
+  },
+  {
+    "figure": "38k tokens",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts totals"
+  },
+  {
+    "figure": "0 detours",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts totals"
+  },
+  {
+    "figure": "1 final review",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts totals"
+  },
+  {
+    "figure": "38k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /to-spec → /to-tickets"
+  },
+  {
+    "figure": "2 thin tickets",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /to-spec → /to-tickets"
+  },
+  {
+    "figure": "0k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · ✂ /clear"
+  },
+  {
+    "figure": "38k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · ✂ /clear"
+  },
+  {
+    "figure": "16k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /implement T1 & T2"
+  },
+  {
+    "figure": "25:00",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /implement T1 & T2"
+  },
+  {
+    "figure": "11/11 tests",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /implement T1 & T2"
+  },
+  {
+    "figure": "21k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /code-review → /pr"
+  },
+  {
+    "figure": "0 blocking issues",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /code-review → /pr"
+  },
+  {
+    "figure": "12-line",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Add Keyboard Shortcuts · /code-review → /pr"
+  },
+  {
+    "figure": "12k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug · /triage #42"
+  },
+  {
+    "figure": "10 minutes",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug totals"
+  },
+  {
+    "figure": "2 hours",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug totals"
+  },
+  {
+    "figure": "2 chats",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug totals"
+  },
+  {
+    "figure": "26 tests",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug totals"
+  },
+  {
+    "figure": "1 check suggested",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug totals"
+  },
+  {
+    "figure": "6-Phase",
+    "kind": "sourced",
+    "source": "https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/diagnosing-bugs/SKILL.md",
+    "where": "iOS Safari Lock-Screen Freeze Bug · /diagnosing-bugs #42"
+  },
+  {
+    "figure": "24k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug · /diagnosing-bugs #42"
+  },
+  {
+    "figure": "31k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug · /diagnosing-bugs (Fix)"
+  },
+  {
+    "figure": "26 unit tests",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug · /diagnosing-bugs (Fix)"
+  },
+  {
+    "figure": "34k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "iOS Safari Lock-Screen Freeze Bug · /retro"
+  },
+  {
+    "figure": "34k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /grill-with-docs → /wait-what"
+  },
+  {
+    "figure": "3 decisions",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature totals"
+  },
+  {
+    "figure": "36k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature totals"
+  },
+  {
+    "figure": "19k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /wayfinder"
+  },
+  {
+    "figure": "3 decision tickets",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /wayfinder"
+  },
+  {
+    "figure": "23k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /wayfinder · research ticket"
+  },
+  {
+    "figure": "100-guest",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /wayfinder · research ticket"
+  },
+  {
+    "figure": "80%",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /wayfinder · research ticket"
+  },
+  {
+    "figure": "31k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /wayfinder · prototype ticket"
+  },
+  {
+    "figure": "6 guest avatars",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /wayfinder · prototype ticket"
+  },
+  {
+    "figure": "36k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /to-spec → /to-tickets → ✂"
+  },
+  {
+    "figure": "5 blocker-ordered tickets",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /to-spec → /to-tickets → ✂"
+  },
+  {
+    "figure": "21k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy \"Team Study Rooms\" Feature · /implement-spec → /pr"
+  },
+  {
+    "figure": "3 decision tickets",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Foggy idea detour"
+  },
+  {
+    "figure": "3 tests",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Small job detour"
+  },
+  {
+    "figure": "1 commit",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Small job detour"
+  },
+  {
+    "figure": "5-question",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Waiting on someone detour"
+  },
+  {
+    "figure": "6-Phase",
+    "kind": "sourced",
+    "source": "https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/diagnosing-bugs/SKILL.md",
+    "where": "Stubborn bug detour"
+  },
+  {
+    "figure": "2-hour",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Stubborn bug detour"
+  },
+  {
+    "figure": "41k tokens",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Chat getting long detour"
+  },
+  {
+    "figure": "about 150k tokens",
+    "kind": "sourced",
+    "source": "https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/PHASE-BOUNDARIES.md",
+    "where": "Chat getting long · carry on tooltip"
+  },
+  {
+    "figure": "600 lines",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Brittle code detour"
+  },
+  {
+    "figure": "4 user bug reports",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Unsure where to start detour"
+  },
+  {
+    "figure": "15 minutes",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Learn a subsystem detour"
+  },
+  {
+    "figure": "3-line",
+    "kind": "unverified",
+    "source": null,
+    "where": "Unverified claims"
+  }
+]

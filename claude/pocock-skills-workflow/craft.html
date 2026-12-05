@@ -7,362 +7,84 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F6F4EE;
-      --surface: #FFFFFF;
-      --surface-recessed: #EFECE4;
-      --surface-code: #FAF8F3;
-      --ink: #181715;
-      --ink-2: #55514A;
-      --ink-3: #868076;
-      --hairline: #E4DFD4;
-      --hairline-strong: #CEC7B8;
-
-      --spine: #0D6E64;
-      --spine-tint: rgba(13, 110, 100, 0.08);
-      --spine-border: rgba(13, 110, 100, 0.30);
-
-      --bad: #B42318;
-      --bad-bg: #FEE4E2;
-      --bad-bd: rgba(180, 35, 24, 0.32);
-
-      --good: #157A42;
-      --good-bg: #E2F6EB;
-      --good-bd: rgba(21, 122, 66, 0.32);
-
-      --shadow-card: 0 1px 2px rgba(24, 23, 21, 0.04), 0 4px 12px rgba(24, 23, 21, 0.03);
-      --r-sm: 8px;
-      --r-md: 12px;
-      --r-lg: 16px;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    [data-theme="obsidian"] {
-      --bg: #0F1114;
-      --surface: #171A1F;
-      --surface-recessed: #13161B;
-      --surface-code: #12151A;
-      --ink: #F0EDE6;
-      --ink-2: #A6A198;
-      --ink-3: #706C65;
-      --hairline: #252A32;
-      --hairline-strong: #373E49;
-
-      --spine: #2DD4BF;
-      --spine-tint: rgba(45, 212, 191, 0.08);
-      --spine-border: rgba(45, 212, 191, 0.30);
-
-      --bad: #F87171;
-      --bad-bg: rgba(248, 113, 113, 0.14);
-      --bad-bd: rgba(248, 113, 113, 0.36);
-
-      --good: #4ADE80;
-      --good-bg: rgba(74, 222, 128, 0.14);
-      --good-bd: rgba(74, 222, 128, 0.36);
-
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-    }
-
-    code, pre { font-family: var(--font-mono); }
-
-    .topbar {
-      position: sticky;
-      top: 33px;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .topbar-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-      padding: 12px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand h1 {
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 400;
-      line-height: 1;
-    }
-
-    .brand h1 em { font-style: italic; color: var(--spine); }
-
-    .site-nav {
-      display: inline-flex;
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 2px;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 6px;
-      text-decoration: none;
-      color: var(--ink-2);
-      transition: all 140ms ease;
-    }
-
-    .nav-link:hover { color: var(--ink); }
-    .nav-link.active {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 0.78rem;
-      font-weight: 500;
-      font-family: var(--font-sans);
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-
-    .btn:hover { border-color: var(--hairline-strong); color: var(--ink); }
-    .btn.active {
-      background: var(--spine-tint);
-      border-color: var(--spine-border);
-      color: var(--spine);
-      font-weight: 600;
-    }
-
-    .page {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 26px 28px 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .intro-bar {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .intro-bar h2 {
-      font-family: var(--font-serif);
-      font-size: 1.85rem;
-      font-weight: 400;
-      line-height: 1.1;
-    }
-
-    .intro-bar p {
-      font-size: 0.86rem;
-      color: var(--ink-2);
-      margin-top: 4px;
-    }
-
-    /* Lab Switcher Tabs */
-    .lab-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .lab-tab {
-      text-align: left;
-      font-family: inherit;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 13px 15px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      box-shadow: var(--shadow-card);
-      transition: all 140ms ease;
-    }
-
-    .lab-tab:hover { border-color: var(--hairline-strong); transform: translateY(-1px); }
-    .lab-tab.active {
-      border-color: var(--spine);
-      background: var(--spine-tint);
-    }
-
-    .lt-skill {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--spine);
-    }
-
-    .lt-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-    .lt-metric { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-3); margin-top: 2px; }
-
-    /* Side-by-Side Comparison Stage */
-    .diff-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .side-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .side-card.bad  { border-top: 3px solid var(--bad); }
-    .side-card.good { border-top: 3px solid var(--good); }
-
-    .side-head {
-      padding: 13px 18px;
-      border-bottom: 1px solid var(--hairline);
-      background: var(--surface-recessed);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .side-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .side-card.bad  .side-label { color: var(--bad); }
-    .side-card.good .side-label { color: var(--good); }
-
-    .side-stat {
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      color: var(--ink-3);
-    }
-
-    .artifact-pre {
-      flex: 1;
-      background: var(--surface-code);
-      padding: 16px 18px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      line-height: 1.62;
-      color: var(--ink);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .hl-bad, .hl-good {
-      padding: 1px 3px;
-      border-radius: 3px;
-      transition: background 180ms ease;
-    }
-
-    body.annotate .hl-bad  { background: var(--bad-bg);  color: var(--bad); }
-    body.annotate .hl-good { background: var(--good-bg); color: var(--good); }
-
-    .notes-foot {
-      padding: 14px 18px;
-      border-top: 1px solid var(--hairline);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 0.8rem;
-      color: var(--ink-2);
-    }
-
-    .note-row {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-    }
-
-    .note-row b { flex-shrink: 0; font-family: var(--font-mono); font-size: 0.72rem; }
-    .side-card.bad  .note-row b { color: var(--bad); }
-    .side-card.good .note-row b { color: var(--good); }
-
-    @media (max-width: 980px) {
-      .lab-tabs { grid-template-columns: 1fr 1fr; }
-      .diff-grid { grid-template-columns: 1fr; }
-      .topbar-inner, .page { padding-left: 16px; padding-right: 16px; }
-    }
-  </style>
+<script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+* {box-sizing:border-box}
+main {max-width:1220px;margin:auto;padding:32px clamp(16px,3vw,44px)}
+h1 {font:400 clamp(50px,6vw,84px)/1 var(--font-serif);letter-spacing:-.045em;margin:0}
+h1 em {color:var(--spine)}
+.intro {display:flex;align-items:baseline;gap:30px;flex-wrap:wrap;margin-bottom:25px}
+.intro p {font:400 16px/1.5 var(--font-sans);color:var(--ink-2);margin:0}
+#cases {display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+#cases button {border-radius:24px;padding:8px 16px;min-height:40px}
+#cases [aria-pressed=true] {background:var(--ink);color:var(--bg);border-color:var(--ink)}
+figure {margin:0;border-block:1px solid var(--hairline-strong);background:var(--surface-recessed)}
+figcaption {padding:15px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 12px/1.4 var(--font-mono);color:var(--ink-2)}
+figcaption b {color:var(--ink)}
+svg {width:100%;display:block}
+.bad {--accent:var(--bad);--wash:var(--bad-bg)}
+.good {--accent:var(--spine);--wash:var(--spine-tint)}
+.sheet {fill:var(--surface);stroke:var(--hairline-strong)}
+.fold {fill:var(--surface-recessed);stroke:var(--hairline-strong)}
+.rule {fill:var(--accent);opacity:.36}
+.rule.chosen {opacity:1}
+.sheet-title {font:400 27px var(--font-serif);fill:var(--ink)}
+.count {font:500 12px var(--font-mono);fill:var(--ink-2)}
+.pin {cursor:pointer;color:var(--accent)}
+.pin rect {fill:transparent}
+.pin path {fill:none;stroke:currentColor;opacity:.7}
+.pin circle {fill:var(--surface);stroke:currentColor;stroke-width:1.5}
+.pin text {fill:var(--ink);font:500 16px var(--font-sans)}
+.pin:hover rect,.pin:focus-visible rect,.pin[aria-pressed=true] rect {fill:var(--wash)}
+.pin[aria-pressed=true] circle {fill:currentColor}
+.pin[aria-pressed=true] text {font-weight:700}
+#panels {display:grid;grid-template-columns:1fr 1fr;margin:24px 0;gap:24px}
+article {min-width:0;border-top:2px solid var(--accent)}
+h2 {font:400 26px var(--font-serif);margin:10px 0}
+pre {margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);padding:18px;font:400 13px/1.6 var(--font-mono);color:var(--ink-2)}
+body.marked pre :is(.hl-bad,.hl-good),.line.chosen {background:var(--wash);color:var(--accent)}
+.line.chosen {box-shadow:-3px 0 var(--accent);font-weight:600}
+.kit-toggle li {margin-block:6px}
+.kit-toggle summary,.kit-btn,.kit-menu,.kit-pager a {min-height:40px}
+@media(max-width:850px){
+ svg[data-layout="wide"] {display:none} svg[data-layout="phone"] {display:block;max-width:475px;margin:auto}
+ main {padding:20px 16px}.intro {display:block;margin-bottom:16px}.intro p {margin-top:8px;font-size:14px}
+ #cases {display:grid;grid-template-columns:1fr 1fr}#cases button {padding:8px}
+ figcaption {padding:10px 8px 0;font-size:10px}#panels {grid-template-columns:1fr;gap:18px}
+ .kit-tools .kit-btn {padding-inline:8px}.kit-brand span {display:none}
+}
+</style>
 </head>
 <body class="annotate"><nav id="ms-homebar" class="ms-homebar" aria-label="All sites"><a href="https://mastery-sites.stenguye.workers.dev/">All sites</a></nav>
 <style>#ms-homebar{height:auto;min-height:0;max-height:none;width:auto;max-width:none;overflow:visible;margin:0;border:0;align-self:auto;flex:none;float:none;transition:none;position:sticky;top:0;z-index:2147483647;display:block;padding:8px 14px;background:#111827;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid #1f2937}#ms-homebar a{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:#93c5fd;text-decoration:none}#ms-homebar a:hover{text-decoration:underline;color:#bfdbfe}</style>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <h1>Spot the Slop · <em>Craft Lab</em></h1>
-      </div>
-      <nav class="site-nav" aria-label="Companion pages">
-        <a class="nav-link" href="index.html">Atlas</a>
-        <a class="nav-link" href="paths.html">Paths</a>
-        <a class="nav-link" href="pomodoro.html">Pomodoro</a>
-        <a class="nav-link" href="legacy.html">Legacy</a>
-        <a class="nav-link" href="drills.html">Drills</a>
-        <a class="nav-link" href="composer.html">Composer</a>
-        <a class="nav-link active" href="craft.html">Craft Lab</a>
-      </nav>
-      <div style="display:flex; gap:8px;">
-        <button id="annBtn" class="btn active" type="button">Highlights: ON</button>
-        <button id="themeBtn" class="btn" type="button"><span id="themeText">Obsidian</span></button>
-      </div>
-    </div>
-  </header>
-
-  <main class="page">
-    <div class="intro-bar">
-      <div>
-        <h2>What Good Actually Looks Like</h2>
-        <p>Side-by-side comparisons of common AI-slop artifacts vs. disciplined Matt Pocock skill outputs.</p>
-      </div>
-    </div>
-
-    <div class="lab-tabs" id="labTabs"></div>
-
-    <div class="diff-grid" id="diffGrid"></div>
-  </main>
-
-  <script>
+<header class="kit-header" data-kit="site-header">
+  <a class="kit-brand" href="index.html"><img src="assets/img/matt-pocock.jpg" width="36" height="36" alt="Matt Pocock"><span>Skills <em>Atlas</em></span></a>
+  <button class="kit-menu" type="button" aria-expanded="false" aria-controls="kit-site-nav">Pages</button>
+  <nav class="kit-nav" id="kit-site-nav" data-kit="site-nav" aria-label="Site">
+    <div class="kit-nav-group" data-nav-group="understand"><span class="kit-nav-label">Understand</span><a href="index.html">Atlas</a><a href="paths.html">Paths</a></div>
+    <div class="kit-nav-group" data-nav-group="watch"><span class="kit-nav-label">Watch</span><a href="pomodoro.html">Pomodoro</a><a href="legacy.html">Legacy</a></div>
+    <div class="kit-nav-group" data-nav-group="do"><span class="kit-nav-label">Do</span><a href="drills.html">Drills</a><a href="craft.html">Craft Lab</a><a href="composer.html">Composer</a></div>
+  </nav>
+  <div class="kit-tools" data-kit="page-tools"><button type="button" class="kit-btn" id="highlights">Highlights on</button><button class="kit-btn" type="button" data-test="theme">Obsidian</button></div>
+</header>
+<main>
+<div class="intro"><h1>Spot the <em>slop.</em></h1><p>Compare two drafts of the same work. Each pin marks a passage.</p></div>
+<div id="cases" role="group" aria-label="Choose a case" data-group="cases"></div>
+<figure>
+<figcaption><b id="caseTitle"></b><span>Illustrative figures</span></figcaption>
+<div id="drawings"></div>
+</figure>
+<section id="panels" data-group="samples" aria-label="Sample documents"></section>
+<details id="notes" class="kit-toggle" data-kit="unverified-note"><summary>Unverified claims</summary><ul id="claims" data-group="claims"></ul></details>
+<p><a id="source" class="kit-source" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Skill source on GitHub</a></p>
+<nav class="kit-pager" data-kit="pager" aria-label="Previous and next page">
+  <a rel="prev" href="drills.html">Drills</a>
+  <a rel="next" href="composer.html">Composer</a>
+</nav>
+</main>
+<script type="application/json" id="kit-states">["#case=pr", "#case=agents", "#case=tickets", "#case=modules", "#case=pr&pin=bad-1", "#case=pr&pin=good-2", "#case=pr&pin=good-3", "#case=pr&pin=bad-3", "#case=agents&pin=bad-1", "#case=agents&pin=good-2", "#case=agents&pin=good-3", "#case=agents&pin=bad-3", "#case=tickets&pin=bad-1", "#case=tickets&pin=good-2", "#case=tickets&pin=good-3", "#case=tickets&pin=bad-3", "#case=modules&pin=bad-1", "#case=modules&pin=good-2", "#case=modules&pin=good-3", "#case=modules&pin=bad-3", "#case=pr&highlights=off", "#case=pr&note=claims", "#case=pr&pin=good-1", "#case=pr&pin=bad-2"]</script>
+<script>
     const LABS = [
       {
         id: 'pr',
@@ -370,8 +92,8 @@
         title: 'Pull Request Description',
         metric: '2 min review vs. 15 min slog',
         badStat: '~420 words · Buries the risk',
-        goodStat: '~95 words · Evidence first',
-        badHtml: `## Summary
+        goodStat: 'Short · Picture first',
+        badHtml: `## Overview
 This PR implements a comprehensive, production-ready
 Pomodoro timer feature with modern React best practices
 and clean TypeScript architecture!
@@ -386,29 +108,32 @@ and clean TypeScript architecture!
 ## Notes for Reviewers
 <span class="hl-bad">Please let me know if you have any feedback!
 Everything should work as expected.</span>`,
-        goodHtml: `## Proof
-- <span class="hl-good">25/25 unit &amp; clock-drift tests pass (pnpm vitest run)</span>
-- <span class="hl-good">Manually verified 2h tab-sleep &amp; Safari reload clamp</span>
-- Zero external audio/network dependencies
+        goodHtml: `## Summary
+<span class="hl-good">src/</span>
+<span class="hl-good">├── timer/     # wall-clock engine</span>
+<span class="hl-good">├── ui/        # ring and controls</span>
+<span class="hl-good">├── audio/     # chime</span>
+<span class="hl-good">└── storage/   # save and restore</span>
 
-## Blast Radius &amp; Risk
-- <span class="hl-good">Isolated to new src/timer/, src/ui/, src/audio/, src/storage/</span>
-- <span class="hl-good">Writes versioned localStorage key pomo.v1 only</span>
+## Evidence
+- <span class="hl-good">**Before:** waking 3h after expiry fired the chime</span>
+  <span class="hl-good">**After:** 25/25 unit &amp; clock-drift tests pass (pnpm vitest run)</span>
 
-## Rollback
-- <span class="hl-good">Single git revert; zero schema or API changes</span>
+## Merge Danger
+<span class="hl-good">**Door:** two-way</span>
+Single git revert; zero schema or API changes
 
-## Decisions
-- Wall-clock endsAt seam: docs/adr/001-wall-clock-timer.md`,
+<span class="hl-good">**Blast Radius:** contained</span>
+New modules only; one versioned localStorage key, pomo.v1`,
         badNotes: [
           ['✕', 'Repeats the file list GitHub already shows in the diff tab.'],
           ['✕', 'Claims "everything should work" with zero runnable verification proof.'],
-          ['✕', 'Hides blast radius, state mutations, and rollback strategy.']
+          ['✕', 'Never says how risky the merge is, or how far it reaches.']
         ],
         goodNotes: [
-          ['✓', 'Leads bottom-up with concrete verification proof and exact test command.'],
-          ['✓', 'Explicitly scopes blast radius and versioned storage keys.'],
-          ['✓', 'Gives the reviewer a 1-line rollback plan and links ADR-001 for "why".']
+          ['✓', 'Opens with the smallest picture that shows the change: a five-line file tree.'],
+          ['✓', 'Shows before and after, with the exact test command a reviewer can rerun.'],
+          ['✓', 'Names the merge danger: a two-way door, and the blast radius in one word.']
         ]
       },
       {
@@ -417,7 +142,7 @@ Everything should work as expected.</span>`,
         title: 'AGENTS.md Controller',
         metric: '85% lower always-on token tax',
         badStat: '600+ lines · Loaded every single turn',
-        goodStat: '35 lines · Pointer-driven',
+        goodStat: 'A dozen lines · Pointers only',
         badHtml: `# Engineering Guidelines
 <span class="hl-bad">Always write clean, maintainable, well-documented code.
 Follow SOLID principles and DRY best practices.
@@ -432,28 +157,27 @@ accessibility and add aria-labels where appropriate...
 ## Database Rules
 We use PostgreSQL 16. <span class="hl-bad">Always index foreign keys...</span>`,
         goodHtml: `# AGENTS.md
-## Commands
-- <span class="hl-good">Test: pnpm vitest run (NEVER npm test — watch mode hangs)</span>
-- Typecheck: pnpm typecheck
+## Agent skills
+- <span class="hl-good">Issue tracker: docs/agents/issue-tracker.md</span>
+- <span class="hl-good">Triage labels: docs/agents/triage-labels.md</span>
+- <span class="hl-good">Domain docs: docs/agents/domain.md</span>
 
-## Pointers (Load on Demand)
-- <span class="hl-good">Domain terms: GLOSSARY.md</span>
-- <span class="hl-good">Decisions: docs/adr/</span>
-- <span class="hl-good">Tracker &amp; labels: docs/agents/issue-tracker.md</span>
+## Pointers
+- <span class="hl-good">Commands: the scripts in package.json</span>
+- Decisions: docs/adr/
 
-## Repo-Specific Guardrails (from /retro)
-- <span class="hl-good">Time code MUST accept injected now: () =&gt; number (ADR-001)</span>
-- <span class="hl-good">Hot-table migrations MUST use CREATE INDEX CONCURRENTLY</span>
-- <span class="hl-good">Every window/document listener MUST include unmount test</span>`,
+## Standards
+- <span class="hl-good">Read at review, not here: CODING_STANDARDS.md</span>
+- <span class="hl-good">Mechanical rules live in lint and CI checks</span>`,
         badNotes: [
           ['✕', 'Burns thousands of always-loaded tokens teaching LLMs basics they already know.'],
           ['✕', 'Buries critical repo-specific traps inside generic textbook essays.'],
-          ['✕', 'High cognitive load — humans stop updating it, so it rots immediately.']
+          ['✕', 'Too long to keep up to date, so it goes stale.']
         ],
         goodNotes: [
-          ['✓', 'Every single line prevents a real failure discovered in this specific repo.'],
-          ['✓', 'Uses pointers to GLOSSARY.md & docs/adr/ instead of duplicating prose.'],
-          ['✓', 'Minimal always-on Context Load leaves room for actual code reasoning.']
+          ['✓', 'Mostly pointers: each line sends the agent to a file it opens only when needed.'],
+          ['✓', 'Does not repeat what package.json already says, so it cannot drift out of date.'],
+          ['✓', 'Rules live where they are enforced: automatic checks, and coding standards read at review.']
         ]
       },
       {
@@ -462,7 +186,7 @@ We use PostgreSQL 16. <span class="hl-bad">Always index foreign keys...</span>`,
         title: 'Spec-to-Ticket Slicing',
         metric: 'Unlocks parallel /implement-spec',
         badStat: 'Horizontal layers · Zero parallelism',
-        goodStat: 'Vertical tracer bullets · Clear DAG',
+        goodStat: 'Thin slices you can demo · Clear blockers',
         badHtml: `<span class="hl-bad">Ticket 1: Create all database tables &amp; TypeScript types
   (blocks everything; nothing testable end-to-end)</span>
 
@@ -474,25 +198,25 @@ We use PostgreSQL 16. <span class="hl-bad">Always index foreign keys...</span>`,
 
 <span class="hl-bad">Ticket 4: Write tests and fix integration bugs
   (tests bolted on at the very end!)</span>`,
-        goodHtml: `<span class="hl-good">T1 · Pure Timer Engine + fake-clock /tdd suite</span>
-  blockedBy: none · ships a verified seam immediately
+        goodHtml: `<span class="hl-good">T1 · A focus countdown you can start and pause</span>
+  blockedBy: none · demo: press Start, watch it tick
 
-<span class="hl-good">T2 · TimerRing SVG UI + keyboard controls</span>
+<span class="hl-good">T2 · Breaks, and a long break after each Cycle</span>
   blockedBy: [T1] · <span class="hl-good">parallelizable in wt-t2 ⚡</span>
 
-<span class="hl-good">T3 · Web Audio Chime + mute toggle</span>
+<span class="hl-good">T3 · A chime when an Interval ends, with mute</span>
   blockedBy: [T1] · <span class="hl-good">parallelizable in wt-t3 ⚡</span>
 
-<span class="hl-good">T4 · localStorage persistence + tab-sleep resync</span>
-  blockedBy: [T2, T3] · closes the vertical slice`,
+<span class="hl-good">T4 · The timer survives a reload or a sleeping tab</span>
+  blockedBy: [T2, T3] · demo: reload, the time is right`,
         badNotes: [
           ['✕', 'Horizontal layer tickets force strictly serial work and giant unreviewable diffs.'],
           ['✕', 'Deferring tests to Ticket 4 breaks /tdd and hides broken seams until the end.'],
           ['✕', '/implement-spec cannot parallelize a linear chain.']
         ],
         goodNotes: [
-          ['✓', 'Every ticket carries its own behavioral tests (/tdd) and crisp acceptance criteria.'],
-          ['✓', 'T2 and T3 touch disjoint modules, letting /implement-spec run both concurrently.'],
+          ['✓', 'Every ticket is a thin slice through every layer, with its own tests, that you can demo when it lands.'],
+          ['✓', 'T2 and T3 wait only on T1, so /implement-spec can build both at the same time.'],
           ['✓', 'Each ticket fits comfortably inside a single ~20k fresh context window.']
         ]
       },
@@ -502,7 +226,7 @@ We use PostgreSQL 16. <span class="hl-bad">Always index foreign keys...</span>`,
         title: 'Module Architecture',
         metric: 'Deep module vs. shallow tangle',
         badStat: 'Coupled to globals · Untestable',
-        goodStat: 'Deep seam · 12ms deterministic tests',
+        goodStat: 'Deep module · 12ms deterministic tests',
         badHtml: `// billing.ts (1,420 lines mixing Express, SQL &amp; Stripe)
 export async function handleWebhook(req: Request, res: Response) {
   <span class="hl-bad">const row = await db.query('SELECT * FROM events WHERE id=$1', [req.body.id]);</span>
@@ -533,74 +257,154 @@ export async function <span class="hl-good">processWebhookEvent</span>(
         goodNotes: [
           ['✓', 'Tiny, obvious interface: (event, deps) → "applied" | "duplicate".'],
           ['✓', 'Testable in 12ms with an in-memory or transactional LedgerRepo seam.'],
-          ['✓', 'Encapsulates the idempotency invariant where callers cannot bypass it.']
+          ['✓', 'The rule “one charge per event” lives in one place, and no caller can skip it.']
         ]
       }
     ];
 
-    let activeId = LABS[0].id;
-    let annotateOn = true;
-
-    function render() {
-      document.body.classList.toggle('annotate', annotateOn);
-      const annBtn = document.getElementById('annBtn');
-      annBtn.textContent = `Highlights: ${annotateOn ? 'ON' : 'OFF'}`;
-      annBtn.classList.toggle('active', annotateOn);
-
-      const tabs = document.getElementById('labTabs');
-      tabs.innerHTML = LABS.map(l => `
-        <button type="button" class="lab-tab ${l.id === activeId ? 'active' : ''}" data-id="${l.id}">
-          <span class="lt-skill">${l.skill}</span>
-          <span class="lt-title">${l.title}</span>
-          <span class="lt-metric">${l.metric}</span>
-        </button>
-      `).join('');
-      tabs.querySelectorAll('[data-id]').forEach(b => {
-        b.onclick = () => { activeId = b.dataset.id; render(); };
-      });
-
-      const cur = LABS.find(l => l.id === activeId);
-      document.getElementById('diffGrid').innerHTML = `
-        <article class="side-card bad">
-          <div class="side-head">
-            <span class="side-label">✕ Typical AI Slop</span>
-            <span class="side-stat">${cur.badStat}</span>
-          </div>
-          <pre class="artifact-pre">${cur.badHtml}</pre>
-          <div class="notes-foot">
-            ${cur.badNotes.map(n => `<div class="note-row"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}
-          </div>
-        </article>
-
-        <article class="side-card good">
-          <div class="side-head">
-            <span class="side-label">✓ Disciplined (${cur.skill})</span>
-            <span class="side-stat">${cur.goodStat}</span>
-          </div>
-          <pre class="artifact-pre">${cur.goodHtml}</pre>
-          <div class="notes-foot">
-            ${cur.goodNotes.map(n => `<div class="note-row"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}
-          </div>
-        </article>
-      `;
+// Each pin links an original critique to the corresponding lines (zero-based).
+const anatomy = {
+  pr: {tab:'Pull request', bad:[['File list',6,10],['No proof',13,14],['Missing risk',12,14]],good:[['Small picture',1,5],['Before and after',8,9],['Merge danger',12,16]]},
+  agents:{tab:'Agent instructions',bad:[['Generic rules',1,3],['Buried traps',6,9],['Upkeep burden',11,12]],good:[['Skill pointers',2,4],['No copied commands',7,7],['Rules live elsewhere',11,12]]},
+  tickets:{tab:'Ticket slicing',bad:[['Layer by layer',0,1],['Delayed tests',9,10],['Serial work',3,7]],good:[['Testable slice',0,1],['Parallel work',3,7],['Bounded scope',9,10]]},
+  modules:{tab:'Module design',bad:[['Mixed concerns',0,2],['Global setup',6,7],['Retry race',2,6]],good:[['Narrow interface',1,4],['Test seam',3,3],['Duplicate guard',5,6]]}
+};
+const sides=['bad','good'];
+const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const cases=document.querySelector('#cases');
+const diagrams=document.querySelector('#drawings');
+const panels=document.querySelector('#panels');
+const notes=document.querySelector('#notes');
+const highlight=document.querySelector('#highlights');
+let shown;
+const skillSources=Kit.facts().then(snapshot=>snapshot.skills);
+function readSample(html) {
+  const temp=document.createElement('div');
+  temp.innerHTML=html;
+  const rows=[{html:'',text:''}];
+  function read(node, marked) {
+    if(node.nodeType!==Node.TEXT_NODE) {
+      node.childNodes.forEach(child=>read(child,node.className||marked));
+      return;
     }
+    node.textContent.split('\n').forEach((piece,i)=>{
+      if(i) rows.push({html:'',text:''});
+      const row=rows.at(-1);
+      row.text+=piece;
+      row.html+=marked ? '<span class="'+marked+'">'+escapeText(piece)+'</span>' : escapeText(piece);
+    });
+  }
+  read(temp,'');
+  for(const row of rows) row.words=row.text.split(/\s+/).filter(token=>/[\p{L}\p{N}]/u.test(token)).length;
+  return rows;
+}
+const samples=Object.fromEntries(LABS.map(lab=>[lab.id,Object.fromEntries(sides.map(side=>[side,readSample(lab[side+'Html'])]))]));
+function sheet(lab,side,phone,maxWords) {
+  const rows=samples[lab.id][side];
+  const total=rows.reduce((sum,row)=>sum+row.words,0);
+  const scale=122/maxWords;
+  const left=phone?12:28, width=phone?76:112, top=62;
+  const right=left+width, sectionGap=3;
+  const bottom=top+28+total*scale+rows.filter(row=>!row.text.trim()).length*sectionGap;
+  const pinX=phone?109:203;
+  let y=top+14;
+  const centers=[];
+  const bars=rows.map((row,index)=>{
+    const height=row.words*scale;
+    centers.push(y+height/2);
+    if(!row.text.trim()){y+=sectionGap;return ''}
+    const length=Math.min(1,.32+row.text.trim().length/80);
+    const count=Math.max(1,Math.round(height/3));
+    const lines=Array.from({length:count},(_,i)=>{
+      const w=(width-18)*(i===count-1?length:1);
+      return `<rect class="rule" data-row="${index}" x="${left+9}" y="${y+i*height/count}" width="${w}" height="${Math.max(.6,height/count*.63)}"/>`;
+    }).join('');
+    y+=height;
+    return lines;
+  }).join('');
+  const pins=anatomy[lab.id][side].map(([label,start,end],i)=>({label,start,end,i})).sort((a,b)=>a.start-b.start);
+  const targets=pins.map(({label,start,end,i},order)=>{
+    const cy=79+order*48;
+    const anchor=centers[Math.min(start,rows.length-1)];
+    return `<g class="pin" role="button" tabindex="0" data-pin="${side}-${i+1}" aria-label="${label}" data-tip-html="tip-${side}-${i}">
+      <rect x="${pinX-13}" y="${cy-22}" width="${phone?200:220}" height="44" rx="8"/>
+      <path d="M${right-7} ${anchor} H${right+3} L${pinX-10} ${cy} H${pinX}"/>
+      <circle cx="${pinX}" cy="${cy}" r="5"/><text x="${pinX+12}" y="${cy+5}">${label}</text></g>`;
+  }).join('');
+  return `<text class="sheet-title" x="${left}" y="34">${side==='bad'?'Typical AI slop':'Disciplined draft'}</text>
+    <text class="count" x="${phone?293:436}" y="32" text-anchor="end" data-fig="illustrative">${total} words</text>
+    <path class="sheet" d="M${left} ${top} H${right-12} L${right} ${top+12} V${bottom} H${left} Z"/>
+    <path class="fold" d="M${right-12} ${top} v12 h12 Z"/>${bars}<g data-group="pins">${targets}</g>`;
+}
+function renderCase(lab) {
+  const data=samples[lab.id];
+  skillSources.then(skills=>{
+    if(shown!==lab.id)return;
+    const skill=skills.find(s=>'/'+s.id===lab.skill.split(' ')[0]);
+    if(skill)document.querySelector('#source').href=skill.url;
+  });
+  const maxWords=Math.max(...sides.map(s=>data[s].reduce((n,row)=>n+row.words,0)));
+  document.querySelector('#caseTitle').textContent=lab.title;
+  diagrams.innerHTML=['wide','phone'].map(layout=>{
+    const phone=layout==='phone';
+    return `<svg data-layout="${layout}" data-diagram="document-anatomy" role="img" aria-label="${lab.title}. Compare document lengths and select a pin to highlight its passage." viewBox="0 0 ${phone?'310 452':'920 232'}">
+    <path stroke="var(--hairline-strong)" d="${phone?'M8 228H302':'M460 16V216'}"/>
+    ${sides.map((side,i)=>`<g class="${side}" transform="translate(${!phone&&i?460:0} ${phone&&i?226:0})">${sheet(lab,side,phone,maxWords)}</g>`).join('')}</svg>`;
+  }).join('');
+  panels.innerHTML=sides.map(side=>`<article class="${side}" data-test="${side==='bad'?'slop':'good'}"><h2>${side==='bad'?'Typical draft':lab.skill}</h2>
+    <pre>${data[side].map(row=>'<span class="line">'+row.html+'</span>').join('\n')}</pre>
+    ${lab[side+'Notes'].map(([,note],i)=>{
+      let tip=escapeText(note);
+      if(lab.id==='modules' && side==='good' && i===1) tip=tip.replace(' in 12ms','');
+      tip=tip.replace(/~20k|6 globals|thousands of always-loaded tokens/g, value=>'<span data-fig="illustrative">'+value+'</span>');
+      return '<template id="tip-'+side+'-'+i+'">'+tip+'</template>';
+    }).join('')}</article>`).join('');
+  const observations=[lab.metric,lab.badStat,lab.goodStat].map((s,i)=>{
+    if(lab.id==='pr'||lab.id==='agents') return i?s.split(' · ')[1]:'';
+    if(lab.id==='modules'&&i===2) return s.split(' · ')[0];
+    return s;
+  }).filter(Boolean);
+  cases.querySelector('[data-id="'+lab.id+'"]').dataset.tip=[lab.skill,...observations].join(' · ');
+}
+function render() {
+  const lab=LABS.find(x=>x.id===Kit.state.get('case'))||LABS[0];
+  if(shown!==lab.id){renderCase(lab);shown=lab.id}
+  const selected=Kit.state.get('pin');
+  const on=Kit.state.get('highlights')!=='off';
+  document.body.classList.toggle('marked',on&&!selected);
+  highlight.setAttribute('aria-pressed',on);
+  highlight.textContent='Highlights '+(on?'on':'off');
+  cases.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===lab.id));
+  diagrams.querySelectorAll('[data-pin]').forEach(g=>g.setAttribute('aria-pressed',selected===g.dataset.pin));
+  for(const side of sides){
+    const index=anatomy[lab.id][side].findIndex((_,i)=>selected===side+'-'+(i+1));
+    const pin=anatomy[lab.id][side][index];
+    panels.querySelectorAll('.'+side+' .line').forEach((line,i)=>line.classList.toggle('chosen',!!pin&&on&&i>=pin[1]&&i<=pin[2]));
+    diagrams.querySelectorAll('.'+side+' [data-row]').forEach(bar=>{
+      const i=Number(bar.dataset.row);
+      bar.classList.toggle('chosen',!!pin&&i>=pin[1]&&i<=pin[2]);
+    });
+    panels.querySelector('.'+side+' h2').textContent=(side==='bad'?'Typical draft':lab.skill)+(pin?' · '+pin[0]:'');
+  }
+  notes.open=Kit.state.get('note')==='claims';
+}
+cases.innerHTML=LABS.map(lab=>`<button type="button" data-test="case" class="kit-btn" data-id="${lab.id}" data-tip="${escapeText(lab.title+' · '+lab.skill)}">${anatomy[lab.id].tab}</button>`).join('');
+cases.onclick=e=>{const b=e.target.closest('button');if(b)Kit.state.set({case:b.dataset.id,pin:null})};
+function selectPin(e){
+  const pin=e.target.closest('[data-pin]');
+  if(pin)Kit.state.set({case:shown,pin:Kit.state.get('pin')===pin.dataset.pin?null:pin.dataset.pin,highlights:null});
+}
+diagrams.onclick=selectPin;
+diagrams.onkeydown=e=>{if(['Enter',' '].includes(e.key)&&e.target.closest('[data-pin]')){e.preventDefault();selectPin(e)}};
+highlight.onclick=()=>Kit.state.set({case:shown,highlights:highlight.getAttribute('aria-pressed')==='true'?'off':null});
+notes.ontoggle=()=>{if(notes.open!==(Kit.state.get('note')==='claims'))Kit.state.set({note:notes.open?'claims':null})};
+Kit.facts().then(facts=>{
+  const relevant=facts.claims.filter(item=>item.status==='unverified'&&/pull request|agent instructions|deep-module/.test(item.claim));
+  document.querySelector('#claims').innerHTML=relevant.map(({claim})=>'<li>'+escapeText(claim).replace(/85%|2 minutes|15 minutes|~420 words|600\+ lines|12ms/g,q=>'<span data-fig="unverified">'+q+'</span>')+'</li>').join('');
+});
+Kit.state.onChange(render);
+render();
 
-    document.getElementById('annBtn').onclick = () => { annotateOn = !annotateOn; render(); };
-
-    // Synced Paper / Obsidian Theme
-    function setTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      document.getElementById('themeText').textContent = t === 'obsidian' ? 'Paper' : 'Obsidian';
-      try { localStorage.setItem('pocock-atlas-theme', t); } catch (e) {}
-    }
-    const savedTheme = (() => { try { return localStorage.getItem('pocock-atlas-theme'); } catch (e) { return null; } })();
-    setTheme(savedTheme || 'paper');
-    document.getElementById('themeBtn').onclick = () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      setTheme(cur === 'obsidian' ? 'paper' : 'obsidian');
-    };
-
-    render();
-  </script>
+</script>
 </body>
 </html>

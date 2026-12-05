@@ -7,444 +7,96 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F6F4EE;
-      --surface: #FFFFFF;
-      --surface-recessed: #EFECE4;
-      --surface-code: #FAF8F3;
-      --ink: #181715;
-      --ink-2: #55514A;
-      --ink-3: #868076;
-      --hairline: #E4DFD4;
-      --hairline-strong: #CEC7B8;
-
-      --spine: #0D6E64;
-      --spine-tint: rgba(13, 110, 100, 0.075);
-      --spine-border: rgba(13, 110, 100, 0.30);
-
-      --reset: #C25E12;
-      --reset-tint: rgba(194, 94, 18, 0.085);
-      --reset-border: rgba(194, 94, 18, 0.35);
-
-      --shadow-card: 0 1px 2px rgba(24, 23, 21, 0.04), 0 4px 12px rgba(24, 23, 21, 0.03);
-      --r-sm: 8px;
-      --r-md: 12px;
-      --r-lg: 16px;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    [data-theme="obsidian"] {
-      --bg: #0F1114;
-      --surface: #171A1F;
-      --surface-recessed: #13161B;
-      --surface-code: #12151A;
-      --ink: #F0EDE6;
-      --ink-2: #A6A198;
-      --ink-3: #706C65;
-      --hairline: #252A32;
-      --hairline-strong: #373E49;
-
-      --spine: #2DD4BF;
-      --spine-tint: rgba(45, 212, 191, 0.08);
-      --spine-border: rgba(45, 212, 191, 0.30);
-
-      --reset: #F59E0B;
-      --reset-tint: rgba(245, 158, 11, 0.11);
-      --reset-border: rgba(245, 158, 11, 0.35);
-
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-    }
-
-    code, pre { font-family: var(--font-mono); }
-
-    .topbar {
-      position: sticky;
-      top: 33px;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .topbar-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-      padding: 12px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand h1 {
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 400;
-      line-height: 1;
-    }
-
-    .brand h1 em { font-style: italic; color: var(--spine); }
-
-    .site-nav {
-      display: inline-flex;
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 2px;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 6px;
-      text-decoration: none;
-      color: var(--ink-2);
-      transition: all 140ms ease;
-    }
-
-    .nav-link:hover { color: var(--ink); }
-    .nav-link.active {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 0.78rem;
-      font-weight: 500;
-      font-family: var(--font-sans);
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-
-    .btn:hover { border-color: var(--hairline-strong); color: var(--ink); }
-    .btn.primary { background: var(--spine); border-color: var(--spine); color: #FFFFFF; }
-    [data-theme="obsidian"] .btn.primary { color: #0F1114; font-weight: 600; }
-
-    .page {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 26px 28px 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .sec-head h2 {
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 400;
-    }
-
-    .sec-head p { font-size: 0.84rem; color: var(--ink-3); }
-
-    /* Composer Card */
-    .composer-grid {
-      display: grid;
-      grid-template-columns: 380px minmax(0, 1fr);
-      gap: 22px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-
-    .panel-head {
-      padding: 13px 18px;
-      border-bottom: 1px solid var(--hairline);
-      background: var(--surface-recessed);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--ink-2);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .panel-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .sit-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .sit-btn {
-      text-align: left;
-      font-family: inherit;
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 9px 11px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: all 140ms ease;
-    }
-
-    .sit-btn:hover { border-color: var(--hairline-strong); }
-    .sit-btn.active {
-      background: var(--spine-tint);
-      border-color: var(--spine);
-    }
-
-    .sit-btn strong { font-size: 0.8rem; color: var(--ink); }
-    .sit-btn span { font-family: var(--font-mono); font-size: 0.67rem; color: var(--spine); }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 8px 11px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--hairline-strong);
-      background: var(--surface-code);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      outline: none;
-    }
-
-    .field input:focus,
-    .field textarea:focus { border-color: var(--spine); }
-
-    .field textarea { resize: vertical; min-height: 68px; }
-
-    /* Output Sequence Strip */
-    .seq-strip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--hairline);
-      background: var(--spine-tint);
-    }
-
-    .seq-step {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--spine-border);
-      color: var(--spine);
-    }
-
-    .seq-step.is-clear {
-      border-color: var(--reset-border);
-      background: var(--reset-tint);
-      color: var(--reset);
-    }
-
-    .prompt-out {
-      background: var(--surface-code);
-      padding: 18px 20px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      line-height: 1.62;
-      color: var(--ink);
-      white-space: pre-wrap;
-      word-break: break-word;
-      min-height: 210px;
-    }
-
-    .rule-note {
-      padding: 12px 18px;
-      border-top: 1px solid var(--hairline);
-      font-size: 0.8rem;
-      color: var(--ink-2);
-      background: color-mix(in srgb, var(--surface-recessed) 50%, var(--surface));
-    }
-
-    /* Starter Artifact Templates */
-    .tmpl-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--hairline);
-      background: var(--surface-recessed);
-    }
-
-    .tmpl-tab {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 6px;
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--ink-2);
-      cursor: pointer;
-    }
-
-    .tmpl-tab.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-      font-weight: 600;
-    }
-
-    .tmpl-actions {
-      margin-left: auto;
-      display: flex;
-      gap: 8px;
-    }
-
-    .tmpl-pre {
-      background: var(--surface-code);
-      padding: 20px 22px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      line-height: 1.6;
-      color: var(--ink);
-      white-space: pre-wrap;
-      overflow-x: auto;
-    }
-
-    @media (max-width: 960px) {
-      .composer-grid { grid-template-columns: 1fr; }
-      .topbar-inner, .page { padding-left: 16px; padding-right: 16px; }
-    }
-  </style>
+  <script src="assets/kit.js"></script>
+  <link rel="stylesheet" href="assets/kit.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans)}
+main{width:min(1250px,calc(100% - 72px));margin:38px auto 28px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font-serif);font-weight:400}
+h1{font-size:clamp(44px,5.6vw,78px);letter-spacing:-.045em;line-height:1}
+h1 em{color:var(--spine);font-weight:400}
+.intro{margin:12px 0 28px;color:var(--ink-2);line-height:1.5}
+.workbench{display:grid;grid-template-columns:245px minmax(0,1fr);border-block:1px solid var(--hairline-strong)}
+.choices{padding:16px 20px 16px 0;display:grid;gap:10px}
+.caption{font:600 11px/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2)}
+.choices button,.files button{font:inherit;cursor:pointer;color:var(--ink);background:transparent;border:0}
+.choices button{font-size:14px;min-height:40px;width:100%;display:flex;align-items:center;gap:9px;border-radius:4px;padding:4px 10px;text-align:left}
+.choices button::before{content:'';flex:none;width:7px;height:7px;border:1px solid var(--ink-3);border-radius:50%}
+.choices button[aria-pressed=true]{color:var(--spine);background:var(--spine-tint);font-weight:600}
+.choices button[aria-pressed=true]::before{background:var(--spine);border-color:var(--spine)}
+.choices button:hover,.files button:hover{background:var(--surface-recessed)}
+.route{min-width:0;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid var(--hairline-strong);background-color:var(--surface-code);background-image:radial-gradient(var(--hairline) .85px,transparent .85px);background-size:16px 16px}
+#long-chat{max-width:76ch;padding:12px 24px 20px}
+.route h2{font-size:32px;line-height:1.1;margin:20px 24px 0}
+#scenario-note{margin:7px 24px 8px;max-width:72ch;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.kit-label.step{font:500 14px var(--font-mono)}
+.kit-caption.phase{font-size:12px;letter-spacing:.08em}
+.cut-label{fill:var(--reset);font:500 13px var(--font-mono)}
+.rail{stroke-dasharray:4 5}
+.route-foot{display:flex;gap:15px;align-items:center;flex-wrap:wrap;padding:12px 24px;background:var(--surface-recessed);border-top:1px solid var(--hairline);font:12px/1.5 var(--font-mono)}
+.route-foot span+span{color:var(--spine)}
+[hidden]{display:none!important}
+.edit{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.75fr);gap:40px;margin:32px 0}
+h3{font-size:30px;margin-bottom:14px}
+.field{display:block;margin:10px 0;color:var(--ink-2);font:500 13px/1.4 var(--font-sans)}
+input,textarea{display:block;width:100%;min-height:42px;font:14px var(--font-sans);padding:8px 11px;border:1px solid var(--hairline-strong);background:var(--surface);color:var(--ink);border-radius:5px;margin-top:5px}
+textarea{resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:var(--ink-3)}
+.key{font:600 12px var(--font-mono);color:var(--spine);margin-right:8px}
+.output{border-left:3px solid var(--spine);background:var(--surface);padding:18px 24px;min-width:0}
+.output header,.file-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.output h3{margin:0}
+pre{font:14px/1.65 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0}
+mark{background:var(--spine-tint);border-bottom:1px dotted var(--spine);color:var(--spine)}
+mark.active{outline:1px solid var(--spine);background:var(--spine-tint)}
+summary{padding:9px 0;min-height:40px}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.files button{font:13px var(--font-mono);min-height:40px;border:1px solid var(--hairline-strong);border-radius:5px;padding:6px 12px}
+.files button[aria-selected=true]{background:var(--spine);color:var(--surface)}
+.file-actions{justify-content:flex-end}
+.file-panel{padding:16px;background:var(--surface-code);border:1px solid var(--hairline)}
+.kit-btn{min-height:40px}
+@media(min-width:701px) and (max-width:1050px){.workbench{grid-template-columns:180px minmax(0,1fr)}main{width:calc(100% - 32px)}.kit-label.step{font-size:17px}}
+@media(max-width:700px){#scenario-note{margin-inline:16px}main{width:calc(100% - 32px);margin-top:24px}.intro{font-size:14px;margin:10px 0 16px}.workbench,.edit{display:block}.choices{display:grid;grid-template-columns:1fr 1fr;padding:10px 0}.choices button{font-size:13px}.route{border:1px solid var(--hairline-strong)}.route h2{font-size:28px;margin:12px 16px 0}.route-foot{padding:9px 12px;gap:10px}.edit{margin:24px 0}.output{margin-top:18px;padding:14px}.kit-label.step{font-size:15px}.files button{font-size:12px}}
+@media(min-width:701px) and (max-width:1050px){.workbench{display:block}.choices{grid-template-columns:1fr 1fr}.choices [data-group]{display:flex}.choices button{width:auto}.route{border:1px solid var(--hairline-strong)}}
+</style>
 </head>
 <body><nav id="ms-homebar" class="ms-homebar" aria-label="All sites"><a href="https://mastery-sites.stenguye.workers.dev/">All sites</a></nav>
 <style>#ms-homebar{height:auto;min-height:0;max-height:none;width:auto;max-width:none;overflow:visible;margin:0;border:0;align-self:auto;flex:none;float:none;transition:none;position:sticky;top:0;z-index:2147483647;display:block;padding:8px 14px;background:#111827;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid #1f2937}#ms-homebar a{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:#93c5fd;text-decoration:none}#ms-homebar a:hover{text-decoration:underline;color:#bfdbfe}</style>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <h1>Prompt &amp; Artifact <em>Composer</em></h1>
-      </div>
-      <nav class="site-nav" aria-label="Companion pages">
-        <a class="nav-link" href="index.html">Atlas</a>
-        <a class="nav-link" href="paths.html">Paths</a>
-        <a class="nav-link" href="pomodoro.html">Pomodoro</a>
-        <a class="nav-link" href="legacy.html">Legacy</a>
-        <a class="nav-link" href="drills.html">Drills</a>
-        <a class="nav-link active" href="composer.html">Composer</a>
-        <a class="nav-link" href="craft.html">Craft Lab</a>
-      </nav>
-      <button id="themeBtn" class="btn" type="button"><span id="themeText">Obsidian</span></button>
-    </div>
-  </header>
-
-  <main class="page">
-    <!-- 1. LIVE SESSION LAUNCHER -->
-    <section>
-      <div class="sec-head">
-        <h2>Session Prompt Launcher</h2>
-        <p>Pick your situation, fill in 2–3 quick details, and copy a disciplined starter prompt straight into your coding agent.</p>
-      </div>
-
-      <div class="composer-grid">
-        <div class="panel">
-          <div class="panel-head"><span>1 · Configure Situation</span></div>
-          <div class="panel-body">
-            <div class="sit-grid" id="sitGrid"></div>
-            <div id="fieldsWrap" style="display:flex; flex-direction:column; gap:12px;"></div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <span id="outLabel">2 · Copy-Ready Starter Prompt</span>
-            <button id="copyPromptBtn" class="btn primary" type="button" style="padding:4px 11px; font-size:0.74rem;">Copy Prompt</button>
-          </div>
-          <div class="seq-strip" id="seqStrip"></div>
-          <pre class="prompt-out" id="promptOut"></pre>
-          <div class="rule-note" id="ruleNote"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. STARTER REPO ARTIFACT TEMPLATES -->
-    <section>
-      <div class="sec-head">
-        <h2>Starter Repo Artifacts (v1.3.2 Conventions)</h2>
-        <p>Ready-to-drop Markdown files following the <code>GLOSSARY.md</code>, ADR, and lean <code>AGENTS.md</code> conventions.</p>
-      </div>
-
-      <div class="panel">
-        <div class="tmpl-tabs" id="tmplTabs"></div>
-        <pre class="tmpl-pre" id="tmplPre"></pre>
-      </div>
-    </section>
-  </main>
-
-  <script>
+<header class="kit-header" data-kit="site-header">
+  <a class="kit-brand" href="index.html"><img src="assets/img/matt-pocock.jpg" width="36" height="36" alt="Matt Pocock"><span>Skills <em>Atlas</em></span></a>
+  <button class="kit-menu" type="button" aria-expanded="false" aria-controls="kit-site-nav">Pages</button>
+  <nav class="kit-nav" id="kit-site-nav" data-kit="site-nav" aria-label="Site">
+    <div class="kit-nav-group" data-nav-group="understand"><span class="kit-nav-label">Understand</span><a href="index.html">Atlas</a><a href="paths.html">Paths</a></div>
+    <div class="kit-nav-group" data-nav-group="watch"><span class="kit-nav-label">Watch</span><a href="pomodoro.html">Pomodoro</a><a href="legacy.html">Legacy</a></div>
+    <div class="kit-nav-group" data-nav-group="do"><span class="kit-nav-label">Do</span><a href="drills.html">Drills</a><a href="craft.html">Craft Lab</a><a href="composer.html">Composer</a></div>
+  </nav>
+  <div class="kit-tools" data-kit="page-tools"><button class="kit-btn" type="button" data-test="theme">Obsidian</button></div>
+</header>
+<main>
+<h1>Compose your <em>starter prompt.</em></h1>
+<p class="intro">Choose a situation, add your details, and copy the prompt into your coding agent.</p>
+<section class="workbench" aria-label="Choose a session route">
+<div class="choices" id="choices"></div>
+<div class="route"><div><h2 id="route-title"></h2><p id="scenario-note" data-test="scenario-note"></p></div><div id="drawing"></div><div id="long-chat" hidden></div><p class="route-foot" id="artifacts"></p></div>
+</section>
+<section class="edit" aria-label="Customize your prompt"><div><h3>Your details</h3><div id="fields" data-group="fields"></div></div>
+<div class="output"><header><h3>Starter prompt</h3><button class="kit-btn kit-btn-primary" id="copy" data-test="copy">Copy Prompt</button></header><pre data-test="prompt" id="prompt"></pre></div></section>
+<details class="kit-toggle" id="library"><summary>Starter repo files · v1.3.2</summary>
+<div id="tabs" class="files" data-group="files" role="tablist" aria-label="Starter repo files"></div><div class="file-panel" role="tabpanel" id="file-panel"><div class="file-actions"><button class="kit-btn" id="copy-file">Copy</button><button class="kit-btn" id="download" data-test="download">Download .md</button></div><pre id="file-content"></pre></div></details>
+<nav class="kit-pager" data-kit="pager" aria-label="Previous and next page">
+  <a rel="prev" href="craft.html">Craft Lab</a>
+</nav></main>
+<script type="application/json" id="kit-states">["#situation=feature","#situation=foggy","#situation=setup","#situation=bug","#situation=handoff","#situation=sme","#file=glossary","#file=glossary-map","#file=adr","#file=agents"]</script>
+<script>
     const SITUATIONS = [
       {
         id: 'feature', label: 'New Feature', cmd: '/grill-with-docs',
-        seq: ['/grill-with-docs', '/to-spec', '/to-tickets', '✂ /clear', '/implement-spec', '/code-review', '/pr'],
-        rule: 'Keep steps 1–3 in ONE unbroken context window. Clear context completely before running /implement or /implement-spec.',
+        note: "Know what you want built? Start here. Small enough for one chat? Then run /implement right there. Bigger? Plan it in one chat, clear the chat, then build from the tickets.",
+        seq: ['/grill-with-docs', '/to-spec', '/to-tickets', '✂ /clear', '/implement-spec', '/pr', '/retro'],
+        rule: 'Keep steps 1–3 in one unbroken chat. Do not compact or clear until after /to-tickets. Then clear before /implement or /implement-spec. Small job: skip the spec and tickets and run /implement in the planning chat.',
         fields: [
           { key: 'goal', label: 'What are you building?', placeholder: 'e.g. Keyboard shortcuts for the Pomodoro timer' },
           { key: 'scope', label: 'Key constraints / non-goals', placeholder: 'e.g. Ignore inputs, no external deps, local-first only' },
@@ -460,8 +112,9 @@ Interview me relentlessly down every branch of the design tree before we write a
       },
       {
         id: 'bug', label: 'Stubborn Bug', cmd: '/diagnosing-bugs',
-        seq: ['/diagnosing-bugs', '/tdd', '/code-review', '/pr', '/retro'],
-        rule: 'Start in a FRESH context window. Refuse any code edits until a single deterministic command reproduces the failure.',
+        note: "Hard bug that resists a first look? Start here: no fixes until one command shows the bug every time. Then run /retro in the same chat. Report from someone else? Use /triage first.",
+        seq: ['/diagnosing-bugs', '/retro'],
+        rule: 'No code edits until a single command reproduces the failure every time. After the fix, run /retro in the same chat.',
         fields: [
           { key: 'issue', label: 'Issue ID / Title', placeholder: 'e.g. #811 Duplicate charge on Stripe retry' },
           { key: 'symptom', label: 'Observed symptom', placeholder: 'e.g. Parallel webhook retries both create a Charge row' },
@@ -472,28 +125,27 @@ Interview me relentlessly down every branch of the design tree before we write a
 Observed symptom: ${v.symptom || '<what breaks and when>'}
 Area: ${v.area || '<module or file path>'}
 
-Do not theorize or patch production code yet. First build a single deterministic red-repro command that fails on this exact bug, minimize it, isolate root cause, fix it, and lock in a regression test (note any missing seam if untestable).`
+Do not theorize or patch production code yet. First build one command that fails every time on this exact bug. Then narrow it down, find the root cause, fix it, and add a test so it stays fixed. If there is no good place for that test, say so.`
       },
       {
-        id: 'handoff', label: 'Context > 100k', cmd: '/handoff',
-        seq: ['/handoff', '✂ /clear', 'Paste into fresh 0k window'],
-        rule: 'Never let auto-compaction blur settled constraints past ~100–125k tokens. Run /handoff, clear, and paste the output into a fresh window.',
+        id: 'handoff', label: 'Chat getting long', cmd: '/compact',
+        note: "Chat getting long? Wait for a stopping point, then take the first that fits: carry on, /clear, /handoff, a subagent, /compact.",
+        seq: ['Carry on', '/clear', '/handoff', 'Subagent', '/compact'],
+        rule: 'Ask at a stopping point, in order. The first yes wins. In the middle of a step? Carry on, or pass the rest to subagents.',
         fields: [
-          { key: 'next', label: 'Exact next step after clearing', placeholder: 'e.g. Run /to-spec for Team Study Rooms' },
-          { key: 'keep', label: 'Must-preserve decisions', placeholder: 'e.g. SSE over WebSockets, 6-char room code, 2h idle TTL' }
+          { key: 'next', label: 'What comes next?', placeholder: 'e.g. QA the timer in Safari' },
+          { key: 'keep', label: 'What must it keep?', placeholder: 'e.g. wall-clock endsAt decision, files changed so far' }
         ],
-        build: v => `/handoff
+        build: v => `/compact Next we are going to: ${v.next || '<next step>'}. Keep: ${v.keep || '<settled decisions & file paths>'}.
 
-We are approaching the context limit and will clear into a fresh window.
-Next step in the new window: ${v.next || '<next command or ticket>'}
-Make sure the handoff explicitly preserves: ${v.keep || '<settled decisions & file paths>'}
-
-Compress settled decisions, dead ends we already ruled out, modified files, and the exact next command so a fresh 0k agent can resume immediately.`
+Work moving to another tool, folder or person? Use this line instead:
+/handoff Next session: ${v.next || '<next step>'}`
       },
       {
         id: 'foggy', label: 'Foggy Big Idea', cmd: '/wayfinder',
-        seq: ['/wayfinder', '/research', '/prototype', '/handoff', '→ /to-spec'],
-        rule: 'Don’t force a sprawling idea straight into /to-spec. Settle macro decisions first, then converge back to Step 02.',
+        note: "Too big for one chat? Start here with /wayfinder. Found out while grilling? Switch to it then. Both return to 02 /to-spec.",
+        seq: ['/wayfinder', 'Settle each ticket', '→ /to-spec'],
+        rule: 'Don’t force a sprawling idea straight into /to-spec. Settle one decision ticket per chat. When the map is clear, go to Step 02.',
         fields: [
           { key: 'goal', label: 'High-level initiative', placeholder: 'e.g. Team Study Rooms with live presence' },
           { key: 'unknowns', label: 'Biggest unknowns', placeholder: 'e.g. Transport (SSE vs WS), auth model, mobile layout' }
@@ -503,11 +155,12 @@ Compress settled decisions, dead ends we already ruled out, modified files, and 
 Initiative: ${v.goal || '<foggy high-level goal>'}
 Known unknowns: ${v.unknowns || '<what feels fuzzy or risky>'}
 
-Map this into explicit decision tickets so we can settle unknowns systematically (via /research or /prototype where needed) before writing a spec.`
+Chart this as a map of decision tickets on the issue tracker, so we can settle them one per chat (research, prototype or interview) before writing a spec.`
       },
       {
         id: 'sme', label: 'Ask a Colleague', cmd: '/to-questionnaire',
-        seq: ['/to-questionnaire', 'Send async .md', '→ /to-spec'],
+        note: "Stuck on a question only a colleague can answer? /to-questionnaire writes them a short form to fill in. Take their answers to /grill-with-docs or /to-spec.",
+        seq: ['/to-questionnaire', 'Send async .md', '→ /grill-with-docs'],
         rule: 'Never guess product, legal, or stakeholder rules mid-grilling. Capture crisp decision-oriented questions in an async Markdown form.',
         fields: [
           { key: 'who', label: 'Who is answering?', placeholder: 'e.g. Product Lead + Legal counsel' },
@@ -522,18 +175,19 @@ Interview me briefly about the send, then write a concise async Markdown questio
       },
       {
         id: 'setup', label: 'New Repo Setup', cmd: '/setup-matt-pocock-skills',
+        note: "Skills not set up in this project yet? Run this once. Then clear the chat and start your first feature.",
         seq: ['/setup-matt-pocock-skills', '✂ /clear', '/grill-with-docs'],
         rule: 'Run once per repository in a standalone session, then clear before starting your first feature.',
         fields: [
-          { key: 'tracker', label: 'Issue tracker preference', placeholder: 'e.g. GitHub Issues (gh) or local .scratch/issues/' },
-          { key: 'mono', label: 'Single app or monorepo?', placeholder: 'e.g. Single app (root GLOSSARY.md) or Monorepo (GLOSSARY-MAP.md)' }
+          { key: 'tracker', label: 'Issue tracker preference', placeholder: 'e.g. GitHub Issues (gh), or local .scratch/' },
+          { key: 'mono', label: 'Keep the default triage labels?', placeholder: 'e.g. Yes (recommended)' }
         ],
         build: v => `/setup-matt-pocock-skills
 
 Tracker preference: ${v.tracker || 'GitHub Issues (gh)'}
-Repo layout: ${v.mono || 'Single app (root GLOSSARY.md)'}
+Triage labels: ${v.mono || 'Keep the defaults'}
 
-Inspect the repo, configure docs/agents/ and GLOSSARY.md (or GLOSSARY-MAP.md), wire triage labels, and append the minimal pointer block to AGENTS.md.`
+Inspect the repo, show me what you found, then write docs/agents/ and the Agent skills block in AGENTS.md or CLAUDE.md. Use a single root GLOSSARY.md unless you find a monorepo.`
       }
     ];
 
@@ -541,61 +195,57 @@ Inspect the repo, configure docs/agents/ and GLOSSARY.md (or GLOSSARY-MAP.md), w
       {
         id: 'glossary',
         filename: 'GLOSSARY.md',
-        content: `# Domain Glossary
+        content: `# Pomodoro Timer
 
-Canonical ubiquitous language for this repository. Every spec, ticket, ADR, and code symbol should use these exact terms.
+A local-first timer that alternates focus blocks and breaks.
 
-## Core Terms
+## Language
 
-- **Interval**: A single timed block (Focus 25m, Short Break 5m, or Long Break 15m). Never call this a "round" or "session".
-- **Cycle**: Four completed Focus Intervals, after which a Long Break triggers.
-- **Session State**: One of \`idle | running | paused | completed\`.
-- **Wall-Clock Deadline (\`endsAt\`)**: Absolute epoch ms timestamp used to compute remaining time (\`Math.max(0, endsAt - now())\`), eliminating background-tab tick drift.
+**Interval**:
+A single timed block: Focus (25 min), Short Break (5 min) or Long Break (15 min).
+_Avoid_: Round, session
 
-## Naming Rules
+**Cycle**:
+Four completed Focus Intervals, after which a Long Break follows.
+_Avoid_: Set, loop
 
-- Prefer domain nouns over framework nouns (\`Interval\`, not \`TimerSlice\`).
-- Update this file inline during \`/grill-with-docs\` whenever a new term settles.
+**Session State**:
+Where the timer is: idle, running, paused or completed.
+_Avoid_: Status, mode
+
+**Deadline**:
+The moment the current Interval ends.
+_Avoid_: Timeout, expiry
 `
       },
       {
         id: 'glossary-map',
         filename: 'GLOSSARY-MAP.md',
-        content: `# Glossary Map (Monorepo Bounded Contexts)
+        content: `# Glossary Map
 
-Load ONLY the glossary for the bounded context you are editing. Do not conflate identically named terms across contexts.
+## Contexts
 
-| Bounded Context | Path | Owns |
-| :--- | :--- | :--- |
-| **Billing** | \`packages/billing/GLOSSARY.md\` | Invoice, Charge, IdempotencyKey, WebhookEvent |
-| **Auth** | \`packages/auth/GLOSSARY.md\` | Tenant, Member, Session, Role |
-| **Web App** | \`packages/web/GLOSSARY.md\` | Workspace, View, ShortcutGuard |
+- [Billing](./packages/billing/GLOSSARY.md): charges customers and records webhook events
+- [Auth](./packages/auth/GLOSSARY.md): tenants, members and sessions
+- [Web App](./packages/web/GLOSSARY.md): workspaces and views
+
+## Relationships
+
+- **Web App → Billing**: the Web App shows Invoices that Billing owns
+- **Billing → Auth**: Billing refers to a Tenant by ID only
 `
       },
       {
         id: 'adr',
-        filename: '001-wall-clock-timer.md',
-        content: `# ADR-001: Compute Remaining Time from Wall-Clock Deadlines
+        filename: '0001-wall-clock-timer.md',
+        content: `# Compute remaining time from wall-clock deadlines
 
-- **Status:** Accepted
-- **Date:** 2026-11-24
-- **Context:** Browsers throttle \`setInterval\` to <=1 tick/minute in background tabs and suspend timers entirely during laptop/phone sleep. Decrementing a counter each second causes multi-minute drift.
-
-## Decision
-
-Store an absolute epoch timestamp (\`endsAt\`) when an Interval starts and compute remaining time purely as:
-
-\`\`\`ts
-remainingMs = Math.max(0, endsAt - now());
-\`\`\`
-
-All time-dependent functions accept an injectable \`now: () => number\` clock seam for deterministic unit testing.
+Browsers slow or pause timers in background tabs and during sleep, so a counter that ticks down once a second drifts. We store an absolute end time (\`endsAt\`) when an Interval starts and compute \`remainingMs = Math.max(0, endsAt - now())\`, with \`now\` passed in so tests control the clock.
 
 ## Consequences
 
-- Zero drift across background tabs and device sleep.
 - Pause must snapshot \`remainingMs\` and recompute \`endsAt\` on resume.
-- Waking long past \`endsAt\` clamps cleanly to \`0\` in \`completed\` state without auto-starting unattended breaks.
+- Waking long past \`endsAt\` lands on \`completed\` at \`0\`. Breaks never start unattended.
 `
       },
       {
@@ -603,143 +253,236 @@ All time-dependent functions accept an injectable \`now: () => number\` clock se
         filename: 'AGENTS.md',
         content: `# AGENTS.md
 
-Lean executive controller for coding agents. Keep under ~80 lines; point to durable docs instead of duplicating explanations models already know.
+Keep this file short. It is loaded into every chat, so it holds pointers, not rules.
 
-## Commands
+## Agent skills
 
-- Test (single-shot): \`pnpm vitest run\` — NEVER run \`npm test\` (watch mode hangs agents).
-- Typecheck: \`pnpm typecheck\`
-- Lint: \`pnpm lint\`
+### Issue tracker
 
-## Domain & Workflow Pointers
+Issues live as Markdown files under \`.scratch/\`. See \`docs/agents/issue-tracker.md\`.
 
-- Domain terminology: \`GLOSSARY.md\`
-- Architectural decisions: \`docs/adr/\`
-- Issue tracker & triage config: \`docs/agents/issue-tracker.md\`
+### Triage labels
 
-## Non-Negotiable Guardrails
+The five default labels. See \`docs/agents/triage-labels.md\`.
 
-- Time-dependent code MUST accept an injected \`now: () => number\` clock parameter (see \`docs/adr/001-wall-clock-timer.md\`).
-- Every \`window\`/\`document\` event listener MUST ship with an unmount cleanup test.
-- Production DB migrations on hot tables MUST use \`CREATE INDEX CONCURRENTLY\`.
+### Domain docs
+
+Single-context. See \`docs/agents/domain.md\`.
+
+## Pointers
+
+- Commands: the \`scripts\` in \`package.json\`
+- Coding standards, read at review: \`CODING_STANDARDS.md\`
 `
       }
     ];
 
-    let activeSit = SITUATIONS[0].id;
-    let activeTmpl = TEMPLATES[0].id;
-    const fieldValues = {};
-
-    function renderSituations() {
-      const wrap = document.getElementById('sitGrid');
-      wrap.innerHTML = SITUATIONS.map(s => `
-        <button type="button" class="sit-btn ${s.id === activeSit ? 'active' : ''}" data-sit="${s.id}">
-          <strong>${s.label}</strong>
-          <span>${s.cmd}</span>
-        </button>
-      `).join('');
-      wrap.querySelectorAll('[data-sit]').forEach(b => {
-        b.onclick = () => { activeSit = b.dataset.sit; renderComposer(); };
-      });
-    }
-
-    function renderFields() {
-      const s = SITUATIONS.find(x => x.id === activeSit);
-      const wrap = document.getElementById('fieldsWrap');
-      wrap.innerHTML = s.fields.map(f => {
-        const val = fieldValues[`${s.id}:${f.key}`] || '';
-        return `
-          <div class="field">
-            <label for="f-${f.key}">${f.label}</label>
-            <input id="f-${f.key}" type="text" placeholder="${f.placeholder}" value="${val.replace(/"/g, '&quot;')}" />
-          </div>
-        `;
-      }).join('');
-      s.fields.forEach(f => {
-        document.getElementById(`f-${f.key}`).addEventListener('input', e => {
-          fieldValues[`${s.id}:${f.key}`] = e.target.value;
-          renderOutput();
-        });
-      });
-    }
-
-    function renderOutput() {
-      const s = SITUATIONS.find(x => x.id === activeSit);
-      const vals = {};
-      s.fields.forEach(f => { vals[f.key] = (fieldValues[`${s.id}:${f.key}`] || '').trim(); });
-
-      document.getElementById('seqStrip').innerHTML = s.seq
-        .map(step => `<span class="seq-step ${step.includes('✂') ? 'is-clear' : ''}">${step}</span>`)
-        .join('<span style="color:var(--ink-3); font-size:0.75rem;">→</span>');
-
-      const outText = s.build(vals);
-      document.getElementById('promptOut').textContent = outText;
-      document.getElementById('ruleNote').innerHTML = `<strong>Context Rule:</strong> ${s.rule}`;
-
-      const copyBtn = document.getElementById('copyPromptBtn');
-      copyBtn.onclick = () => {
-        navigator.clipboard?.writeText(outText).catch(() => {});
-        copyBtn.textContent = 'Copied ✓';
-        setTimeout(() => (copyBtn.textContent = 'Copy Prompt'), 1300);
-      };
-    }
-
-    function renderComposer() {
-      renderSituations();
-      renderFields();
-      renderOutput();
-    }
-
-    function renderTemplates() {
-      const t = TEMPLATES.find(x => x.id === activeTmpl);
-      const tabs = document.getElementById('tmplTabs');
-      tabs.innerHTML = TEMPLATES.map(x => `
-        <button type="button" class="tmpl-tab ${x.id === activeTmpl ? 'active' : ''}" data-t="${x.id}">${x.filename}</button>
-      `).join('') + `
-        <div class="tmpl-actions">
-          <button type="button" class="btn" id="copyTmplBtn" style="padding:4px 10px; font-size:0.73rem;">Copy</button>
-          <button type="button" class="btn primary" id="dlTmplBtn" style="padding:4px 10px; font-size:0.73rem;">Download .md</button>
-        </div>
-      `;
-
-      tabs.querySelectorAll('[data-t]').forEach(b => {
-        b.onclick = () => { activeTmpl = b.dataset.t; renderTemplates(); };
-      });
-
-      document.getElementById('tmplPre').textContent = t.content;
-
-      document.getElementById('copyTmplBtn').onclick = e => {
-        navigator.clipboard?.writeText(t.content).catch(() => {});
-        e.target.textContent = 'Copied ✓';
-        setTimeout(() => (e.target.textContent = 'Copy'), 1300);
-      };
-
-      document.getElementById('dlTmplBtn').onclick = () => {
-        const blob = new Blob([t.content], { type: 'text/markdown;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = t.filename;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      };
-    }
-
-    // Synced Paper / Obsidian Theme
-    function setTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      document.getElementById('themeText').textContent = t === 'obsidian' ? 'Paper' : 'Obsidian';
-      try { localStorage.setItem('pocock-atlas-theme', t); } catch (e) {}
-    }
-    const savedTheme = (() => { try { return localStorage.getItem('pocock-atlas-theme'); } catch (e) { return null; } })();
-    setTheme(savedTheme || 'paper');
-    document.getElementById('themeBtn').onclick = () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      setTheme(cur === 'obsidian' ? 'paper' : 'obsidian');
-    };
-
-    renderComposer();
-    renderTemplates();
-  </script>
+const byId = id => document.getElementById(id);
+const routes = {
+  feature: ['Shape a feature', 'GLOSSARY.md', 'Spec', 'Tickets'],
+  foggy: ['Explore a big idea', 'Decision tickets', 'Spec'],
+  setup: ['Set up a repository', 'docs/agents/', 'AGENTS.md'],
+  bug: ['Trace a stubborn bug', 'Regression test'],
+  handoff: ['Decide at a stopping point', 'Summary of this chat'],
+  sme: ['Ask a colleague', 'Markdown questionnaire', 'Spec']
+};
+const tips = {
+  '/grill-with-docs':'Interview the author and record settled terms in GLOSSARY.md.',
+  '/to-spec':'Write the specification from settled decisions.',
+  '/to-tickets':'Split the specification into implementation tickets.',
+  '/implement-spec':'Build every ticket with subagents on one branch. It reviews the result itself.',
+  '/code-review':'Review the change before opening the pull request.',
+  '/pr':'Shape the pull request: a small picture, before and after, merge danger.',
+  '/wayfinder':'Chart the open decisions as a map of tickets.',
+  '/research':'Investigate a decision that needs evidence.',
+  '/prototype':'Try an idea before committing to a design.',
+  '/handoff':'Only if the work is moving: another tool, folder, colleague or side task.',
+ 'Settle each ticket':'One decision per chat: research in the background, prototypes and interviews with you.',
+ 'Carry on':'First question. The next step needs this chat or fits in it, and the limit is not close.',
+ '/clear':'Nothing in this chat matters for what comes next.',
+ 'Subagent':'The agent can do the next job without you.',
+ '/compact':'None of the above. The default, and the last to reach for. Say what to keep.',
+  '/to-questionnaire':'Write a Markdown questionnaire for the person who can decide.',
+  'Send async .md':'Send the questionnaire and collect the answers.',
+  '/setup-matt-pocock-skills':'Configure the repository and its workflow pointers.',
+  '/diagnosing-bugs':'Find a repeatable failure, fix it and keep the test.',
+  '/tdd':'Capture the failure in a test and make it pass.',
+  '/retro':'Look back, in the same chat, and pick up suggested checks and standards.'
+};
+let current, file;
+const drafts = new Map();
+const sitName = s => s.label;
+for (const [name, ids] of [['Start something',['feature','foggy','setup']],['Unblock something',['bug','handoff','sme']]]) {
+  const section = document.createElement('div');
+  section.innerHTML = '<p class="caption">'+name+'</p><div data-group="situations"></div>';
+  byId('choices').append(section);
+  for (const id of ids) {
+    const s = SITUATIONS.find(item => item.id === id);
+    const button = document.createElement('button');
+    button.textContent = sitName(s);
+    button.dataset.test = 'situation';
+    button.dataset.id = id;
+    button.onclick = () => Kit.state.set({situation:id, station:null});
+    section.lastChild.append(button);
+  }
+}
+function draw(s, phone) {
+  const steps = s.seq.filter(step => !step.includes('✂'));
+  const split = s.seq.findIndex(step => step.includes('✂'));
+  const w = phone ? 340 : 900;
+  const smallJob = s.id === 'feature';
+  const branchSpace = smallJob && phone ? 52 : 0;
+  const h = phone ? branchSpace + 14 + steps.length * 44 + (split > 0 ? 36 : 0) : 184;
+  // Leave room on both sides of the cut in the six-station feature route.
+  const cutPadding = s.id === 'feature' ? 28 : 0;
+  const coord = i => phone ? [28,27 + (i ? branchSpace : 0) + i*44 + (split > 0 && i >= split ? 36 : 0)] :
+    [132 + i * 636/(steps.length-1) + (i < split ? -cutPadding : cutPadding),91];
+  const points = steps.map((_,i)=>coord(i));
+  const [x,y] = points[0], [endX,endY] = points.at(-1);
+  const track = phone ? 'V'+endY : 'H'+endX;
+  let parts = '<path class="kit-edge rail" d="M'+x+' '+y+track+'"/>';
+  if (smallJob) {
+    const buildX = phone ? 58 : x + 44;
+    const buildY = phone ? 68 : 163;
+    parts += '<path class="kit-edge rail" d="' + (phone
+      ? 'M28 27 Q28 68 58 68'
+      : 'M'+x+' 91 V147 Q'+x+' 163 '+(x+16)+' 163 H'+buildX) + '"/>' +
+      '<circle class="kit-node" cx="'+buildX+'" cy="'+buildY+'" r="7"/>' +
+      '<text class="kit-label step" x="'+(buildX+15)+'" y="'+(buildY+5)+'">' +
+      (phone ? '<tspan x="73" dy="-9">small job: </tspan><tspan x="73" dy="18">/implement right here</tspan>'
+             : 'small job: /implement right here') + '</text>';
+  }
+  for (let i=1;i<steps.length;i++) {
+    if(i===split) continue;
+    const [a,b]=points[i-1], [c,d]=points[i], midX=(a+c)/2, midY=phone && smallJob && i===1 ? d-18 : (b+d)/2;
+    parts += '<path class="kit-edge" d="M'+(midX-4)+' '+(midY-4)+(phone?'l4 4 4 -4':'l5 4 -5 4')+'"/>';
+  }
+  const safeRule = s.rule;
+  const group = (id,tip,inside) => '<g role="button" tabindex="0" data-station="'+id+'" data-tip="'+tip+'" aria-label="'+tip+'">'+inside+'</g>';
+  steps.forEach((raw,i)=>{
+    const [cx,cy] = points[i];
+    const label = raw.replace('→ ','');
+    const tx = phone ? 53 : cx;
+    const ty = phone ? cy+5 : cy+(i%2 ? 36 : -24);
+    const tip = s.id === 'sme' && label === '/grill-with-docs'
+      ? 'Take the answers into the interview, or straight to /to-spec.' : tips[label];
+    parts += group('s'+i, tip,
+      '<rect x="'+(phone?5:cx-60)+'" y="'+(phone?cy-21:Math.min(cy,ty)-16)+'" width="'+(phone?325:120)+'" height="'+(phone?42:63)+'" fill="transparent"/>'+
+      '<circle class="kit-node" cx="'+cx+'" cy="'+cy+'" r="8"/>'+
+      (i===0 ? '<circle cx="'+cx+'" cy="'+cy+'" r="3" fill="var(--spine)"/>' : '')+
+      '<text class="kit-label step" x="'+tx+'" y="'+ty+'" text-anchor="'+(phone?'start':'middle')+'">'+label+'</text>');
+  });
+  if (split>0) {
+    const a = points[split-1], b = points[split];
+    const cx = (a[0]+b[0])/2, cy=(a[1]+b[1])/2;
+    parts += group('context',safeRule, phone ?
+      '<rect x="8" y="'+(cy-20)+'" width="290" height="40" fill="transparent"/><path class="kit-cut" d="M10 '+cy+'h35"/><text class="cut-label" x="56" y="'+(cy+5)+'">/clear · fresh context</text>' :
+      '<rect x="'+(cx-28)+'" y="8" width="56" height="152" fill="transparent"/><path class="kit-cut" d="M'+cx+' 38V150"/><text class="cut-label" x="'+cx+'" y="25" text-anchor="middle">/clear · fresh context</text>');
+  } else {
+    const tx=phone?200:450,ty=phone?h+12:163;
+    parts+=group('context',safeRule,'<rect x="'+(tx-75)+'" y="'+(ty-23)+'" width="150" height="40" fill="transparent"/><text class="kit-caption phase" text-anchor="middle" x="'+tx+'" y="'+ty+'">Context rule ⓘ</text>');
+  }
+  return '<svg data-diagram="session-wiring" data-layout="'+(phone?'phone':'wide')+'" viewBox="0 0 '+w+' '+(phone && split<0?h+34:h)+'" role="img" aria-label="'+routes[s.id][0]+' skill sequence">'+parts+'</svg>';
+}
+function renderPrompt(){
+  const values = drafts.get(current.id);
+  const keys = current.fields.map(f=>f.key);
+  const markers = Object.fromEntries(keys.map(k=>[k,'@@'+k+'@@']));
+  const baseline = current.build({});
+  const pieces = current.build(markers).split(/@@(\w+)@@/);
+  // The original builder supplies all defaults, including the setup choices.
+  let pos = 0;
+  const nodes = pieces.map((piece,i)=>{
+    if(i%2===0){pos+=piece.length;return document.createTextNode(piece);}
+    const next = pieces[i+1];
+    const end = next ? baseline.indexOf(next,pos) : baseline.length;
+    const mark = document.createElement('mark');
+    mark.dataset.key = piece;
+    mark.textContent = values[piece]?.trim() || baseline.slice(pos,end);
+    mark.classList.toggle('active',document.activeElement?.id==='field-'+piece);
+    pos=end;
+    return mark;
+  });
+  byId('prompt').replaceChildren(...nodes);
+}
+function renderSituation(s){
+  current=s;
+  if(!drafts.has(s.id)) drafts.set(s.id,{});
+  for(const b of byId('choices').querySelectorAll('button')) b.setAttribute('aria-pressed',b.dataset.id===s.id);
+  byId('route-title').textContent=routes[s.id][0];
+  byId('scenario-note').textContent=s.note;
+  const longChat = s.id === 'handoff';
+  byId('drawing').hidden = longChat;
+  byId('long-chat').hidden = !longChat;
+  byId('drawing').innerHTML = longChat ? '' : draw(s,false)+draw(s,true);
+  byId('artifacts').innerHTML=(longChat ? '' : '<b>On disk</b>')+routes[s.id].slice(1).map(t=>'<span>'+t+'</span>').join('');
+  byId('fields').replaceChildren();
+  for(const f of s.fields){
+    const label=document.createElement('label');
+    label.className='field';
+    label.textContent=f.label;
+    const input=document.createElement(longChat && f.key==='keep' ? 'textarea' : 'input');
+    input.id='field-'+f.key;
+    input.placeholder=f.placeholder;
+    input.value=drafts.get(s.id)[f.key] || '';
+    input.oninput=()=>{drafts.get(s.id)[f.key]=input.value;renderPrompt();};
+    input.onfocus=renderPrompt;
+    input.onblur=()=>byId('prompt').querySelectorAll('mark').forEach(m=>m.classList.remove('active'));
+    label.append(input);
+    byId('fields').append(label);
+  }
+  renderPrompt();
+}
+byId('copy').onclick=e=>Kit.copy(byId('prompt').textContent,e.currentTarget);
+byId('drawing').onclick=e=>{
+  const g=e.target.closest('[data-station]');
+  if(g) Kit.state.set({situation:current.id,station:g.dataset.station});
+};
+byId('drawing').onkeydown=e=>{
+  if(e.target.dataset.station && ['Enter',' '].includes(e.key)){e.preventDefault();Kit.state.set({situation:current.id,station:e.target.dataset.station});e.target.focus();}
+};
+for(const t of TEMPLATES){
+  const b=document.createElement('button');
+  b.setAttribute('role','tab');b.id='tab-'+t.id;
+  b.setAttribute('aria-controls','file-panel');b.textContent=t.filename;
+  b.onclick=()=>Kit.state.set({file:t.id});
+  b.onkeydown=e=>{
+    const index=TEMPLATES.indexOf(t),n=TEMPLATES.length;
+    const next={ArrowLeft:(index+n-1)%n,ArrowRight:(index+1)%n,Home:0,End:n-1}[e.key];
+    if(next===undefined)return;
+    e.preventDefault();const tab=byId('tab-'+TEMPLATES[next].id);tab.focus();tab.click();
+  };
+  byId('tabs').append(b);
+}
+let lastStation;
+function renderState(){
+  const s=SITUATIONS.find(s=>s.id===Kit.state.get('situation')) || SITUATIONS[0];
+  if(s!==current)renderSituation(s);
+  const station=Kit.state.get('station');
+  for(const g of byId('drawing').querySelectorAll('[data-station]')){
+    const selected=g.dataset.station===station;
+    g.classList.toggle('is-selected',selected);
+    g.setAttribute('aria-pressed',selected);
+    if(selected && station!==lastStation && g.getBoundingClientRect().width)g.focus({preventScroll:true});
+  }
+  lastStation=station;
+  file=TEMPLATES.find(t=>t.id===Kit.state.get('file')) || TEMPLATES[0];
+  byId('library').open=!!Kit.state.get('file');
+  byId('file-content').textContent=file.content;
+  byId('file-panel').setAttribute('aria-labelledby','tab-'+file.id);
+  for(const b of byId('tabs').children){
+    const selected=b.id==='tab-'+file.id;b.setAttribute('aria-selected',selected);b.tabIndex=selected?0:-1;
+  }
+}
+byId('library').ontoggle=()=>{if(byId('library').open!==!!Kit.state.get('file'))Kit.state.set({file:byId('library').open?file.id:null});};
+byId('copy-file').onclick=e=>Kit.copy(file.content,e.currentTarget);
+byId('download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([file.content],{type:'text/markdown;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=file.filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+if (Kit.ladder) Kit.ladder(byId('long-chat'));
+Kit.state.onChange(renderState);
+document.addEventListener('DOMContentLoaded',renderState);
+</script>
 </body>
 </html>

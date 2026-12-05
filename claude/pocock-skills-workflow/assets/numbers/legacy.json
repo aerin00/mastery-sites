@@ -1,0 +1,272 @@
+[
+  {
+    "figure": "16k",
+    "kind": "illustrative",
+    "where": "Context chart",
+    "source": null
+  },
+  {
+    "figure": "19k",
+    "kind": "illustrative",
+    "where": "Context chart",
+    "source": null
+  },
+  {
+    "figure": "26k",
+    "kind": "illustrative",
+    "where": "Context chart",
+    "source": null
+  },
+  {
+    "figure": "31k",
+    "kind": "illustrative",
+    "where": "Context chart",
+    "source": null
+  },
+  {
+    "figure": "11k",
+    "kind": "illustrative",
+    "where": "Context chart",
+    "source": null
+  },
+  {
+    "figure": "18k",
+    "kind": "illustrative",
+    "where": "Context chart",
+    "source": null
+  },
+  {
+    "figure": "21k",
+    "kind": "illustrative",
+    "where": "Context chart",
+    "source": null
+  },
+  {
+    "figure": "28k",
+    "kind": "illustrative",
+    "where": "Context chart",
+    "source": null
+  },
+  {
+    "figure": "1,420 LOC",
+    "kind": "illustrative",
+    "where": "Health trends",
+    "source": null
+  },
+  {
+    "figure": "0 tests",
+    "kind": "illustrative",
+    "where": "Health trends",
+    "source": null
+  },
+  {
+    "figure": "3 raw",
+    "kind": "illustrative",
+    "where": "Health trends",
+    "source": null
+  },
+  {
+    "figure": "1,420 LOC",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "0 tests",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "3 raw",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "16k",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "1 ready",
+    "kind": "illustrative",
+    "where": "Health trends",
+    "source": null
+  },
+  {
+    "figure": "1 ready",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "19k",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "1,420-line",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "6 globals",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "6-Phase",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "26k",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "2 tickets",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "100%",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "31k",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "0 (.gitignore)",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "1 command",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "60 seconds",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "11k",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "18k (Fresh)",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "0 (Serial)",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "18k",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "21k",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "0 (Fixed ✓)",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "28k",
+    "kind": "illustrative",
+    "where": "Step record",
+    "source": null
+  },
+  {
+    "figure": "16k tokens",
+    "kind": "illustrative",
+    "where": "Station tooltip",
+    "source": null
+  },
+  {
+    "figure": "19k tokens",
+    "kind": "illustrative",
+    "where": "Station tooltip",
+    "source": null
+  },
+  {
+    "figure": "26k tokens",
+    "kind": "illustrative",
+    "where": "Station tooltip",
+    "source": null
+  },
+  {
+    "figure": "31k tokens",
+    "kind": "illustrative",
+    "where": "Station tooltip",
+    "source": null
+  },
+  {
+    "figure": "11k tokens",
+    "kind": "illustrative",
+    "where": "Station tooltip",
+    "source": null
+  },
+  {
+    "figure": "18k tokens",
+    "kind": "illustrative",
+    "where": "Station tooltip",
+    "source": null
+  },
+  {
+    "figure": "21k tokens",
+    "kind": "illustrative",
+    "where": "Station tooltip",
+    "source": null
+  },
+  {
+    "figure": "28k tokens",
+    "kind": "illustrative",
+    "where": "Station tooltip",
+    "source": null
+  },
+  {
+    "figure": "2 charges",
+    "kind": "illustrative",
+    "where": "Pull request evidence",
+    "source": null
+  },
+  {
+    "figure": "1 charge",
+    "kind": "illustrative",
+    "where": "Pull request evidence",
+    "source": null
+  }
+]

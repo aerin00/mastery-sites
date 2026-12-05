@@ -7,873 +7,97 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F6F4EE;
-      --surface: #FFFFFF;
-      --surface-recessed: #EFECE4;
-      --surface-code: #FAF8F3;
-      --ink: #181715;
-      --ink-2: #55514A;
-      --ink-3: #868076;
-      --hairline: #E4DFD4;
-      --hairline-strong: #CEC7B8;
-
-      --spine: #0D6E64;
-      --spine-tint: rgba(13, 110, 100, 0.075);
-      --spine-border: rgba(13, 110, 100, 0.30);
-
-      --reset: #C25E12;
-      --reset-tint: rgba(194, 94, 18, 0.085);
-      --reset-border: rgba(194, 94, 18, 0.35);
-
-      --other: #7C4DDB;
-      --other-tint: rgba(124, 77, 219, 0.08);
-      --other-border: rgba(124, 77, 219, 0.32);
-
-      --upkeep: #C94038;
-      --upkeep-tint: rgba(201, 64, 56, 0.08);
-      --upkeep-border: rgba(201, 64, 56, 0.32);
-
-      --trap: #B42318;
-      --trap-bg: #FEE4E2;
-      --ok: #157A42;
-      --ok-bg: #E2F6EB;
-
-      --shadow-card: 0 1px 2px rgba(24, 23, 21, 0.04), 0 4px 12px rgba(24, 23, 21, 0.03);
-      --shadow-hover: 0 4px 14px rgba(24, 23, 21, 0.08);
-      --r-sm: 8px;
-      --r-md: 12px;
-      --r-lg: 16px;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    [data-theme="obsidian"] {
-      --bg: #0F1114;
-      --surface: #171A1F;
-      --surface-recessed: #13161B;
-      --surface-code: #12151A;
-      --ink: #F0EDE6;
-      --ink-2: #A6A198;
-      --ink-3: #706C65;
-      --hairline: #252A32;
-      --hairline-strong: #373E49;
-
-      --spine: #2DD4BF;
-      --spine-tint: rgba(45, 212, 191, 0.08);
-      --spine-border: rgba(45, 212, 191, 0.30);
-
-      --reset: #F59E0B;
-      --reset-tint: rgba(245, 158, 11, 0.11);
-      --reset-border: rgba(245, 158, 11, 0.35);
-
-      --other: #A78BFA;
-      --other-tint: rgba(167, 139, 250, 0.11);
-      --other-border: rgba(167, 139, 250, 0.35);
-
-      --upkeep: #FB7185;
-      --upkeep-tint: rgba(251, 113, 133, 0.11);
-      --upkeep-border: rgba(251, 113, 133, 0.35);
-
-      --trap: #F87171;
-      --trap-bg: rgba(248, 113, 113, 0.14);
-      --ok: #4ADE80;
-      --ok-bg: rgba(74, 222, 128, 0.14);
-
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.45);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-    }
-
-    code, pre { font-family: var(--font-mono); font-size: 0.88em; }
-
-    /* Shared Top Bar & Site Navigation */
-    .topbar {
-      position: sticky;
-      top: 33px;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .topbar-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-      padding: 12px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand { display: flex; align-items: baseline; gap: 12px; }
-
-    .brand h1 {
-      font-family: var(--font-serif);
-      font-size: 1.7rem;
-      font-weight: 400;
-      line-height: 1;
-    }
-
-    .brand h1 em { font-style: italic; color: var(--spine); }
-
-    .site-nav {
-      display: inline-flex;
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 2px;
-      gap: 2px;
-    }
-
-    .nav-link {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 6px;
-      text-decoration: none;
-      color: var(--ink-2);
-      transition: all 140ms ease;
-    }
-
-    .nav-link:hover { color: var(--ink); }
-
-    .nav-link.active {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 0.78rem;
-      font-weight: 500;
-      font-family: var(--font-sans);
-      cursor: pointer;
-      transition: all 140ms ease;
-    }
-
-    .btn:hover { border-color: var(--hairline-strong); color: var(--ink); }
-
-    /* Main Layout */
-    .page {
-      max-width: 1420px;
-      margin: 0 auto;
-      padding: 24px 28px 68px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    /* ================= INTERACTIVE PATH VISUALIZER ================= */
-    .viz-panel {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-
-    .viz-head {
-      padding: 20px 24px 16px;
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .viz-head h2 {
-      font-family: var(--font-serif);
-      font-size: 1.7rem;
-      font-weight: 400;
-      line-height: 1.1;
-    }
-
-    .viz-head p {
-      font-size: 0.84rem;
-      color: var(--ink-3);
-      margin-top: 3px;
-    }
-
-    .mode-pills {
-      display: inline-flex;
-      background: var(--surface-recessed);
-      border: 1px solid var(--hairline);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .mode-pill {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      cursor: pointer;
-      transition: all 150ms ease;
-    }
-
-    .mode-pill.active-happy { background: var(--spine); color: #FFFFFF; font-weight: 600; }
-    [data-theme="obsidian"] .mode-pill.active-happy { color: #0F1114; }
-    .mode-pill.active-other { background: var(--other); color: #FFFFFF; font-weight: 600; }
-    [data-theme="obsidian"] .mode-pill.active-other { color: #0F1114; }
-
-    /* Live Spine Rail */
-    .rail-stage {
-      padding: 22px 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .spine-track {
-      display: flex;
-      align-items: stretch;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .node {
-      flex: 1;
-      min-width: 118px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: all 200ms ease;
-    }
-
-    .node.active-happy { border-color: var(--spine-border); background: var(--spine-tint); }
-    .node.bypassed { opacity: 0.28; border-style: dashed; }
-    .node.anchor-out { border-color: var(--other); box-shadow: 0 0 0 2px var(--other-tint); }
-    .node.anchor-in  { border-color: var(--spine); box-shadow: 0 0 0 2px var(--spine-tint); }
-
-    .node-num {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      font-weight: 700;
-      color: var(--spine);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .node-cmd {
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: var(--ink);
-      overflow-wrap: anywhere;
-    }
-
-    .node-sub { font-size: 0.71rem; color: var(--ink-3); line-height: 1.3; }
-
-    .node-tag {
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-
-    .tag-out  { background: var(--other-tint); color: var(--other); }
-    .tag-in   { background: var(--spine-tint); color: var(--spine); }
-    .tag-swap { background: var(--reset-tint); color: var(--reset); }
-
-    .rail-sep { display: flex; align-items: center; color: var(--ink-3); font-size: 0.85rem; flex-shrink: 0; }
-
-    .rail-clear { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 4px; flex-shrink: 0; }
-    .rail-clear span {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--reset);
-      background: var(--reset-tint);
-      border: 1px dashed var(--reset-border);
-      padding: 8px 4px;
-      border-radius: 999px;
-    }
-
-    /* Active Detour Loop Ribbon */
-    .detour-ribbon {
-      display: none;
-      border-radius: var(--r-md);
-      padding: 16px 18px;
-      border: 1.5px solid var(--other-border);
-      background: var(--other-tint);
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .detour-ribbon.visible { display: flex; }
-    .detour-ribbon.tone-upkeep { border-color: var(--upkeep-border); background: var(--upkeep-tint); }
-    .detour-ribbon.tone-reset  { border-color: var(--reset-border);  background: var(--reset-tint); }
-
-    .detour-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .detour-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--other);
-    }
-
-    .detour-ribbon.tone-upkeep .detour-kicker { color: var(--upkeep); }
-    .detour-ribbon.tone-reset  .detour-kicker { color: var(--reset); }
-
-    .detour-flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .df-chip {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: var(--r-sm);
-      background: var(--surface);
-      border: 1px solid var(--hairline-strong);
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .df-chip:hover { border-color: var(--spine); color: var(--spine); }
-
-    .df-rejoin {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--spine);
-      color: #FFFFFF;
-    }
-
-    [data-theme="obsidian"] .df-rejoin { color: #0F1114; }
-
-    .compare-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .cmp-box {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 13px 15px;
-      font-size: 0.83rem;
-      color: var(--ink-2);
-    }
-
-    .cmp-box h4 {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cmp-box.trap h4 { color: var(--trap); }
-    .cmp-box.optimal h4 { color: var(--ok); }
-
-    .example-strip {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-left: 3px solid var(--spine);
-      border-radius: var(--r-sm);
-      padding: 12px 15px;
-      font-size: 0.82rem;
-      color: var(--ink-2);
-    }
-
-    .example-strip b {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--spine);
-      margin-bottom: 4px;
-    }
-
-    /* Happy Path Summary Card */
-    .happy-summary {
-      background: var(--spine-tint);
-      border: 1px solid var(--spine-border);
-      border-radius: var(--r-md);
-      padding: 16px 20px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .happy-summary.hidden { display: none; }
-
-    .hs-col h4 {
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--spine);
-      margin-bottom: 4px;
-    }
-
-    .hs-col p { font-size: 0.82rem; color: var(--ink-2); }
-
-    /* ================= REAL-WORLD E2E PLAYTHROUGHS (HAPPY VS OTHER) ================= */
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .section-head h2 {
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 400;
-    }
-
-    .section-head p { font-size: 0.84rem; color: var(--ink-3); }
-
-    .e2e-shell {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-
-    .e2e-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-bottom: 1px solid var(--hairline);
-      background: var(--surface-recessed);
-    }
-
-    .e2e-tab {
-      text-align: left;
-      font-family: inherit;
-      background: transparent;
-      border: none;
-      border-right: 1px solid var(--hairline);
-      padding: 16px 20px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: background 150ms ease;
-    }
-
-    .e2e-tab:last-child { border-right: none; }
-    .e2e-tab:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
-
-    .e2e-tab.active {
-      background: var(--surface);
-      box-shadow: inset 0 3px 0 var(--tab-color, var(--spine));
-    }
-
-    .e2e-tab-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--tab-color, var(--spine));
-    }
-
-    .e2e-tab-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .e2e-tab-sub {
-      font-size: 0.76rem;
-      color: var(--ink-3);
-    }
-
-    .e2e-body {
-      padding: 22px 24px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .e2e-meta-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      border-radius: var(--r-sm);
-      background: var(--surface-recessed);
-      font-size: 0.82rem;
-      color: var(--ink-2);
-    }
-
-    .e2e-stats {
-      display: flex;
-      gap: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-3);
-      flex-wrap: wrap;
-    }
-
-    .e2e-stats strong { color: var(--ink); }
-
-    /* Step-by-Step E2E Timeline */
-    .e2e-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .e2e-step {
-      display: grid;
-      grid-template-columns: 165px minmax(0, 1fr) minmax(0, 1fr);
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: var(--r-md);
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      align-items: start;
-    }
-
-    .e2e-step.step-detour {
-      border-color: var(--other-border);
-      background: color-mix(in srgb, var(--other-tint) 60%, var(--surface));
-    }
-
-    .e2e-step.step-upkeep {
-      border-color: var(--upkeep-border);
-      background: color-mix(in srgb, var(--upkeep-tint) 60%, var(--surface));
-    }
-
-    .e2e-step.step-reset {
-      border-style: dashed;
-      border-color: var(--reset-border);
-      background: var(--reset-tint);
-      grid-template-columns: 165px 1fr;
-    }
-
-    .es-left {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .es-cmd {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .es-badge {
-      display: inline-block;
-      width: fit-content;
-      font-family: var(--font-mono);
-      font-size: 0.63rem;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--spine-tint);
-      color: var(--spine);
-    }
-
-    .step-detour .es-badge { background: var(--other-tint); color: var(--other); }
-    .step-upkeep .es-badge { background: var(--upkeep-tint); color: var(--upkeep); }
-    .step-reset  .es-badge { background: var(--surface); color: var(--reset); }
-
-    .es-tok {
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      color: var(--ink-3);
-    }
-
-    .es-prompt, .es-result {
-      font-size: 0.81rem;
-      color: var(--ink-2);
-      line-height: 1.48;
-    }
-
-    .es-col-label {
-      font-family: var(--font-mono);
-      font-size: 0.63rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      margin-bottom: 4px;
-    }
-
-    .es-code {
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-radius: 6px;
-      background: var(--surface-code);
-      border: 1px solid var(--hairline);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink);
-      white-space: pre-wrap;
-    }
-
-    /* ================= SCENARIO SELECTOR ================= */
-    .cat-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-
-    .cat-btn {
-      font-size: 0.77rem;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--ink-2);
-      cursor: pointer;
-    }
-
-    .cat-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-
-    .scenario-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
-    }
-
-    .sc-card {
-      text-align: left;
-      font-family: inherit;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 15px 16px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow-card);
-      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
-    }
-
-    .sc-card:hover { transform: translateY(-2px); border-color: var(--hairline-strong); box-shadow: var(--shadow-hover); }
-    .sc-card.active { border-color: var(--other); box-shadow: 0 0 0 2px var(--other-tint), var(--shadow-hover); }
-    .sc-card.active.tone-upkeep { border-color: var(--upkeep); box-shadow: 0 0 0 2px var(--upkeep-tint), var(--shadow-hover); }
-    .sc-card.active.tone-reset  { border-color: var(--reset);  box-shadow: 0 0 0 2px var(--reset-tint),  var(--shadow-hover); }
-
-    .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .sc-cat { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
-    .sc-rejoin { font-family: var(--font-mono); font-size: 0.64rem; color: var(--spine); background: var(--spine-tint); padding: 2px 7px; border-radius: 999px; }
-    .sc-q { font-size: 0.91rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
-    .sc-skills { display: flex; flex-wrap: wrap; gap: 5px; }
-    .sc-skills code { font-size: 0.72rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: var(--surface-recessed); color: var(--ink); }
-
-    /* ================= COMPARISON MATRIX ================= */
-    .matrix-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-    }
-
-    .matrix-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    .matrix-table th, .matrix-table td { padding: 13px 18px; text-align: left; border-bottom: 1px solid var(--hairline); vertical-align: top; }
-    .matrix-table th { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; background: var(--surface-recessed); color: var(--ink-2); }
-    .matrix-table tr:last-child td { border-bottom: none; }
-    .matrix-table td:first-child { font-weight: 600; color: var(--ink); width: 190px; }
-    .matrix-table td { color: var(--ink-2); }
-
-    @media (max-width: 980px) {
-      .e2e-tabs { grid-template-columns: 1fr; }
-      .e2e-tab { border-right: none; border-bottom: 1px solid var(--hairline); }
-      .e2e-step, .e2e-step.step-reset { grid-template-columns: 1fr; }
-      .compare-split, .happy-summary { grid-template-columns: 1fr; }
-      .topbar-inner, .page { padding-left: 16px; padding-right: 16px; }
-    }
-
-    @media print {
-      @page { size: landscape; margin: 8mm; }
-      #ms-homebar, .topbar, .mode-pills, .cat-filters, .e2e-shell, #resetHappy { display: none !important; }
-      body { background: #FFFFFF !important; color: #111111 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .page { max-width: none !important; padding: 0 !important; gap: 10px !important; }
-      .viz-panel, .sc-card, .matrix-card { box-shadow: none !important; break-inside: avoid; }
-      .viz-head { padding: 8px 12px !important; }
-      .rail-stage { padding: 8px 12px !important; gap: 8px !important; }
-      .scenario-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
-      .sc-card { padding: 7px 9px !important; gap: 5px !important; }
-      .sc-q { font-size: 0.72rem !important; }
-      .matrix-table th, .matrix-table td { padding: 6px 10px !important; font-size: 0.72rem !important; }
-    }
-  </style>
-</head>
+<script src="assets/kit.js"></script><link rel="stylesheet" href="assets/kit.css">
+<style>*{box-sizing:border-box}
+main{width:min(1240px,calc(100% - 64px));margin:46px auto;color:var(--ink);line-height:1.5}
+h1,h2,h3,p,figure{margin:0} h1,h2,h3{font-family:var(--font-serif);font-weight:400;line-height:1.12}
+h1{font-size:clamp(44px,5.2vw,78px);letter-spacing:-.04em} h1 em{color:var(--spine)}
+.intro{margin:12px 0 28px;color:var(--ink-2)}h2{font-size:clamp(30px,3.2vw,48px)}
+button{font:inherit;cursor:pointer;color:inherit} main button{min-height:42px} button:focus-visible,svg [role=button]:focus-visible{outline:3px solid var(--spine);outline-offset:2px}
+.atlas,.session{--lane:var(--dot-shaping);border:1px solid var(--hairline-strong);background:var(--surface);border-radius:var(--r-md);overflow:clip}
+.groups{display:flex;flex-wrap:wrap;background:var(--surface-recessed);padding:5px;gap:4px}
+.groups button{background:none;border:0;border-radius:5px;padding:7px 18px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.groups button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-card)}
+.mapgrid{display:grid;grid-template-columns:235px minmax(0,1fr)}
+.choices{padding:22px 12px;border-right:1px solid var(--hairline)}.choices h2,.label,.legend,dt{font:600 11px/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.choices h2{margin:0 8px 10px;color:var(--ink-2)}
+.choices button{display:flex;width:100%;align-items:center;text-align:left;gap:9px;background:transparent;border:1px solid transparent;border-radius:6px;padding:6px;font-size:14px}
+.choices button:hover,.choices button[aria-pressed=true]{background:var(--surface-recessed);border-color:var(--hairline-strong)}
+.key{font:600 12px var(--font-mono);border:1px solid var(--lane);color:var(--lane);border-radius:50%;padding:3px 6px}
+.plot{align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:16px;background:var(--surface-code)}
+.legend{display:flex;gap:20px;align-items:center;color:var(--ink-2)}.legend b:before{content:"";display:inline-block;width:20px;border-top:3px solid var(--spine);vertical-align:middle;margin-right:6px}.legend b+b:before{border-color:var(--lane)}
+#map{width:100%;display:block}.track,.branch,.cutline{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.track{stroke:var(--spine);stroke-width:4}.branch{stroke:var(--lane);stroke-width:2.6}.active{stroke-width:5}.cutline{stroke:var(--reset);stroke-dasharray:3 4;stroke-width:2}
+#map text{font:13px var(--font-mono);fill:var(--ink)}#map .tick{font-size:11px;fill:var(--ink-2)}#map .cuttext{fill:var(--reset)}#map [role=button]{cursor:pointer}
+.detail{border-top:1px solid var(--hairline);padding:22px 26px}.detail h3,.session h3{font-size:30px}.detail p,.session p,.source{max-width:82ch;color:var(--ink-2);margin:8px 0}.action{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.action button{font:12px var(--font-mono);overflow-wrap:anywhere}
+dl{margin:12px 0;display:grid;grid-template-columns:90px 1fr;gap:8px 12px}dt{padding-top:3px;color:var(--ink-2)}dd{margin:0;max-width:85ch}
+.plays{margin:40px 0 22px}.plays h2{margin-bottom:14px}.session{padding:20px 24px}.sessiontop{display:flex;align-items:center;justify-content:space-between;gap:8px}.label{color:var(--ink-2)}
+#timeline{display:flex;gap:18px;margin:20px 0}.window{flex:var(--size);min-width:0;border-top:1px solid var(--hairline-strong)}.window small{color:var(--ink-2);font:12px var(--font-mono)}.points{display:flex}.points button{position:relative;flex:1;min-width:0;background:none;border:0;padding:27px 2px 2px;font-size:13px}.points button:before{content:"";position:absolute;top:12px;left:0;width:100%;border-top:2px dashed var(--spine-border)}.points button.done:before{border-top:3px solid var(--spine)}.points button:after{content:"";position:absolute;top:7px;left:calc(50% - 6px);width:10px;height:10px;border:2px solid var(--spine);border-radius:50%;background:var(--surface)}.points button.done:after{background:var(--spine)}.points button[aria-pressed=true]:after{outline:2px solid var(--spine);outline-offset:2px}.window+.window{position:relative}.window+.window:before{content:"";position:absolute;left:-10px;top:2px;height:46px;border-left:2px dashed var(--reset)}
+#stepdetail{padding:14px 0;border-top:1px solid var(--hairline)}code,pre{font-family:var(--font-mono);overflow-wrap:anywhere}pre{white-space:pre-wrap;background:var(--surface-code);padding:12px}details{margin-top:10px}summary{min-height:42px}details p{margin:8px 0}a{color:var(--spine)}table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border-bottom:1px solid var(--hairline);padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.source{font-size:13px;margin:14px 0}.kit-shot{max-width:850px}
+@media(max-width:900px){.mapgrid{grid-template-columns:1fr}.choices{padding:12px;border-right:0}.choices [data-group]{display:flex;flex-wrap:wrap}.choices button{width:auto}}
+@media(max-width:700px){main{width:calc(100% - 28px);margin:24px auto}.intro{margin:9px 0 18px}.groups{display:grid;grid-template-columns:1fr 1fr}.groups button{padding:6px 4px}.choices{padding:10px}.choices h2{margin:0 4px 5px}.choices [data-group]{gap:1px 5px}.choices button{font-size:13px}.plot{padding:12px}.legend{gap:12px;font-size:10px}.detail,.session{padding:15px}.sessiontop{align-items:start;flex-direction:column}.plays .groups{grid-template-columns:repeat(3,1fr)}#timeline{flex-direction:column;gap:14px}.window{display:grid;grid-template-columns:72px 1fr;align-items:center}.window+.window:before{left:0;top:-7px;width:100%;height:0;border:0;border-top:2px dashed var(--reset)}dl{display:block}dd{margin:3px 0 12px}table,tbody,tr,td,th{display:block}thead{display:none}td:first-child{font-weight:600}td:nth-child(2):before{content:"Happy path · ";font-weight:600}td:nth-child(3):before{content:"Detours · ";font-weight:600}}
+[hidden]{display:none!important}
+.kit-tools .print{min-height:40px}
+@media print{
+  @page{size:landscape;margin:8mm}
+  #ms-homebar,.kit-header,.kit-pager,.source,main>details,.plays,details,.action,.detail button{display:none!important}
+  main{width:100%;margin:0}.mapgrid{grid-template-columns:180px 1fr}.atlas,.detail{break-inside:avoid}main h1{font-size:32px}
+}
+.points button[aria-pressed=true]:before{border-top:2px dashed var(--spine-border)}
+.points button[aria-pressed=true]{background:linear-gradient(var(--spine),var(--spine)) left 12px / 50% 3px no-repeat}
+@media(max-width:440px){
+  .kit-header{gap:4px;padding-inline:8px}.kit-tools{gap:3px}.kit-tools button{padding-inline:8px;min-height:40px}.kit-ready .kit-menu{min-height:40px}
+}
+@media print{
+  main>#compare{display:block!important}#compare summary{display:none}
+  #compare td,#compare th{padding:3px 6px;font-size:10px}
+  .detail{padding:8px}.mapgrid{grid-template-columns:205px 1fr}
+}
+#print-routes{display:none}
+@media print{
+  #print-routes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0;font-size:10px}
+  #print-routes p{margin:2px 0;line-height:1.22}.intro{margin:4px 0}.detail{font-size:11px}
+  #map{max-height:180px}.mapgrid{grid-template-columns:180px 1fr}
+}
+@media print{
+  .atlas>.groups,.choices h2,.detail{display:none}.choices{padding:4px}
+  .choices button{min-height:25px;font-size:11px}
+  .plot{padding:6px}#map{max-height:150px}
+  main>.source{display:block!important;font-size:9px;max-width:none;margin:4px 0}
+}
+#map .play-stop .kit-node{fill:var(--spine);stroke-width:3}#map.play-cut .cutline{stroke-width:4}
+#map.spine-only .route-layer{display:none}.chat-set{display:flex;gap:18px;min-width:0;flex:4}.chat-set+.chat-set{flex:2}
+.chat-set+.chat-set .window:first-child{position:relative}.chat-set+.chat-set .window:first-child:before{content:"";position:absolute;left:-10px;top:2px;height:46px;border-left:2px dashed var(--reset)}
+@media(max-width:700px){.chat-set{flex-direction:column;gap:14px}.chat-set+.chat-set .window:first-child:before{left:0;top:-7px;width:100%;height:0;border:0;border-top:2px dashed var(--reset)}}
+</style></head>
 <body><nav id="ms-homebar" class="ms-homebar" aria-label="All sites"><a href="https://mastery-sites.stenguye.workers.dev/">All sites</a></nav>
 <style>#ms-homebar{height:auto;min-height:0;max-height:none;width:auto;max-width:none;overflow:visible;margin:0;border:0;align-self:auto;flex:none;float:none;transition:none;position:sticky;top:0;z-index:2147483647;display:block;padding:8px 14px;background:#111827;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid #1f2937}#ms-homebar a{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:#93c5fd;text-decoration:none}#ms-homebar a:hover{text-decoration:underline;color:#bfdbfe}</style>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <h1>Happy Path <em>vs.</em> Other Paths</h1>
-      </div>
-      <nav class="site-nav" aria-label="Companion pages">
-        <a class="nav-link" href="index.html">Atlas</a>
-        <a class="nav-link active" href="paths.html">Paths</a>
-        <a class="nav-link" href="pomodoro.html">Pomodoro</a>
-        <a class="nav-link" href="legacy.html">Legacy</a>
-        <a class="nav-link" href="drills.html">Drills</a>
-        <a class="nav-link" href="composer.html">Composer</a>
-        <a class="nav-link" href="craft.html">Craft Lab</a>
-      </nav>
-      <div style="display:flex; gap:8px;">
-        <button class="btn" type="button" onclick="window.print()" title="Print 1-page landscape cheat sheet">Print</button>
-        <button id="themeBtn" class="btn" type="button"><span id="themeText">Obsidian</span></button>
-      </div>
-    </div>
-  </header>
-
-  <main class="page">
-    <!-- 1. INTERACTIVE PATH SIMULATOR -->
-    <section class="viz-panel" aria-label="Live Happy Path and Detour Simulator">
-      <div class="viz-head">
-        <div>
-          <h2 id="vizTitle">The Happy Path — Straight Through</h2>
-          <p id="vizSubtitle">Every step stays on the golden rail. Click any "Other Path" card below to see its branch, trap, recovery, and real Pomodoro example.</p>
-        </div>
-        <div class="mode-pills">
-          <button id="btnHappy" class="mode-pill active-happy" type="button">Happy Path</button>
-          <button id="btnOther" class="mode-pill" type="button">Other Paths (12)</button>
-        </div>
-      </div>
-
-      <div class="rail-stage">
-        <div class="spine-track" id="spineTrack"></div>
-
-        <div class="happy-summary" id="happySummary">
-          <div class="hs-col">
-            <h4>1 · Plan Unbroken (01 → 03)</h4>
-            <p>Keep <code>/grill-with-docs → /to-spec → /to-tickets</code> inside one window so every design trade-off carries forward cleanly.</p>
-          </div>
-          <div class="hs-col">
-            <h4>2 · Clear, Then Build Fresh (04)</h4>
-            <p>Reset context to 0k. Build one ticket at a time (<code>/implement</code>) or launch parallel git worktrees (<code>/implement-spec</code>).</p>
-          </div>
-          <div class="hs-col">
-            <h4>3 · Verify, Ship &amp; Compound (05 → 07)</h4>
-            <p>Run multi-axis <code>/code-review</code>, open an evidence-first <code>/pr</code>, and harden <code>AGENTS.md</code> via <code>/retro</code>.</p>
-          </div>
-        </div>
-
-        <div class="detour-ribbon" id="detourRibbon">
-          <div class="detour-top">
-            <span class="detour-kicker" id="dKicker">DETOUR</span>
-            <button id="resetHappy" class="btn" type="button" style="padding:4px 10px; font-size:0.74rem;">↩ Back to Happy Path</button>
-          </div>
-          <div class="detour-flow" id="dFlow"></div>
-          <div class="compare-split">
-            <div class="cmp-box trap">
-              <h4>✕ The Trap (Staying Stubbornly on the Happy Path)</h4>
-              <p id="dTrap"></p>
-            </div>
-            <div class="cmp-box optimal">
-              <h4>✓ The Optimal Recovery Move</h4>
-              <p id="dOptimal"></p>
-            </div>
-          </div>
-          <div class="example-strip">
-            <b>Real Pomodoro Example</b>
-            <span id="dExample"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. REAL-WORLD E2E PLAYTHROUGHS: HAPPY PATH VS. MESSY OTHER PATHS -->
-    <section aria-label="Real-World End-to-End Playthroughs">
-      <div class="section-head">
-        <h2>Real-World E2E Playthroughs (Same Pomodoro App)</h2>
-        <p>Compare a clean Happy Path feature against two messy real-world Other Paths — exact prompts, token counts, detours, and outcomes.</p>
-      </div>
-
-      <div class="e2e-shell">
-        <div class="e2e-tabs" id="e2eTabs"></div>
-        <div class="e2e-body" id="e2eBody"></div>
-      </div>
-    </section>
-
-    <!-- 3. INTERACTIVE "WHAT JUST HAPPENED?" 12-SCENARIO PICKER -->
-    <section aria-label="Non-Happy Path Scenarios">
-      <div class="section-head">
-        <h2>All 12 Other Paths — Pick What’s Happening</h2>
-        <p>Click any situation to light up its exact detour and real Pomodoro example in the simulator above.</p>
-      </div>
-
-      <div class="cat-filters" id="catFilters"></div>
-      <div class="scenario-grid" id="scenarioGrid"></div>
-    </section>
-
-    <!-- 4. AT-A-GLANCE COMPARISON MATRIX -->
-    <section aria-label="Happy Path vs Other Paths Comparison">
-      <div class="section-head">
-        <h2>Happy Path vs. Other Paths — At a Glance</h2>
-        <p>How entry points, context-window discipline, and convergence differ.</p>
-      </div>
-
-      <div class="matrix-card">
-        <table class="matrix-table">
+<header class="kit-header" data-kit="site-header">
+  <a class="kit-brand" href="index.html"><img src="assets/img/matt-pocock.jpg" width="36" height="36" alt="Matt Pocock"><span>Skills <em>Atlas</em></span></a>
+  <button class="kit-menu" type="button" aria-expanded="false" aria-controls="kit-site-nav">Pages</button>
+  <nav class="kit-nav" id="kit-site-nav" data-kit="site-nav" aria-label="Site">
+    <div class="kit-nav-group" data-nav-group="understand"><span class="kit-nav-label">Understand</span><a href="index.html">Atlas</a><a href="paths.html">Paths</a></div>
+    <div class="kit-nav-group" data-nav-group="watch"><span class="kit-nav-label">Watch</span><a href="pomodoro.html">Pomodoro</a><a href="legacy.html">Legacy</a></div>
+    <div class="kit-nav-group" data-nav-group="do"><span class="kit-nav-label">Do</span><a href="drills.html">Drills</a><a href="craft.html">Craft Lab</a><a href="composer.html">Composer</a></div>
+  </nav>
+  <div class="kit-tools" data-kit="page-tools"><button class="kit-btn print" type="button" onclick="window.print()">Print</button><button class="kit-btn" type="button" data-test="theme">Obsidian</button></div>
+</header>
+<main>
+<h1>What is happening <em>right now?</em></h1>
+<p class="intro">Follow the happy path when the work is clear. Take a detour when it isn’t.</p>
+<section class="atlas" aria-label="Detour map">
+<div class="groups" data-group="situations" id="groups"></div>
+<div class="mapgrid"><div class="choices"><h2 id="choose">Choose your situation</h2><div id="choices"></div></div>
+<div class="plot"><div class="legend"><b>Happy path</b><b id="routelegend">Shaping detours</b></div><svg id="map" role="img" data-diagram="detour-map" aria-label="Detours and their connections to the seven happy path stations"></svg></div></div>
+<div class="detail" data-test="path-detail" id="detail"></div>
+</section>
+<section class="plays" aria-labelledby="playtitle"><h2 id="playtitle">Follow a Pomodoro session</h2>
+<div class="groups" data-group="playthroughs" id="plays"></div>
+<div class="session"><div class="sessiontop"><h3 id="sessiontitle"></h3><span class="label">Illustrative figures</span></div>
+<div id="timeline"></div><div id="stepdetail"></div>
+<details class="kit-toggle" id="story"><summary>Scenario and session totals</summary><div id="stats"></div></details></div></section>
+<div id="print-routes"></div>
+<details class="kit-toggle" id="compare"><summary>Happy path vs. detours at a glance</summary><table class="matrix-table">
           <thead>
             <tr>
               <th>Dimension</th>
@@ -884,40 +108,60 @@
           <tbody>
             <tr>
               <td>When it applies</td>
-              <td>Clear feature scope inside an already-configured repo.</td>
-              <td>Foggy idea, external bug report, failing review, context &gt; 100k, or agent confusion.</td>
+              <td>Clear feature scope inside an already-configured repo, too big for one chat.</td>
+              <td>Small job, foggy idea, external bug report, review findings, a long chat, or agent confusion.</td>
             </tr>
             <tr>
               <td>Entry point</td>
               <td><code>01 /grill-with-docs</code> (after one-time <code>/setup-matt-pocock-skills</code>).</td>
-              <td><code>/ask-matt</code> (unsure), <code>/triage</code> or <code>/diagnosing-bugs</code> (external/bugs), or branching out of Step <code>01</code>.</td>
+              <td><code>/ask-matt</code> (unsure), <code>/triage</code> (reports from others), <code>/diagnosing-bugs</code> (hard bugs), <code>/wayfinder</code> (too big for one chat), or branching out of Step <code>01</code>.</td>
             </tr>
             <tr>
               <td>Context window rule</td>
               <td>One unbroken window for <code>01 → 03</code>, then <strong>✂ Clear</strong> for every execution run.</td>
-              <td>Isolate detours in their own window; bridge learnings with <code>/handoff</code> + clear (never auto-compact past ~100–125k).</td>
+              <td>Decide at a stopping point, first that fits: carry on, <code>/clear</code>, <code>/handoff</code>, a subagent, <code>/compact</code>.</td>
             </tr>
             <tr>
               <td>Convergence</td>
               <td><code>/code-review</code> → <code>/pr</code> → <strong>SHIPPED</strong> → optional <code>/retro</code>.</td>
-              <td>Always converges back onto the Happy Path: Shaping returns to <code>02 /to-spec</code>; Upkeep &amp; Rework join <code>04 /implement</code>.</td>
+              <td>Each rejoins where its label says: <code>/wayfinder</code> at <code>02</code>, <code>/research</code> and <code>/prototype</code> at <code>01</code>, <code>/triage</code> at <code>04</code>, <code>/diagnosing-bugs</code> at <code>07</code>.</td>
             </tr>
           </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+        </table></details>
+<details class="kit-toggle" id="evidence"><summary>Read the original skills</summary><figure class="kit-shot">
+  <div class="kit-shot-frame">
+    <a href="assets/img/github-tdd.webp" aria-label="Open full-size skill file screenshot"><img src="assets/img/github-tdd.webp" width="924" height="475" alt="Rendered TDD skill on GitHub with its name, description and instructions."></a>
+    <button type="button" class="kit-shot-mark" style="--x:45%; --y:5%" data-tip="The breadcrumb locates the TDD file under engineering." aria-label="Mark 1">1</button>
+    <button type="button" class="kit-shot-mark" style="--x:26%; --y:45%" data-tip="GitHub renders the name and description as a table." aria-label="Mark 2">2</button>
+    <button type="button" class="kit-shot-mark" style="--x:54%; --y:71%" data-tip="The heading begins the instructions for the red–green loop." aria-label="Mark 3">3</button>
+  </div>
+  <figcaption><a class="kit-source" href="https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/tdd/SKILL.md" target="_blank" rel="noopener">Skill file on GitHub</a>
+    <ol data-group="marks">
+      <li>The breadcrumb locates the TDD file under engineering.</li>
+      <li>GitHub renders the name and description as a table.</li>
+      <li>The heading begins the instructions for the red–green loop.</li>
+    </ol>
+  </figcaption>
+</figure></details>
+<details class="kit-toggle" data-kit="unverified-note" id="limits"><summary>Unverified claims</summary><div id="claims"></div></details>
+<p class="source" id="source">Long-chat advice comes from Matt’s <a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/PHASE-BOUNDARIES.md">phase-boundary guide ↗</a></p>
+<nav class="kit-pager" data-kit="pager" aria-label="Previous and next page">
+  <a rel="prev" href="index.html">Atlas</a>
+  <a rel="next" href="pomodoro.html">Pomodoro</a>
+</nav>
+</main>
 
-  <script>
+<script type="application/json" id="kit-states">["#path=foggy-big", "#path=no-repo", "#path=sme-blocked", "#path=small-job", "#path=incoming-triage", "#path=nasty-bug", "#path=review-dirty", "#path=context-full", "#path=agent-confusing", "#path=arch-debt", "#path=human-setup", "#path=totally-lost", "#path=learn-topic", "#group=shaping", "#group=upkeep", "#group=recovery", "#group=anytime", "#play=e2e-happy", "#play=e2e-bug", "#play=e2e-foggy", "#play=e2e-foggy&step=4", "#play=e2e-bug&step=4", "#station=04", "#more=compare", "#more=evidence"]</script>
+<script>
     const SPINE_NODES = [
       { id: '01', cmd: '/grill-with-docs', sub: 'Interview → GLOSSARY & ADRs' },
       { id: '02', cmd: '/to-spec',         sub: 'Written engineering spec' },
       { id: '03', cmd: '/to-tickets',      sub: 'Blocker-ordered slices' },
       { id: 'CLEAR', isClear: true },
-      { id: '04', cmd: '/implement · -spec', sub: 'Single TDD or parallel DAG' },
-      { id: '05', cmd: '/code-review',     sub: 'Multi-axis audit' },
-      { id: '06', cmd: '/pr',              sub: 'Proof, blast radius, rollback' },
-      { id: '07', cmd: '/retro',           sub: 'Upgrade AGENTS.md (opt.)' }
+      { id: '04', cmd: '/implement or /implement-spec', sub: 'One ticket, or the whole graph' },
+      { id: '05', cmd: '/code-review',     sub: 'Standards + Spec review' },
+      { id: '06', cmd: '/pr',              sub: 'Picture, evidence, danger' },
+      { id: '07', cmd: '/retro',           sub: 'Suggests checks (opt.)' }
     ];
 
     const E2E_CASES = [
@@ -928,18 +172,18 @@
         title: 'Add Keyboard Shortcuts',
         sub: 'Clear feature · straight 01 → 07 with zero detours',
         summary: 'Goal: Add Space (Start/Pause), R (Reset), and M (Mute) to the Pomodoro app, ignoring keystrokes when typing in future inputs.',
-        stats: '<strong>2</strong> sessions · Peak <strong>38k</strong> tokens · <strong>0</strong> detours · <strong>1</strong> clean pass',
+        stats: '<strong>4</strong> chats (plan, T1, T2, review) · Peak <strong>38k</strong> tokens · <strong>0</strong> detours · <strong>1</strong> final review, nothing cited',
         steps: [
           {
             cmd: '/grill-with-docs', badge: '01 · Plan', tok: '18k · Window #1', type: 'happy',
             prompt: '"/grill-with-docs Add Space (start/pause), R (reset), and M (mute) shortcuts to the Pomodoro timer."',
             result: 'Resolves 3 crisp edge cases in 60 seconds: ignore events when focus is inside inputs/buttons, prevent Space from scrolling the page, and show a subtle shortcut legend below the ring.',
-            code: 'GLOSSARY.md += "Shortcut Guard: ignore keydown when target is editable or focused button."'
+            code: 'GLOSSARY.md: no new term. docs/adr/: no hard decision. Nothing to write.'
           },
           {
             cmd: '/to-spec → /to-tickets', badge: '02–03 · Same Window', tok: '38k · Window #1', type: 'happy',
             prompt: '"/to-spec" then "/to-tickets"',
-            result: 'Writes docs/specs/keyboard-shortcuts.md and slices 2 small tracer-bullet tickets (T1: pure shortcut handler + unit tests; T2: wire into TimerRing + subtle legend).',
+            result: 'Too much for one chat, so it gets a spec. Writes .scratch/keyboard-shortcuts/spec.md and slices 2 thin tickets you can demo (T1: Space starts and pauses the timer; T2: R resets, M mutes, and the legend shows all three).',
             code: 'T1 (unblocked) → T2 (blockedBy: T1)'
           },
           {
@@ -950,96 +194,93 @@
           {
             cmd: '/implement T1 & T2', badge: '04 · Build (/tdd)', tok: '16k · Fresh Window', type: 'happy',
             prompt: '"/implement T1" (clear) → "/implement T2"',
-            result: 'Writes failing behavioral tests first (Space toggles running, Space inside <input> is ignored, R resets to 25:00), implements minimal handler, passes 11/11 tests.',
+            result: 'One failing test at a time, then just enough code to pass it: Space toggles running, Space inside <input> is ignored, R resets to 25:00. 11/11 tests pass. Each /implement ends with its own /code-review.',
             code: '✓ src/ui/shortcuts.test.ts (11 passed, 8ms)'
           },
           {
             cmd: '/code-review → /pr', badge: '05–06 · Verify & Ship', tok: '21k · Fresh Window', type: 'happy',
-            prompt: '"/code-review" (clean on first try!) → "/pr"',
-            result: 'Multi-axis review passes with 0 blocking issues. /pr outputs a 12-line evidence-first PR (test proof, zero blast radius outside src/ui/, single-commit rollback). Shipped!'
+            prompt: '"/code-review main" for one last look at the whole branch → "/pr"',
+            result: 'Standards and Spec both come back with 0 blocking issues, so there is nothing to act on. /pr writes a 12-line PR: a small component tree, the before and after test runs, and a two-way door. Shipped!'
           }
         ]
       },
       {
         id: 'e2e-bug',
-        kicker: 'Other Path E2E #1 · Upkeep + Rework',
+        kicker: 'Other Path E2E #1 · Upkeep',
         color: 'var(--upkeep)',
         title: 'iOS Safari Lock-Screen Freeze Bug',
-        sub: 'Skips 01–03 via /triage + /diagnosing-bugs · hits 05→04 Rework Loop',
+        sub: 'Skips 01–04 via /triage + /diagnosing-bugs · ends with /retro in the same chat as the fix',
         summary: 'Goal: A real user files Issue #42 — "Timer stops updating when I unlock my iPhone after 10 minutes, then plays the chime 2 hours late."',
-        stats: '<strong>3</strong> fresh windows · Bypasses <strong>01–03</strong> · <strong>1</strong> rework loop · Guardrail added',
+        stats: '<strong>2</strong> chats · Bypasses <strong>01–04</strong> · <strong>26</strong> tests green · <strong>1</strong> check suggested',
         steps: [
           {
             cmd: '/triage #42', badge: 'Upkeep On-Ramp', tok: '12k · Triage Window', type: 'upkeep',
             prompt: '"/triage Issue #42 — user says timer freezes on iOS Safari lock screen."',
-            result: 'Skips 01–03 completely! Structures the vague report into a crisp reproduction brief, checks GLOSSARY.md terms, and asks confirmation before labeling ready-for-agent.',
-            code: 'Label: needs-triage → ready-for-agent (Issue #42)'
+            result: 'Skips 01–03 completely! Structures the vague report into a crisp reproduction brief, checks GLOSSARY.md terms, and asks confirmation before labeling. The bug is confirmed but its cause is not, so it goes to /diagnosing-bugs.',
+            code: 'Labels: bug · ready-for-agent (Issue #42, was needs-triage)'
           },
           {
             cmd: '/diagnosing-bugs #42', badge: '6-Phase Debug', tok: '24k · Fresh Window', type: 'upkeep',
             prompt: '"/diagnosing-bugs #42 — isolate the Safari unlock freeze and late chime."',
-            result: 'Refuses to guess! First builds a single deterministic failing test simulating bfcache / pageshow after 7,200s sleep. Pinpoints root cause: listener only hooked visibilitychange, missing iOS Safari pageshow.',
+            result: 'Refuses to guess! First it builds one command that fails every time: a test that puts the page to sleep for 2 hours, the way a locked iPhone does. Root cause: the timer only listens for the tab becoming visible, and iOS Safari sends a different event, pageshow, on unlock.',
             code: 'RED: vitest run src/storage/persist.test.ts → 1 failed (expected resync on pageshow)'
           },
           {
-            cmd: '/implement (Fix + /tdd)', badge: '04 · Joins Spine', tok: '19k · Fresh Window', type: 'happy',
-            prompt: 'Adds pageshow handler + unit test; tests go green.',
-            result: 'Joins the Happy Path at Step 04. All 26 unit tests pass.'
+            cmd: '/diagnosing-bugs (Fix)', badge: 'Same Chat · Fix + Test', tok: '31k · Same Window', type: 'upkeep',
+            prompt: 'Still inside /diagnosing-bugs: it adds the pageshow handler and keeps the failing test as a regression test.',
+            result: 'The red command goes green. All 26 unit tests pass. There is no separate /implement step: the skill fixes the bug itself.',
+            code: 'Cause: no pageshow listener, so iOS Safari never resynced on unlock'
           },
           {
-            cmd: '/code-review → ↺ Rework', badge: '05 → 04 Rework Loop', tok: '22k · Review Subagents', type: 'detour',
-            prompt: '"/code-review" runs parallel spec & edge-case review subagents.',
-            result: 'NON-HAPPY CATCH! Review flags a subtle memory leak: pageshow listener was registered without cleanup on component unmount, causing duplicate chimes after navigating.',
-            code: 'Review clean? NO → Loop back to 04 /implement → add unmount cleanup test → fix → re-review CLEAN ✓'
-          },
-          {
-            cmd: '/pr → /retro', badge: '06–07 · Ship & Harden', tok: '27k · Ship Window', type: 'happy',
-            prompt: '"/pr" opens an evidence-first bugfix PR. Then "/retro" audits the session.',
-            result: '/retro adds a permanent guardrail to AGENTS.md so future browser event listeners always ship with an unmount leak test.',
-            code: 'AGENTS.md += "All window/document event listeners MUST include an unmount cleanup test."'
+            cmd: '/retro', badge: '07 · Same Chat · Look Back', tok: '34k · Same Window', type: 'happy',
+            prompt: 'Once the fix is in, run "/retro" in the same chat. It asks what would have prevented the bug.',
+            result: 'The bug only showed in Safari, and no test ran there. /retro suggests a check: run the timer tests in a WebKit browser in CI. A machine can check that, so it becomes a check, not a line in AGENTS.md. You approve it. Shipping the fix as a pull request? Review it from a fresh chat first (05 /code-review), then 06 /pr: the changed call tree, the red and green test runs, and a two-way door.',
+            code: 'CI: timer tests also run on WebKit (new job)'
           }
         ]
       },
       {
         id: 'e2e-foggy',
-        kicker: 'Other Path E2E #2 · Shaping + 112k Rescue',
+        kicker: 'Other Path E2E #2 · Shaping with a Map',
         color: 'var(--other)',
         title: 'Foggy "Team Study Rooms" Feature',
-        sub: '/wait-what brake → /wayfinder + /research + /prototype → /handoff at 112k → /implement-spec',
+        sub: '/wait-what brake → /wayfinder map → research and prototype tickets → /to-spec → /implement-spec',
         summary: 'Goal: Product asks for "shared Pomodoro study rooms so friends can focus together" — huge scope, zero technical decisions settled yet.',
-        stats: '<strong>4</strong> detours · Saved from <strong>112k</strong> bloat · Rejoined at <strong>02</strong> · Shipped via <strong>/implement-spec</strong>',
+        stats: '<strong>3</strong> decisions · Peak <strong>36k</strong> per chat · Joined at <strong>02</strong> · Shipped via <strong>/implement-spec</strong>',
         steps: [
           {
             cmd: '/grill-with-docs → /wait-what', badge: '01 + Clarity Brake', tok: '34k · Window #1', type: 'detour',
             prompt: 'During /grill-with-docs, the agent pitches an "event-sourced CRDT presence mesh with Raft leader election." You type: "/wait-what"',
             result: 'The 3-line brake halts the jargon immediately and re-pitches in plain English: "One host starts a Focus Interval; guests just read endsAt over SSE."',
-            code: 'GLOSSARY.md += "Study Room: shared endsAt clock owned by 1 Host, observed by N Guests."'
+            code: 'GLOSSARY.md += "**Study Room**: A shared timer that one Host runs and Guests follow. _Avoid_: session, lobby"'
           },
           {
-            cmd: '/wayfinder + /research', badge: 'Shaping Detour', tok: '78k · Window #1', type: 'detour',
-            prompt: 'Too many unknowns left! Run "/wayfinder" to map 3 decision tickets, then "/research" to compare SSE vs. WebSockets on Cloudflare Workers.',
-            result: 'Produces a cited primary-source brief (docs/research/room-transport.md) proving plain SSE + REST handles 100-guest rooms with 80% less code than WebSockets.',
-            code: 'Decision Tickets settled: D1 Transport (SSE), D2 Auth (6-char room code), D3 TTL (2h idle)'
+            cmd: '/wayfinder', badge: 'Shaping · Chart the Map', tok: '19k · Window #2', type: 'detour',
+            prompt: 'Too many unknowns for one chat! Run "/wayfinder" to chart a map of decision tickets on the issue tracker.',
+            result: 'Charts 3 decision tickets: Transport (research), Guest layout (prototype) and Room lifetime (interview). Research starts at once, in the background. The other two are settled one per chat, so no chat gets long.',
+            code: 'Map → D1 Transport · D2 Guest layout · D3 Room lifetime'
           },
           {
-            cmd: '/prototype (Throwaway UI)', badge: 'Shaping Detour', tok: '112k · Danger Zone!', type: 'detour',
-            prompt: 'Unsure how 6 guest avatars look around the Pomodoro ring → run "/prototype" for a clickable 1-file HTML mockup.',
-            result: 'You click around, realize avatars around the ring feel cluttered, and pick a clean pill strip underneath instead. Notice context just hit 112k tokens!'
+            cmd: '/wayfinder · research ticket', badge: 'Background Subagent', tok: '23k · Subagent', type: 'detour',
+            prompt: 'D1 is a research ticket, so /wayfinder started a subagent on it as soon as the map was drawn. It runs "/research" to compare SSE vs. WebSockets on Cloudflare Workers while you keep working.',
+            result: 'Produces a cited primary-source brief, kept on a research branch and linked from the ticket, showing plain SSE + REST handles 100-guest rooms with 80% less code than WebSockets. D1 is closed on the map.',
+            code: 'Decision D1 Transport: SSE'
           },
           {
-            cmd: '/handoff + ✂ /clear', badge: 'Context Rescue (112k → 0k)', tok: '0k · Fresh Window #2', type: 'reset',
-            prompt: 'Context passed 100k — DO NOT auto-compact! Run "/handoff" to distill all settled decisions from Wayfinder, Research, and Prototype, then clear.',
-            result: 'Bridges cleanly into a brand-new 0k window carrying only the final decisions—dropping 112k of exploration and throwaway HTML.'
+            cmd: '/wayfinder · prototype ticket', badge: 'Fresh Chat · With You', tok: '31k · Window #3', type: 'detour',
+            prompt: 'Take D2 in a fresh chat. Unsure how 6 guest avatars look around the Pomodoro ring → "/prototype" builds a few very different layouts on one page, with a bar to switch between them.',
+            result: 'You click around, realize avatars around the ring feel cluttered, and pick a clean pill strip underneath instead. The prototype is kept on a prototype branch and linked from the ticket. D3 is settled by interview the same way.',
+            code: 'Decisions: D1 Transport (SSE), D2 Guest layout (pill strip), D3 Room lifetime (2h idle)'
           },
           {
-            cmd: '/to-spec → /to-tickets → ✂', badge: 'Rejoins 02 → 03', tok: '36k · Window #2', type: 'happy',
-            prompt: 'Paste handoff summary → "/to-spec" → "/to-tickets" → clear context.',
-            result: 'Rejoins the Happy Path cleanly at Step 02! Produces 5 blocker-ordered tickets (R1 room schema → R2 SSE endpoint & R3 guest pill UI in parallel → R4 host transfer → R5 E2E sync test).'
+            cmd: '/to-spec → /to-tickets → ✂', badge: 'Joins 02 → 03', tok: '36k · Window #4', type: 'happy',
+            prompt: 'The map is clear. In one fresh chat: "/to-spec" → "/to-tickets" → clear context.',
+            result: 'Joins the Happy Path at Step 02! /to-spec collapses the map’s decisions into one plan. Produces 5 blocker-ordered tickets (R1 a host opens a room → R2 a guest joins and sees the same clock & R3 the guest strip shows who is here, in parallel → R4 the host hands the room over → R5 an idle room closes).'
           },
           {
-            cmd: '/implement-spec → /code-review → /pr', badge: '04B Parallel → Shipped', tok: '21k / subagent', type: 'happy',
-            prompt: '"/implement-spec docs/specs/study-rooms.md" → "/code-review" → "/pr"',
-            result: 'Dispatches fresh-context worktree subagents in parallel for R2 + R3, merges cleanly, passes multi-axis review, and lands an evidence-first PR!'
+            cmd: '/implement-spec → /pr', badge: '04B Parallel → Shipped', tok: '21k / subagent', type: 'happy',
+            prompt: '"/implement-spec .scratch/study-rooms/spec.md" → then ask for a pull request, and the agent writes it with "/pr"',
+            result: 'Builds R2 + R3 side by side, each by a fresh subagent in its own worktree. It merges them onto one integration branch, runs one two-axis /code-review over it and fixes what it finds. The tracker here is local files, so the run stops on that branch until you ask for a pull request.'
           }
         ]
       }
@@ -1048,45 +289,63 @@
     const OTHER_PATHS = [
       {
         id: 'foggy-big',
+        note: "Too big for one chat? Start at /wayfinder. Found out while grilling? Branch after 01. Both return to 02 /to-spec.",
         cat: 'Shaping',
         tone: 'other',
         q: 'The idea is too big or foggy to grill in one go',
-        skills: ['/wayfinder', '/research', '/prototype', '/handoff'],
+        skills: ['/wayfinder', '/research', '/prototype'],
         branchOut: '01', rejoinAt: '02', bypass: [],
         rejoinLabel: '↩ Returns to 02 /to-spec',
         kicker: 'Shaping Detour · Branches after 01',
         trap: 'Forcing a sprawling, vague project straight into /to-spec produces a bloated spec full of hidden assumptions that explode mid-build.',
-        optimal: 'Run /wayfinder for decision tickets, /research for cited primary-source facts, or /prototype for a clickable throwaway HTML test (bridge via /handoff). Bring settled choices straight to 02 /to-spec.',
-        example: 'Building "Team Study Rooms" for our Pomodoro app: /wayfinder splits into 3 decision tickets, /research proves SSE beats WebSockets for read-only guests, /prototype tests avatar placement, and /handoff carries only the winning layout into /to-spec.'
+        optimal: 'Run /wayfinder. It maps the open decisions as tickets and settles one per chat: research runs in the background, prototypes and interviews need you. When the map is clear, go to 02 /to-spec. Only one open question? /research or /prototype answers it and feeds 01 /grill-with-docs.',
+        example: 'Building "Team Study Rooms" for our Pomodoro app: /wayfinder maps 3 decision tickets. A research ticket shows SSE beats WebSockets for read-only guests, a prototype ticket settles avatar placement, and the cleared map goes to 02 /to-spec.'
+      },
+      {
+        id: 'small-job',
+        note: "Small enough to build in one chat? After 01 /grill-with-docs, run /implement right there. No spec, no tickets.",
+        cat: 'Shaping',
+        tone: 'other',
+        q: 'The job is small enough to build in one chat',
+        skills: ['/grill-with-docs', '/implement'],
+        branchOut: '01', rejoinAt: '04', bypass: ['02', '03'],
+        rejoinLabel: '↳ Skips 02–03 · Same chat',
+        kicker: 'Short Cut · One Chat',
+        trap: 'Writing a spec and tickets for a job that fits in one chat adds ceremony. Clearing the chat then throws away the reasoning the build needs.',
+        optimal: 'After /grill-with-docs, ask one question: does the build need more than one chat? If not, run /implement in the same chat. It still drives /tdd and ends with /code-review.',
+        example: 'Adding an M key that mutes the Pomodoro chime: one short interview, then /implement in the same chat. 3 tests, 1 commit.'
       },
       {
         id: 'no-repo',
+        note: "No project folder yet? Shape the idea with /grill-me; it saves no files. Worth building? Create the project, run /setup-matt-pocock-skills once, then go to 02 /to-spec.",
         cat: 'Shaping',
         tone: 'other',
-        q: 'No repository exists yet (greenfield idea)',
+        q: 'No repository exists yet (brand-new idea)',
         skills: ['/grill-me', '/setup-matt-pocock-skills'],
         branchOut: '01', rejoinAt: '02', bypass: [], swapStep: '01',
         rejoinLabel: '⇄ Swaps in for 01',
-        kicker: 'Stateless Swap-In · Replaces Step 01',
-        trap: 'Running /grill-with-docs without a configured repo tries to read/write docs/agents/ and GLOSSARY.md that don’t exist yet.',
+        kicker: 'Saves No Files · Replaces Step 01',
+        trap: '/grill-with-docs keeps a glossary and decisions in the project folder. With no folder yet there is nowhere to keep them, so use /grill-me, which saves nothing.',
         optimal: 'Start with /grill-me (same relentless interview, writes zero files). Once the idea is worth building, initialize the repo, run /setup-matt-pocock-skills once, and proceed to 02 /to-spec.',
         example: 'Before creating the Pomodoro git repo, you run /grill-me over coffee to decide local-first vs. mobile PWA vs. Electron—zero throwaway folders created until the architecture is locked.'
       },
       {
         id: 'sme-blocked',
+        note: "Stuck on a question only a colleague can answer? Run /to-questionnaire. It writes them a short form to fill in. Take their answers to 01 /grill-with-docs, or to 02 /to-spec.",
         cat: 'Shaping',
         tone: 'other',
-        q: 'Blocked on a question only a colleague or SME knows',
+        q: 'Blocked on a question only a colleague or expert knows',
         skills: ['/to-questionnaire'],
         branchOut: '01', rejoinAt: '02', bypass: [],
-        rejoinLabel: '↩ Resumes at 02 /to-spec',
+        rejoinLabel: '↩ Back to 01, or on to 02',
         kicker: 'Async Detour · Pauses Planning',
         trap: 'Guessing business rules, privacy constraints, or design preferences mid-grilling bakes wrong assumptions into your spec.',
-        optimal: 'Run /to-questionnaire to generate a crisp async Markdown form (to-questionnaire-<slug>.md). Send it to your teammate, then feed their answers straight into /to-spec.',
+        optimal: 'Run /to-questionnaire to generate a crisp async Markdown form (to-questionnaire-<slug>.md). Send it to your teammate, then take their answers into /grill-with-docs or /to-spec.',
         example: 'Adding team analytics to the Pomodoro app raises privacy questions ("Should managers see individual pause counts?"). /to-questionnaire generates a 5-question async doc for Legal/Product so you don’t guess.'
       },
       {
         id: 'incoming-triage',
+        note: "Bug report or request from someone else? Run /triage. It sorts each one and writes up those ready to build. Pick them up at 04 /implement.",
         cat: 'Upkeep & Bugs',
         tone: 'upkeep',
         q: 'Work came from outside (bug reports or user requests)',
@@ -1095,50 +354,54 @@
         rejoinLabel: '↳ Skips 01–03 · Joins 04',
         kicker: 'External On-Ramp · Bypasses Planning',
         trap: 'Handing a raw, ambiguous GitHub issue directly to /implement causes the agent to guess reproduction steps and scope.',
-        optimal: 'Run /triage to walk incoming issues through the label state machine (needs-triage → needs-info / ready-for-agent). Once crisp and confirmed, jump straight into 04 /implement.',
+        optimal: 'Run /triage to walk incoming issues through a fixed set of labels (needs-triage → needs-info / ready-for-agent). Once crisp and confirmed, jump straight into 04 /implement.',
         example: 'Issue #42 arrives ("timer breaks on my iPhone"). /triage structures OS/browser details, confirms expected behavior against GLOSSARY.md, applies ready-for-agent, and hands off cleanly.'
       },
       {
         id: 'nasty-bug',
+        note: "Hard bug that resists a first look? Run /diagnosing-bugs. It first gets one command that shows the bug every time, then fixes it and adds a test. Then run 07 /retro in the same chat.",
         cat: 'Upkeep & Bugs',
         tone: 'upkeep',
         q: 'Hit a nasty, stubborn bug or performance regression',
-        skills: ['/diagnosing-bugs', '/tdd', '/pr'],
-        branchOut: null, rejoinAt: '05', bypass: ['01', '02', '03'],
-        rejoinLabel: '↳ Fixes & joins 05 /code-review',
-        kicker: '6-Phase Debugging Track · Bypasses 01–03',
+        skills: ['/diagnosing-bugs', '/retro'],
+        branchOut: null, rejoinAt: '07', bypass: ['01', '02', '03', '04', '05', '06'],
+        rejoinLabel: '↳ Fixes it, then 07 /retro',
+        kicker: '6-Phase Debugging Track · Fixes It Itself',
         trap: 'Letting an agent theorize and shotgun-edit code without a deterministic failing repro burns context and introduces regressions.',
-        optimal: 'Run /diagnosing-bugs in a fresh window: forces a single red-repro command first, minimizes, instruments, fixes, and locks in a regression test (/tdd), then ships via 05 /code-review → 06 /pr.',
+        optimal: 'Run /diagnosing-bugs: it first builds one command that fails every time, then narrows the cause, fixes it, and adds a test so it stays fixed. Then run 07 /retro in the same chat and ask what would have prevented the bug. No clean place to test it? That is a job for /improve-codebase-architecture.',
         example: 'Pomodoro timer freezes on iOS Safari unlock: /diagnosing-bugs refuses to edit src/ until vitest reproduces a 2-hour pageshow wake-up failure deterministically, then fixes and locks in the test.'
       },
       {
         id: 'review-dirty',
+        note: "Review found something? Fix what cites a rule or a line of the spec, once, test first. Then stop and open 06 /pr. Do not keep reviewing until the report is empty.",
         cat: 'Recovery',
         tone: 'reset',
-        q: '/code-review caught blocking issues or spec drift',
-        skills: ['/implement', '/tdd', '/code-review'],
-        branchOut: '05', rejoinAt: '04', bypass: ['01', '02', '03'],
-        rejoinLabel: '↺ Loops 05 → 04 → 05',
-        kicker: 'Rework Loop · Review Gate = No',
-        trap: 'Hand-patching review findings hastily without adding a regression test often leaves subtle edge cases broken.',
-        optimal: 'Loop back from 05 to 04 /implement: write a failing test for the caught edge case (/tdd), fix cleanly, and re-run 05 /code-review until all axes pass before opening 06 /pr.',
-        example: '/code-review catches that our Safari pageshow listener wasn’t cleaned up on unmount, risking double chimes. Loops back to /implement, adds unmount leak test, fixes, and re-passes review.'
+        q: '/code-review found a broken rule or a missed line of the spec',
+        skills: ['/tdd', '/pr'],
+        branchOut: '05', rejoinAt: '06', bypass: ['01', '02', '03'],
+        rejoinLabel: '↳ One fix pass, then 06',
+        kicker: 'One Fix Pass · Then Stop',
+        trap: 'Chasing a clean review. Each fix adds new code to review, so running it again keeps finding new things.',
+        optimal: 'Read the citation on each finding first. Fix the ones that cite a written rule or a line of the spec, once, with a failing test first where a test fits (/tdd). Then stop, and open 06 /pr.',
+        example: 'The Standards report cites CODING_STANDARDS.md: every listener needs a matching cleanup, and our Safari pageshow listener has none. Add the unmount test, fix it once, then open the PR.'
       },
       {
         id: 'context-full',
+        note: "Chat getting long? Wait for a stopping point, then take the first that fits: carry on, /clear, /handoff, a subagent, /compact.",
         cat: 'Recovery',
         tone: 'reset',
-        q: 'Context window passed ~100–125k tokens (or switching agents)',
-        skills: ['/handoff', '/retro'],
-        branchOut: '03', rejoinAt: '04', bypass: [],
-        rejoinLabel: '✂ Compress & Clear',
-        kicker: 'Context Rescue · Never Auto-Compact',
-        trap: 'Relying on auto-compaction past 125k tokens blurs architectural constraints and makes the agent forget earlier decisions.',
-        optimal: 'Run /handoff to distill settled choices, dead ends, and exact next steps into a crisp handoff doc (optionally run /retro first), then clear and resume in a fresh 0k window.',
-        example: 'After /wayfinder + /research + /prototype on Team Study Rooms, context hits 112k. /handoff outputs a tight 40-line brief so a fresh 0k session writes /to-spec with zero drift.'
+        q: 'The chat is getting long, or the work is moving somewhere else',
+        skills: [],
+        branchOut: null, rejoinAt: null, bypass: [],
+        rejoinLabel: '⚖ Decide at a stopping point',
+        kicker: 'Long Chat · Five Options in Order',
+        trap: 'Reaching for /compact first. A summary can flatten a decision, and the fresh chat is then confidently wrong about it. Compacting in the middle of a step also makes the agent lose the thread.',
+        optimal: 'At a stopping point, ask the five questions in order and take the first yes: carry on, /clear, /handoff, a subagent, /compact. Still planning? Stay in one chat until /to-tickets. If the chat nears its limit first, /compact at the nearest stopping point and carry on. Run /retro before you clear.',
+        example: 'The timer is built at 41k tokens and QA is next. First question: can you carry on? There is plenty of room, so yes. Near the limit the answer changes: nothing is moving and QA needs you, so /compact we are going to QA the timer.'
       },
       {
         id: 'agent-confusing',
+        note: "Agent's reply too dense to follow? Type /wait-what. It stops and explains again in plain English, using your project's own words.",
         cat: 'Recovery',
         tone: 'reset',
         q: 'Agent reply got dense, over-engineered, or confusing',
@@ -1152,19 +415,21 @@
       },
       {
         id: 'arch-debt',
+        note: "Code getting hard to change? Run /improve-codebase-architecture when you have a spare moment. It reports the best clean-ups and talks the one you pick through with you. Take that idea to 01 /grill-with-docs.",
         cat: 'Upkeep & Bugs',
         tone: 'upkeep',
         q: 'Codebase feels brittle, coupled, or hard to change',
-        skills: ['/improve-codebase-architecture', '/codebase-design', '/implement'],
-        branchOut: null, rejoinAt: '04', bypass: ['01', '02', '03'],
-        rejoinLabel: '↳ Generates tickets → 04',
+        skills: ['/improve-codebase-architecture', '/codebase-design', '/grill-with-docs'],
+        branchOut: null, rejoinAt: '01', bypass: [],
+        rejoinLabel: '↳ An idea for 01 /grill-with-docs',
         kicker: 'Architecture Hygiene · Upkeep Track',
         trap: 'Stacking new features onto shallow, tangled modules slows every future agent run and increases review failures.',
-        optimal: 'Run /improve-codebase-architecture to audit seams against /codebase-design & GLOSSARY.md, generate concrete refactor tickets, and execute them cleanly through 04 /implement.',
-        example: 'TimerRing.tsx grew to 600 lines mixing audio, storage, and SVG math. /improve-codebase-architecture flags the shallow seams and cuts 2 refactor tickets to restore deep modules.'
+        optimal: 'Run /improve-codebase-architecture. It looks where the code changes most, shows clean-up candidates in a visual report, and interviews you about the one you pick. It writes no tickets: the result is an idea you plan like any other, starting at 01 /grill-with-docs.',
+        example: 'TimerRing.tsx grew to 600 lines mixing audio, storage, and SVG math. /improve-codebase-architecture flags the shallow modules, and you take the audio split to 01 /grill-with-docs.'
       },
       {
         id: 'human-setup',
+        note: "A step only you can do, like creating a key or clicking through a dashboard? /wizard writes a script that walks you through it and saves each value.",
         cat: 'Upkeep & Bugs',
         tone: 'upkeep',
         q: 'Manual steps an agent cannot do (dashboards, OAuth keys, secrets)',
@@ -1178,6 +443,7 @@
       },
       {
         id: 'totally-lost',
+        note: "Not sure which command fits? Run /ask-matt and describe your situation. It names the command, or the sequence, to use next.",
         cat: 'Recovery',
         tone: 'reset',
         q: 'Not sure which skill (or sequence) fits your situation',
@@ -1191,6 +457,7 @@
       },
       {
         id: 'learn-topic',
+        note: "Want to understand something yourself instead of handing it off? /teach runs lessons over several sessions and keeps your place. Writing instructions for agents? Use /writing-for-agents as the guide.",
         cat: 'Anytime',
         tone: 'other',
         q: 'Want to deeply learn a subsystem instead of delegating it',
@@ -1199,217 +466,290 @@
         rejoinLabel: '⚡ Side Quest · Multi-Session',
         kicker: 'Learning & Meta Track',
         trap: 'Delegating an unfamiliar area blindly leaves you unable to review the resulting /pr or catch subtle domain bugs.',
-        optimal: 'Run /teach for a stateful, multi-session interactive tutorial with exercises. And whenever authoring custom skills or tightening AGENTS.md after /retro, pair with /writing-for-agents.',
+        optimal: 'Run /teach for an interactive tutorial with exercises. It keeps your progress in files, so you can learn over several sessions. And whenever authoring custom skills or tightening AGENTS.md after /retro, pair with /writing-for-agents.',
         example: 'Before building the Pomodoro chime, run "/teach Web Audio API oscillator envelopes & browser autoplay unlock rules" to build genuine intuition in 15 minutes.'
       }
     ];
 
-    const state = {
-      activePathId: null,
-      category: 'All',
-      activeE2E: 'e2e-happy'
-    };
+const byId = id => document.getElementById(id);
+const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const groups = {
+  shaping: ['Shaping','--dot-shaping'],
+  upkeep: ['Upkeep & Bugs','--dot-upkeep'],
+  recovery: ['Recovery','--reset'],
+  anytime: ['Anytime','--dot-helpers']
+};
+// Entry and exit positions follow the source data. The router and tutor can
+// operate anywhere, so their lanes remain open at both ends.
+const routes = {
+  'foggy-big':['Foggy idea',0,1,52], 'no-repo':['No repo yet',-.42,1,97],
+  'sme-blocked':['Waiting on someone',0,1,142], 'small-job':['Small job',0,3,172],
+  'incoming-triage':['Incoming issue',.55,3,48], 'nasty-bug':['Stubborn bug',1.35,6,92],
+  'arch-debt':['Brittle code',1.65,0,134], 'human-setup':['Manual setup',2.25,3,175],
+  'review-dirty':['Review findings',4,5,69], 'context-full':['Chat getting long',-.32,6.25,115],
+  'agent-confusing':['Confusing reply',-.02,.02,85], 'totally-lost':['Unsure where to start',-.32,6.25,161],
+  'learn-topic':['Learn a subsystem',-.3,6.25,60]
+};
+const work = SPINE_NODES.filter(n=>!n.isClear);
+const mobile = matchMedia('(max-width:700px)');
+const groupOf = path => Object.keys(groups).find(key=>groups[key][0]===path.cat);
+const pathById = id => OTHER_PATHS.find(p=>p.id===id);
+const examplePattern = /(?<![\w#])(?!(?:0[1-7])\b)(?:\d[\d,]*k(?: tokens)?|\d+\/\d+ tests|\d+:\d{2}|\d+%|\d[\d,]*(?:[- ](?:thin tickets|crisp edge cases|blocking issues|unit tests|decision tickets|decisions?|chats?|tests?|commits?|review catch|check suggested|user bug reports|blocker-ordered tickets|fresh windows|clean pass|guest avatars|sessions?|detours?|seconds?|minutes?|hours?|lines?|questions?|files?|guests?|char)|ms|s\b|h\b))/gi;
+function illustration(text) {
+  return escape(text).replace(examplePattern, m=>'<span data-fig="illustrative">'+m+'</span>');
+}
+let diagnosisURL;
+function phases(text){
+  const safe=illustration(text);
+  return safe.replace('6-Phase',diagnosisURL?'<span data-fig="sourced" data-src="'+escape(diagnosisURL)+'">6-Phase</span>':'Six-phase');
+}
+const label = '<span class="label">Illustrative figures</span>';
+const descriptions = ['If the build fits in one chat, go straight to /implement. For a bigger job, keep /grill-with-docs → /to-spec → /to-tickets in one chat.','For a small job, build in the same chat. With tickets, run /implement in a fresh chat per ticket or /implement-spec for the whole spec.','Verify, ship and improve. /code-review checks two axes, Standards and Spec. /pr shapes the pull request. /retro, optional, suggests checks and standards.'];
+function pathsInGroup(group){
+  // Keep the established letter for each route when adding Small job.
+  return OTHER_PATHS.filter(p=>groupOf(p)===group).sort((a,b)=>(a.id==='small-job')-(b.id==='small-job'));
+}
+const routeButtons = (group) => pathsInGroup(group).map((p,i)=>'<button data-test="path" data-path="'+p.id+'"><span class="key">'+String.fromCharCode(65+i)+'</span>'+routes[p.id][0]+'</button>').join('');
+byId('groups').innerHTML = Object.entries(groups).map(([key,[name]])=>'<button data-group-id="'+key+'">'+escape(name)+'</button>').join('');
+byId('choices').innerHTML = Object.keys(groups).map(key=>'<div data-group="'+key+'">'+routeButtons(key)+'</div>').join('');
 
-    const categories = ['All', 'Shaping', 'Upkeep & Bugs', 'Recovery', 'Anytime'];
-
-    function renderSpine() {
-      const wrap = document.getElementById('spineTrack');
-      const active = OTHER_PATHS.find(p => p.id === state.activePathId);
-
-      wrap.innerHTML = SPINE_NODES.map((n, idx) => {
-        if (n.isClear) return `<div class="rail-clear"><span>✂ CLEAR</span></div>`;
-
-        let cls = 'node';
-        let tag = '';
-        if (!active) {
-          cls += ' active-happy';
-        } else {
-          const isBypass = active.bypass.includes(n.id);
-          const isOut = active.branchOut === n.id;
-          const isIn = active.rejoinAt === n.id;
-          const isSwap = active.swapStep === n.id;
-          if (isBypass) cls += ' bypassed';
-          else if (isOut && isIn) { cls += ' anchor-out'; tag = '<span class="node-tag tag-out">inline</span>'; }
-          else if (isSwap) { cls += ' anchor-out'; tag = '<span class="node-tag tag-swap">swapped</span>'; }
-          else if (isOut) { cls += ' anchor-out'; tag = '<span class="node-tag tag-out">branch</span>'; }
-          else if (isIn)  { cls += ' anchor-in';  tag = '<span class="node-tag tag-in">rejoin</span>'; }
-          else cls += ' active-happy';
-        }
-
-        const sep = idx < SPINE_NODES.length - 1 && !SPINE_NODES[idx + 1].isClear
-          ? `<span class="rail-sep">→</span>` : '';
-
-        return `
-          <div class="${cls}">
-            <div class="node-num"><span>${n.id}</span>${tag}</div>
-            <div class="node-cmd">${n.cmd}</div>
-            <div class="node-sub">${n.sub}</div>
-          </div>
-          ${sep}
-        `;
-      }).join('');
+function drawMap(group, selected, station, playback=null) {
+  const phone=mobile.matches&&!matchMedia('print').matches, svg=byId('map');
+  const gap=phone?54:133, offset=phone?34:70, base=phone?160:194;
+  const X=t=>offset+t*gap;
+  const point=(t,r)=>phone?(base+r*.8)+' '+X(t):X(t)+' '+(base-r);
+  const coords=(t,r)=>{const [x,y]=point(t,r).split(' ');return 'cx="'+x+'" cy="'+y+'"';};
+  const words=(x,y,s,cls='',anchor='middle')=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+escape(s)+'</text>';
+  svg.setAttribute('viewBox',phone?'0 0 326 396':'0 0 944 255');
+  // A report can go from triage to diagnosis instead of taking the general route to 04.
+  // Draw this example's actual off-track commands on their way to the look-back or planning.
+  svg.querySelector('.play-lane')?.remove();
+  const drawPlayLane=()=>{
+    if(!playback)return;
+    const {id,cmd}=playback;
+    const bug=id==='e2e-bug', inline=cmd==='/wait-what';
+    const height=phone?30:95;
+    const end=bug?6:inline?0:1;
+    const steps=bug?[[.6,'/triage'],[2.2,'/diagnosing-bugs']]:[[.5,cmd]];
+    const route=bug?'M'+point(.22,height)+' L'+point(end-.35,height)+' Q'+point(end,height)+' '+point(end,0)
+      :inline?'M'+point(0,0)+' Q'+point(-.2,height)+' '+point(.5,height)+' C'+point(1.1,height)+' '+point(.8,0)+' '+point(0,0)
+      :'M'+point(0,0)+' Q'+point(0,height)+' '+point(.3,height)+' L'+point(.75,height)+' Q'+point(end,height)+' '+point(end,0);
+    const dots=steps.map(([at,name])=>{
+      const [x,y]=point(at,height).split(' ').map(Number);
+      const on=name===cmd;
+      return '<circle '+coords(at,height)+' r="'+(on?7:5)+'" fill="'+(on?'var(--lane)':'var(--surface)')+'" stroke="var(--lane)" stroke-width="2"/>'
+        +words(phone?x+10:x,phone?y+4:y-15,name,'',phone?'start':'middle');
+    }).join('');
+    svg.insertAdjacentHTML('beforeend','<g class="play-lane"><path class="branch" d="'+route+'"/>'+dots+'</g>');
+  };
+  // Keep the tapped element alive while the kit opens its tooltip.
+  if(svg.dataset.layoutKey===group+phone){
+    for(const marker of svg.querySelectorAll('g[data-path]')){
+      const on=marker.dataset.path===selected?.id;
+      marker.setAttribute('aria-pressed',on);
+      marker.querySelector('.ring').setAttribute('stroke-width',on?4:1.5);
+      svg.querySelector('[data-arc="'+marker.dataset.path+'"]').classList.toggle('active',on);
     }
-
-    function renderHeaderAndPanel() {
-      const active = OTHER_PATHS.find(p => p.id === state.activePathId);
-      document.getElementById('btnHappy').className = 'mode-pill' + (!active ? ' active-happy' : '');
-      document.getElementById('btnOther').className = 'mode-pill' + (active ? ' active-other' : '');
-
-      const hSum = document.getElementById('happySummary');
-      const ribbon = document.getElementById('detourRibbon');
-
-      if (!active) {
-        document.getElementById('vizTitle').textContent = 'The Happy Path — Straight Through';
-        document.getElementById('vizSubtitle').textContent = 'Every step stays on the golden rail. Click any "Other Path" card below to see its branch, trap, recovery, and real Pomodoro example.';
-        hSum.classList.remove('hidden');
-        ribbon.className = 'detour-ribbon';
-      } else {
-        document.getElementById('vizTitle').textContent = `Other Path: ${active.q}`;
-        document.getElementById('vizSubtitle').textContent = 'Dashed steps are bypassed; highlighted stations show your exact branch and re-entry points.';
-        hSum.classList.add('hidden');
-
-        ribbon.className = `detour-ribbon visible tone-${active.tone}`;
-        document.getElementById('dKicker').textContent = active.kicker;
-        document.getElementById('dFlow').innerHTML =
-          active.skills.map(cmd => `<button type="button" class="df-chip" data-copy="${cmd}" title="Click to copy">${cmd}</button>`).join('<span style="color:var(--ink-3)">→</span>') +
-          `<span class="df-rejoin">${active.rejoinLabel}</span>`;
-        document.getElementById('dTrap').textContent = active.trap;
-        document.getElementById('dOptimal').textContent = active.optimal;
-        document.getElementById('dExample').textContent = active.example;
-
-        document.querySelectorAll('[data-copy]').forEach(b => {
-          b.onclick = () => {
-            const cmd = b.dataset.copy;
-            navigator.clipboard?.writeText(cmd).catch(() => {});
-            b.textContent = `${cmd} ✓`;
-            setTimeout(() => (b.textContent = cmd), 1200);
-          };
-        });
-      }
+    for(const node of svg.querySelectorAll('[data-station]')){
+      const on=node.dataset.station===station;
+      node.setAttribute('aria-pressed',on);
+      node.querySelector('.kit-node').setAttribute('r',on?9:6);
     }
-
-    function renderE2E() {
-      const tabsEl = document.getElementById('e2eTabs');
-      tabsEl.innerHTML = E2E_CASES.map(c => `
-        <button type="button" class="e2e-tab ${state.activeE2E === c.id ? 'active' : ''}" style="--tab-color:${c.color}" data-e2e="${c.id}">
-          <span class="e2e-tab-kicker">${c.kicker}</span>
-          <span class="e2e-tab-title">${c.title}</span>
-          <span class="e2e-tab-sub">${c.sub}</span>
-        </button>
-      `).join('');
-
-      tabsEl.querySelectorAll('[data-e2e]').forEach(b => {
-        b.onclick = () => { state.activeE2E = b.dataset.e2e; renderE2E(); };
-      });
-
-      const cur = E2E_CASES.find(c => c.id === state.activeE2E);
-      document.getElementById('e2eBody').innerHTML = `
-        <div class="e2e-meta-bar">
-          <div>${cur.summary}</div>
-          <div class="e2e-stats">${cur.stats}</div>
-        </div>
-        <div class="e2e-timeline">
-          ${cur.steps.map(st => {
-            const stepCls = st.type === 'detour' ? 'step-detour' : st.type === 'upkeep' ? 'step-upkeep' : st.type === 'reset' ? 'step-reset' : '';
-            if (st.type === 'reset') {
-              return `
-                <div class="e2e-step step-reset">
-                  <div class="es-left">
-                    <span class="es-cmd">${st.cmd}</span>
-                    <span class="es-badge">${st.badge}</span>
-                    <span class="es-tok">${st.tok}</span>
-                  </div>
-                  <div class="es-result">
-                    <div class="es-col-label">Context Hygiene Action</div>
-                    <strong>${st.prompt}</strong> — ${st.result}
-                  </div>
-                </div>
-              `;
-            }
-            return `
-              <div class="e2e-step ${stepCls}">
-                <div class="es-left">
-                  <span class="es-cmd">${st.cmd}</span>
-                  <span class="es-badge">${st.badge}</span>
-                  <span class="es-tok">${st.tok}</span>
-                </div>
-                <div class="es-prompt">
-                  <div class="es-col-label">What You Trigger</div>
-                  ${st.prompt}
-                </div>
-                <div class="es-result">
-                  <div class="es-col-label">What Happens &amp; Artifact</div>
-                  ${st.result}
-                  ${st.code ? `<div class="es-code">${st.code}</div>` : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
+    drawPlayLane();
+    return;
+  }
+  svg.dataset.layoutKey=group+phone;
+  const lanes=[],markers=[];
+  const visiblePaths=pathsInGroup(group);
+  for(const [key,p] of visiblePaths.entries()){
+    const [name,start,laneEnd,h]=routes[p.id];
+    const anywhere=['context-full','totally-lost','learn-topic'].includes(p.id);
+    const end=anywhere||p.id==='agent-confusing'?laneEnd:Number(p.rejoinAt)-1;
+    const entry=p.branchOut===null || p.swapStep;
+    const dir=end>=start?1:-1, inset=Math.min(.22,Math.abs(end-start)/3);
+    let center=(start+end)/2, markerH=h;
+    let d;
+    if(anywhere) d='M'+point(start,h)+' L'+point(end,h);
+    else if(p.id==='agent-confusing'){
+      center=.4;markerH=h;
+      d='M'+point(0,0)+' C'+point(-.35,h)+' '+point(.28,h)+' '+point(.4,h)+' C'+point(.9,h)+' '+point(.7,9)+' '+point(0,0);
+    }else{
+      d='M'+point(start,entry?h:0);
+      if(!entry)d+=' Q'+point(start,h)+' '+point(start+dir*inset,h);
+      d+=' L'+point(end-dir*inset,h)+' Q'+point(end,h)+' '+point(end,0);
     }
-
-    function renderFiltersAndCards() {
-      const cf = document.getElementById('catFilters');
-      cf.innerHTML = categories.map(c => `
-        <button type="button" class="cat-btn ${state.category === c ? 'active' : ''}" data-cat="${c}">${c}</button>
-      `).join('');
-      cf.querySelectorAll('[data-cat]').forEach(b => {
-        b.onclick = () => { state.category = b.dataset.cat; renderFiltersAndCards(); };
-      });
-
-      const list = state.category === 'All' ? OTHER_PATHS : OTHER_PATHS.filter(p => p.cat === state.category);
-      const grid = document.getElementById('scenarioGrid');
-      grid.innerHTML = list.map(p => `
-        <button type="button" class="sc-card tone-${p.tone} ${state.activePathId === p.id ? 'active' : ''}" data-pid="${p.id}">
-          <div>
-            <div class="sc-top">
-              <span class="sc-cat">${p.cat}</span>
-              <span class="sc-rejoin">${p.rejoinLabel}</span>
-            </div>
-            <div class="sc-q" style="margin-top:6px;">${p.q}</div>
-          </div>
-          <div class="sc-skills">${p.skills.map(s => `<code>${s}</code>`).join('')}</div>
-        </button>
-      `).join('');
-
-      grid.querySelectorAll('[data-pid]').forEach(b => {
-        b.onclick = () => {
-          state.activePathId = state.activePathId === b.dataset.pid ? null : b.dataset.pid;
-          renderAll();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-      });
+    if(p.id==='small-job'){
+      // A separate outer lane bypasses the cut between planning and build.
+      d='M'+point(0,0)+' Q'+point(-.32,h)+' '+point(.15,h)+' L'+point(end-inset,h)+' Q'+point(end,h)+' '+point(end,0);
     }
-
-    function renderAll() {
-      renderSpine();
-      renderHeaderAndPanel();
-      renderE2E();
-      renderFiltersAndCards();
+    if(p.id==='sme-blocked'){
+      const n=.01;
+      lanes.push('<path d="M'+point(n-.028,23)+' L'+point(n,12)+' L'+point(n+.028,23)+'" fill="none" stroke="var(--lane)" stroke-width="2"/>');
     }
-
-    document.getElementById('btnHappy').onclick = () => { state.activePathId = null; renderAll(); };
-    document.getElementById('btnOther').onclick = () => {
-      if (!state.activePathId) state.activePathId = OTHER_PATHS[0].id;
-      renderAll();
-    };
-    document.getElementById('resetHappy').onclick = () => { state.activePathId = null; renderAll(); };
-
-    // Synced Paper / Obsidian Theme
-    function setTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      document.getElementById('themeText').textContent = t === 'obsidian' ? 'Paper' : 'Obsidian';
-      try { localStorage.setItem('pocock-atlas-theme', t); } catch (e) {}
+    if(p.id==='foggy-big'){
+      // Leave a small crossing gap where the outside entry passes under C.
+      const entryStart=start-.42;
+      const crossing=start+.01;
+      const clearance=5/gap;
+      d+=' M'+point(entryStart,h)+' L'+point(crossing-clearance,h);
+      d+=' M'+point(crossing+clearance,h)+' L'+point(start+inset,h);
+      lanes.push('<circle '+coords(entryStart,h)+' r="3" fill="var(--lane)"/>');
     }
-    const savedTheme = (() => { try { return localStorage.getItem('pocock-atlas-theme'); } catch (e) { return null; } })();
-    setTheme(savedTheme || 'paper');
-    document.getElementById('themeBtn').onclick = () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      setTheme(cur === 'obsidian' ? 'paper' : 'obsidian');
-    };
+    lanes.push('<path data-arc="'+p.id+'" class="branch '+(p===selected?'active':'')+'" d="'+d+'"/>');
+    lanes.push('<path data-path="'+p.id+'" d="'+d+'" fill="none" stroke="transparent" stroke-width="12" style="cursor:pointer"><desc>'+escape(name)+'</desc></path>');
+    const [mx,my]=point(center,markerH).split(' ').map(Number);
+    // Arrowheads distinguish a return to build from a forward branch.
+    if(!anywhere && p.id!=='agent-confusing'){
+      const tip=point(end,11),left=point(end-.028,20),right=point(end+.028,20);
+      lanes.push('<path d="M'+left+' L'+tip+' L'+right+'" fill="none" stroke="var(--lane)" stroke-width="2"/>');
+    }
+    if(entry&&!anywhere)lanes.push('<circle '+coords(start,h)+' r="3" fill="var(--lane)"/>');
+    markers.push('<g role="button" tabindex="0" aria-label="'+escape(name)+'" data-path="'+p.id+'" data-tip="'+escape(p.q)+'"><circle cx="'+mx+'" cy="'+my+'" r="21" fill="transparent"/><circle class="ring" cx="'+mx+'" cy="'+my+'" r="11" fill="var(--surface)" stroke="var(--lane)" stroke-width="'+(p===selected?4:1.5)+'"/>'+words(mx,my+4,String.fromCharCode(65+key))+'</g>');
+  }
+  const nodes=work.map((n,i)=>{
+    const cmd=i===3?'/implement':n.cmd;
+    const x=phone?base-16:X(i),y=phone?X(i):base+22;
+    return '<g role="button" tabindex="0" data-station="'+n.id+'" aria-label="'+escape(n.id+' '+cmd)+'" data-tip="'+escape(n.sub)+'"><rect x="'+(phone?4:x-59)+'" y="'+(phone?y-19:base-8)+'" width="'+(phone?172:118)+'" height="48" fill="transparent"/><circle '+coords(i,0)+' r="22" fill="transparent"/><circle class="kit-node" '+coords(i,0)+' r="'+(n.id===station?9:6)+'"/>'+words(x,y-2,n.id,'tick',phone?'end':'middle')+words(x,y+14,cmd,'',phone?'end':'middle')+'</g>';
+  });
+  svg.innerHTML='<g class="route-layer">'+lanes.join('')+'</g>'+'<path class="track kit-edge" d="M'+point(0,0)+' L'+point(2.43,0)+' M'+point(2.57,0)+' L'+point(6,0)+'"/><path class="cutline kit-cut" d="M'+point(2.5,-13)+' L'+point(2.5,15)+'"/>'+words(phone?base-14:X(2.5),phone?X(2.5)+4:base+56,'clear','cuttext',phone?'end':'middle')+nodes.join('')+'<g class="route-layer">'+markers.join('')+'</g>';
+  drawPlayLane();
+}
+// Highlight the commands performed in this step, including a review run inside a build.
+const playRoutes={
+  'e2e-happy':[['01'],['02','03'],['CLEAR'],['04'],['05','06']],
+  'e2e-bug':[['incoming-triage'],['nasty-bug'],['nasty-bug'],['07']],
+  'e2e-foggy':[['01','agent-confusing'],['foggy-big'],['foggy-big'],['foggy-big'],['02','03','CLEAR'],['04','05','06']]
+};
+function playStepIndex(play){
+  return Math.max(0,Math.min(play.steps.length-1,(parseInt(Kit.state.get('step'),10)||1)-1));
+}
+function renderMap(){
+  const path=pathById(Kit.state.get('path'));
+  const requested=Kit.state.get('group');
+  const play=!path&&!requested&&!Kit.state.get('station')&&E2E_CASES.find(c=>c.id===Kit.state.get('play'));
+  const playIndex=play?playStepIndex(play):0;
+  const stops=play?playRoutes[play.id][playIndex]:[];
+  const playPath=stops.map(pathById).find(Boolean);
+  const group=path?groupOf(path):playPath?groupOf(playPath):play?.id==='e2e-bug'?'upkeep':Object.hasOwn(groups,requested)?requested:'shaping';
+  const station=work.find(n=>n.id===Kit.state.get('station'));
+  const selected=path || (!station && requested===group ? OTHER_PATHS.find(p=>groupOf(p)===group):null);
+  document.querySelector('.atlas').style.setProperty('--lane','var('+groups[group][1]+')');
+  for(const b of byId('groups').children)b.setAttribute('aria-pressed',b.dataset.groupId===group);
+  for(const g of byId('choices').children){g.hidden=g.dataset.group!==group;for(const b of g.children)b.setAttribute('aria-pressed',b.dataset.path===selected?.id);}
+  byId('routelegend').textContent=groups[group][0]+' detours';
+  const offTrack=playPath && (play.id==='e2e-bug'
+    ? (playIndex===0?'/triage':'/diagnosing-bugs')
+    : ['/wait-what','/wayfinder','/research','/prototype'][playIndex]);
+  drawMap(group,selected,station?.id,offTrack?{id:play.id,cmd:offTrack}:null);
+  const svg=byId('map');
+  for(const node of svg.querySelectorAll('[data-station]'))node.classList.toggle('play-stop',stops.includes(node.dataset.station));
+  svg.classList.toggle('play-cut',stops.includes('CLEAR'));
+  svg.classList.toggle('spine-only',Boolean(play));
+  if(offTrack)byId('routelegend').textContent=timelines[play.id].tab;
+  byId('routelegend').hidden=Boolean(play&&!playPath);
+  const d=byId('detail');
+  if(play){
+    const st=play.steps[playIndex];
+    d.innerHTML='<h3>'+escape(play.title)+'</h3><p>'+escape(st.cmd)+'</p>';
+    return;
+  }
+  if(!selected){
+    const i=work.indexOf(station);
+    d.innerHTML='<h3>'+(station?escape(station.id+' · '+station.cmd):'The straight route')+'</h3><p>'+(station?escape(station.sub)+'. '+descriptions[i<3?0:i===3?1:2]:'Does the build fit in one chat? If it does, run /implement after 01. For a bigger job, plan through /to-tickets, then clear and build from the tickets.')+'</p>';
+    return;
+  }
+  const p=selected,context=p.id==='context-full';
+  const kicker=p.id==='foggy-big'?p.kicker.replace('Branches after 01','Start here, or branch after 01'):p.kicker;
+  const rejoin=(p.id==='no-repo'?'Site’s suggested route · ':'')+p.rejoinLabel;
+  d.innerHTML='<h3>'+escape(p.q)+'</h3><p data-test="scenario-note">'+escape(p.note)+'</p><p>'+phases(kicker)+' · '+escape(rejoin)+'</p><div class="action" data-group="skills">'+p.skills.map(cmd=>'<button class="kit-btn" data-copy="'+cmd+'" aria-label="Copy '+cmd+'">'+cmd+'</button>').join('')+'</div><dl><dt>Trap</dt><dd>'+escape(p.trap)+'</dd><dt>Recovery</dt><dd>'+escape(p.optimal.replace('The 3-line brake','The short brake'))+'</dd></dl>'+'<details class="kit-toggle" id="example"><summary>Pomodoro example</summary>'+label+'<p>'+illustration(p.example)+'</p></details><button class="kit-btn" data-straight>Back to happy path</button>';
+  if(context){
+    const el=document.createElement('div');
+    d.querySelector('.action').replaceWith(el);
+    if(Kit.ladder) Kit.ladder(el);
+  }
+}
+const timelines={
+  'e2e-happy':{tab:'Happy path',points:['Interview','Write tickets','Clear','Build','Review & ship'],windows:[['Planning',2],['Ticket chats',2],['Review chat',1]]},
+  'e2e-bug':{tab:'iOS freeze',points:['Triage','Reproduce','Fix','Look back'],windows:[['Triage',1],['Fix chat',3]]},
+  'e2e-foggy':{tab:'Team rooms',points:['Clarify','Map decisions','Research','Try layout','Write tickets','Build & ship'],windows:[['Interview',1],['Map',1],['Helper chat',1],['Prototype',1],['Plan',1],['Build',1]]}
+};
+byId('plays').innerHTML=E2E_CASES.map(c=>'<button data-play="'+c.id+'">'+timelines[c.id].tab+'</button>').join('');
+function renderPlay(){
+  const play=E2E_CASES.find(c=>c.id===Kit.state.get('play'))||E2E_CASES[0], chart=timelines[play.id];
+  const index=playStepIndex(play);
+  byId('sessiontitle').textContent=play.title;
+  for(const b of byId('plays').children)b.setAttribute('aria-pressed',b.dataset.play===play.id);
+  let start=0;
+  if(byId('timeline').dataset.play!==play.id){
+  byId('timeline').dataset.play=play.id;
+  const windows=chart.windows.map(([name,size])=>{
+    const steps=chart.points.slice(start,start+size).map(title=>{
+      const i=start++;
+      return '<button data-step="'+(i+1)+'" data-play-id="'+play.id+'" aria-pressed="'+(index===i)+'" class="'+(i<=index?'done':'')+'" data-tip="'+escape(play.steps[i].cmd)+'">'+title+'</button>';
+    }).join('');
+    return '<section class="window" style="--size:'+size+'"><small>'+name+'</small><div class="points" data-group="window">'+steps+'</div></section>';
+  });
+  // The decision chats and delivery chats form two short sets.
+  byId('timeline').innerHTML=windows.length>5
+    ? '<div class="chat-set" data-group="decisions">'+windows.slice(0,4).join('')+'</div><div class="chat-set" data-group="delivery">'+windows.slice(4).join('')+'</div>'
+    : windows.join('');
+  }
+  for(const b of byId('timeline').querySelectorAll('[data-step]')){
+    const i=Number(b.dataset.step)-1;
+    b.classList.toggle('done',i<=index);
+    b.setAttribute('aria-pressed',i===index);
+  }
+  const st=play.steps[index];
+  byId('stepdetail').innerHTML='<b>'+escape(st.cmd)+'</b> · '+phases(st.badge)+' · '+illustration(st.tok)+'<dl><dt>Trigger</dt><dd>'+illustration(st.prompt)+'</dd><dt>Result</dt><dd>'+illustration(st.result.replace('The 3-line brake','The brake'))+'</dd></dl>'+(st.code?'<pre><code>'+escape(st.code)+'</code></pre>':'');
+  byId('stats').innerHTML='<p>'+illustration(play.kicker)+' · '+illustration(play.sub)+'</p><p>'+illustration(play.summary)+'</p><p>'+illustration(play.stats.replace(/<\/?strong>/g,''))+'</p>';
+}
+byId('claims').innerHTML='<div data-group="wording"><h3>Skill wording</h3><p>The original describes /wait-what as a <span data-fig="unverified">3-line</span> brake.</p></div>';
+let lastMap, lastPlay;
+function render(){
+  const mapKeys=JSON.stringify(['path','group','station','play','step'].map(Kit.state.get));
+  const playKeys=JSON.stringify(['play','step'].map(Kit.state.get));
+  if(mapKeys!==lastMap){renderMap();lastMap=mapKeys;}
+  if(playKeys!==lastPlay){renderPlay();lastPlay=playKeys;}
+  for(const toggle of document.querySelectorAll('main details')) toggle.open=toggle.id===Kit.state.get('more');
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,[role="button"],main summary');
+  if(!el)return;
+  const {path,groupId,station,play,step,copy,straight}=el.dataset;
+  if(copy)return Kit.copy(copy,el);
+  if(el.tagName==='SUMMARY'){
+    e.preventDefault();
+    const details=el.parentElement;
+    return Kit.state.set({more:details.open?null:details.id});
+  }
+  const mapState=path?{path,group:null,station:null}:groupId?{group:groupId,path:null,station:null}:station?{station,path:null}:straight!==undefined?{path:null,station:null,group:null}:null;
+  if(mapState)Kit.state.set({...mapState,more:null,play:null,step:null});
+  else if(play||step)Kit.state.set({play:play||el.dataset.playId,step:step||null,path:null,group:null,station:null,more:null});
+  if((path||station) && !el.isConnected)byId('map').querySelector(path?'[data-path="'+path+'"]':'[data-station="'+station+'"]')?.focus({preventScroll:true});
 
-    renderAll();
-  </script>
-</body>
-</html>
+});
+byId('map').addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role="button"]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
+});
+mobile.addEventListener('change',renderMap);
+byId('print-routes').innerHTML=Object.entries(groups).map(([key,[name]])=>
+  '<div><b>'+escape(name)+'</b>'+pathsInGroup(key).map(p=>
+    '<p>'+escape(routes[p.id][0])+(p.skills.length?' · '+escape(p.skills.join(' → ')):'')+'<br>'+escape(p.rejoinLabel)+'</p>').join('')+'</div>').join('');
+window.addEventListener('beforeprint',()=>{
+  byId('compare').open=true;
+  drawMap(groupOf(pathById(Kit.state.get('path'))||OTHER_PATHS[0]),pathById(Kit.state.get('path')),null);
+});
+window.addEventListener('afterprint',()=>{lastMap=null;render();});
+Kit.state.onChange(render);
+render();
+Kit.facts().then(snapshot=>{
+  diagnosisURL=snapshot.skills.find(skill=>skill.id==='diagnosing-bugs')?.url;
+  if(diagnosisURL){lastMap=null;lastPlay=null;render();}
+}).catch(()=>{});
+if(Kit.state.get('more')||Kit.state.get('play')){
+  const target=document.querySelector('main details[open]')||document.querySelector('.plays');
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+
+</script>
+</body></html>

@@ -1,0 +1,104 @@
+[
+  {
+    "figure": "64 words",
+    "kind": "illustrative",
+    "source": null,
+    "where": "pr bad silhouette"
+  },
+  {
+    "figure": "56 words",
+    "kind": "illustrative",
+    "source": null,
+    "where": "pr good silhouette"
+  },
+  {
+    "figure": "65 words",
+    "kind": "illustrative",
+    "source": null,
+    "where": "agents bad silhouette"
+  },
+  {
+    "figure": "35 words",
+    "kind": "illustrative",
+    "source": null,
+    "where": "agents good silhouette"
+  },
+  {
+    "figure": "58 words",
+    "kind": "illustrative",
+    "source": null,
+    "where": "tickets bad silhouette"
+  },
+  {
+    "figure": "64 words",
+    "kind": "illustrative",
+    "source": null,
+    "where": "tickets good silhouette"
+  },
+  {
+    "figure": "47 words",
+    "kind": "illustrative",
+    "source": null,
+    "where": "modules bad silhouette"
+  },
+  {
+    "figure": "35 words",
+    "kind": "illustrative",
+    "source": null,
+    "where": "modules good silhouette"
+  },
+  {
+    "figure": "~20k",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Case annotation"
+  },
+  {
+    "figure": "6 globals",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Case annotation"
+  },
+  {
+    "figure": "thousands of always-loaded tokens",
+    "kind": "illustrative",
+    "source": null,
+    "where": "Case annotation"
+  },
+  {
+    "figure": "2 minutes",
+    "kind": "unverified",
+    "source": null,
+    "where": "Unverified claims note"
+  },
+  {
+    "figure": "15 minutes",
+    "kind": "unverified",
+    "source": null,
+    "where": "Unverified claims note"
+  },
+  {
+    "figure": "~420 words",
+    "kind": "unverified",
+    "source": null,
+    "where": "Unverified claims note"
+  },
+  {
+    "figure": "600+ lines",
+    "kind": "unverified",
+    "source": null,
+    "where": "Unverified claims note"
+  },
+  {
+    "figure": "85%",
+    "kind": "unverified",
+    "source": null,
+    "where": "Unverified claims note"
+  },
+  {
+    "figure": "12ms",
+    "kind": "unverified",
+    "source": null,
+    "where": "Unverified claims note"
+  }
+]
