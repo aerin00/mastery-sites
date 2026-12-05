@@ -199,12 +199,19 @@ def ingestion_date(value: str) -> tuple[str, str]:
 
 
 HOMEBAR_ID = "ms-homebar"
+# The bar must open the body (comments and whitespace may come first).
+HOMEBAR_FIRST_RE = re.compile(
+    r"<body\b[^>]*>(?:\s|<!--.*?-->)*<[a-zA-Z][^>]*\bid=[\"\']" + HOMEBAR_ID + r"[\"\']",
+    re.IGNORECASE | re.DOTALL)
+CATEGORY_NAME_RE = re.compile(r"[a-z0-9]+")
+SLUG_NAME_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 def lint(root: Path, entries: list) -> list[str]:
     """Return human-readable warnings for sites missing required metadata.
 
-    Checks: front-matter description, ingested date, the All-sites bar, and
+    Checks: front-matter description, ingested date, the All-sites bar as
+    the first child of <body>, lowercase folder names, nesting depth, and
     a known category (one with a dot colour and a blurb, and not named
     after a built-in nav view). Never raises; main() decides whether
     warnings are fatal (--strict)."""
@@ -218,12 +225,26 @@ def lint(root: Path, entries: list) -> list[str]:
             problems.append(f"{where}: no ingested date")
         if HOMEBAR_ID not in text:
             problems.append(f"{where}: missing All-sites bar (#{HOMEBAR_ID})")
+        elif not HOMEBAR_FIRST_RE.search(text):
+            problems.append(f"{where}: All-sites bar (#{HOMEBAR_ID}) is not the first child of <body>")
+        for kind, name, pattern in (("category", e["category"], CATEGORY_NAME_RE),
+                                    ("site folder", e["slug"], SLUG_NAME_RE)):
+            if name != "Sites" and not pattern.fullmatch(name):
+                problems.append(f"{where}: {kind} '{name}' must be lowercase"
+                                + (" letters and digits only" if kind == "category" else "-hyphenated"))
         if e["category"] != "Sites" and e["category"] not in CATEGORY_DOTS:
             problems.append(f"{where}: category '{e['category']}' has no CATEGORY_DOTS entry")
         if e["category"] != "Sites" and e["category"] not in CATEGORY_BLURBS:
             problems.append(f"{where}: category '{e['category']}' has no CATEGORY_BLURBS entry")
         if e["category"] in RESERVED_NAV_IDS:
             problems.append(f"{where}: category '{e['category']}' collides with a built-in nav view; rename the folder")
+    for deep in sorted(root.glob("*/*/*/index.html")):
+        parts = deep.relative_to(root).parts
+        if any(p in SKIP_DIRS or p.startswith(".") for p in parts[:-1]):
+            continue
+        if not (deep.parent.parent / "index.html").exists() and not (root / parts[0] / "index.html").exists():
+            problems.append(f"/{'/'.join(parts[:-1])}/: nested too deep to be indexed; "
+                            "sites live at category/site/index.html")
     return problems
 
 
