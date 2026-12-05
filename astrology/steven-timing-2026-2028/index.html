@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!-- index:
 ingested: 2026-11-24T21:55:00-07:00
-description: Condensed multi-clock timing guide for Steven (Nov 2026 to Jul 2028): Modern transits, Hellenistic time lords, convergences, conflicts, and commute-ready playbook.
+updated: 2026-11-24
+description: Live date-aware 6-clock timing guide for Steven (Nov 2026 to Jul 2028): Modern transits, midpoints/eclipses, Hellenistic ZR L3, Secondary Progressions, 2027 Vancouver Solar Return, Vimshottari Dasha, 4-domain curves, and playbook.
 tags: astrology, timing, steven
 pinned: false
 -->
@@ -10,7 +11,7 @@ pinned: false
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steven's Timing Guide (2026–2028) — Multi-Clock Playbook</title>
-<meta name="description" content="Synthesized timing guide for Steven (Nov 2026 – Jul 2028) combining Modern outer-planet transits, Hellenistic Zodiacal Releasing & Profections, and Chani overlays.">
+<meta name="description" content="Date-aware 6-clock timing guide for Steven (Nov 2026 – Jul 2028) with 4-domain score curves, live Mercury signing status, exact countdowns, and phase-by-phase playbook.">
 <style>
 :root{
   --bg:#F6F4EF;
@@ -83,23 +84,23 @@ body{
   border-bottom:1px solid var(--rule);
 }
 .subnav-in{
-  max-width:760px;
+  max-width:780px;
   margin:0 auto;
   padding:.5rem 1rem;
   display:flex;
   align-items:center;
-  gap:.45rem;
+  gap:.4rem;
   overflow-x:auto;
   scrollbar-width:none;
 }
 .subnav-in::-webkit-scrollbar{display:none}
 .subnav a{
   font-family:var(--sans);
-  font-size:.78rem;
+  font-size:.77rem;
   font-weight:600;
   color:var(--ink-soft);
   text-decoration:none;
-  padding:.3rem .62rem;
+  padding:.3rem .6rem;
   border-radius:999px;
   white-space:nowrap;
   border:1px solid transparent;
@@ -110,7 +111,7 @@ body{
   margin-left:auto;
   flex-shrink:0;
   font-family:var(--sans);
-  font-size:.75rem;
+  font-size:.74rem;
   font-weight:600;
   color:var(--ink-soft);
   background:var(--shade);
@@ -123,16 +124,16 @@ body{
 
 /* ---------- main column ---------- */
 .page{
-  max-width:760px;
+  max-width:780px;
   margin:0 auto;
-  padding:2rem 1.15rem 5rem;
+  padding:1.85rem 1.15rem 5rem;
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero & live cockpit ---------- */
 .hero{
-  padding-bottom:1.75rem;
+  padding-bottom:1.65rem;
   border-bottom:1px solid var(--rule);
-  margin-bottom:2.2rem;
+  margin-bottom:2.1rem;
 }
 .kicker{
   font-family:var(--sans);
@@ -141,43 +142,117 @@ body{
   letter-spacing:.1em;
   text-transform:uppercase;
   color:var(--indigo);
-  margin:0 0 .5rem;
+  margin:0 0 .45rem;
 }
 h1{
-  font-size:clamp(1.85rem,5vw,2.6rem);
+  font-size:clamp(1.85rem,5vw,2.55rem);
   line-height:1.12;
   letter-spacing:-.015em;
-  margin:0 0 .75rem;
+  margin:0 0 .65rem;
   font-weight:700;
 }
 .lede{
-  font-size:1.06rem;
+  font-size:1.03rem;
   color:var(--ink-soft);
-  margin:0 0 1.25rem;
-  max-width:58ch;
+  margin:0 0 1.15rem;
+  max-width:60ch;
 }
-.now-strip{
+
+.live-box{
   background:var(--surface);
   border:1px solid var(--rule);
   border-left:4px solid var(--teal);
   border-radius:var(--radius);
-  padding:.9rem 1.05rem;
+  padding:.95rem 1.05rem;
   font-family:var(--sans);
-  font-size:.88rem;
-  line-height:1.5;
 }
-.now-strip strong{color:var(--teal)}
+.live-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+  margin-bottom:.55rem;
+}
+.live-dot{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  font-size:.73rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--teal);
+}
+.live-dot::before{
+  content:"";
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--teal);
+  display:inline-block;
+}
+.live-date{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--ink-faint);
+}
+.live-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:.6rem;
+  margin-bottom:.65rem;
+}
+.live-stat{
+  background:var(--shade);
+  border-radius:7px;
+  padding:.55rem .68rem;
+}
+.live-stat small{
+  display:block;
+  font-size:.66rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--ink-faint);
+  font-weight:700;
+  margin-bottom:.15rem;
+}
+.live-stat strong{
+  display:block;
+  font-size:.84rem;
+  line-height:1.3;
+  color:var(--ink);
+}
+.live-stat span{
+  display:block;
+  font-size:.74rem;
+  color:var(--ink-soft);
+  margin-top:.12rem;
+}
+.live-stat.ok{background:var(--teal-bg)}
+.live-stat.ok strong{color:var(--teal)}
+.live-stat.warn{background:var(--amber-bg)}
+.live-stat.warn strong{color:var(--amber)}
+.live-stat.bad{background:var(--crimson-bg)}
+.live-stat.bad strong{color:var(--crimson)}
+.live-focus{
+  font-size:.85rem;
+  color:var(--ink-soft);
+  line-height:1.48;
+  margin:0;
+}
+.live-focus b{color:var(--ink)}
+
 .meta-pills{
   display:flex;
   flex-wrap:wrap;
-  gap:.45rem;
-  margin-top:1rem;
+  gap:.42rem;
+  margin-top:.95rem;
 }
 .pill{
   font-family:var(--sans);
-  font-size:.74rem;
+  font-size:.73rem;
   font-weight:600;
-  padding:.22rem .58rem;
+  padding:.22rem .56rem;
   border-radius:999px;
   background:var(--shade);
   color:var(--ink-soft);
@@ -191,43 +266,97 @@ h1{
 
 /* ---------- sections ---------- */
 section{
-  margin-bottom:2.8rem;
+  margin-bottom:2.65rem;
   scroll-margin-top:5.5rem;
 }
 h2{
   font-family:var(--sans);
-  font-size:1.25rem;
+  font-size:1.24rem;
   letter-spacing:-.01em;
-  margin:0 0 .35rem;
+  margin:0 0 .32rem;
   display:flex;
   align-items:center;
   gap:.5rem;
 }
 .sec-sub{
   font-family:var(--sans);
-  font-size:.88rem;
+  font-size:.87rem;
   color:var(--ink-soft);
-  margin:0 0 1.15rem;
+  margin:0 0 1.1rem;
 }
 h3{
   font-family:var(--sans);
-  font-size:1rem;
-  margin:0 0 .4rem;
+  font-size:.98rem;
+  margin:0 0 .38rem;
   line-height:1.35;
 }
 
-/* ---------- two-act cards ---------- */
+/* ---------- 4-domain chart ---------- */
+.chart-card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:1rem 1.05rem;
+}
+.legend-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+  margin-bottom:.75rem;
+}
+.leg-btn{
+  font-family:var(--sans);
+  font-size:.76rem;
+  font-weight:600;
+  padding:.28rem .62rem;
+  border-radius:999px;
+  border:1px solid var(--rule);
+  background:var(--surface);
+  color:var(--ink);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:.38rem;
+  transition:opacity .15s;
+}
+.leg-btn.off{opacity:.38}
+.swatch{width:9px;height:9px;border-radius:50%;display:inline-block}
+.svg-wrap{width:100%;overflow:hidden}
+#curveSvg{width:100%;height:auto;display:block}
+.month-readout{
+  margin-top:.75rem;
+  padding-top:.7rem;
+  border-top:1px solid var(--rule-soft);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.7rem;
+  flex-wrap:wrap;
+  font-family:var(--sans);
+  font-size:.82rem;
+}
+.mr-scores{display:flex;flex-wrap:wrap;gap:.5rem}
+.mr-chip{
+  background:var(--shade);
+  padding:.2rem .55rem;
+  border-radius:6px;
+  font-family:var(--mono);
+  font-size:.75rem;
+}
+.mr-hint{font-size:.74rem;color:var(--ink-faint)}
+
+/* ---------- two-act cards & timeline ---------- */
 .acts{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:.85rem;
-  margin-bottom:1.15rem;
+  gap:.8rem;
+  margin-bottom:1.05rem;
 }
 .act{
   background:var(--surface);
   border:1px solid var(--rule);
   border-radius:var(--radius);
-  padding:1rem 1.05rem;
+  padding:.95rem 1rem;
 }
 .act.act1{border-top:3px solid var(--indigo)}
 .act.act2{border-top:3px solid var(--plum)}
@@ -237,74 +366,42 @@ h3{
   font-weight:700;
   text-transform:uppercase;
   letter-spacing:.08em;
-  margin-bottom:.25rem;
+  margin-bottom:.22rem;
 }
 .act1 .act-tag{color:var(--indigo)}
 .act2 .act-tag{color:var(--plum)}
-.act p{margin:.35rem 0 0;font-size:.93rem;color:var(--ink-soft);line-height:1.52}
+.act p{margin:.32rem 0 0;font-size:.92rem;color:var(--ink-soft);line-height:1.5}
 
-/* ---------- visual timeline ---------- */
 .timeline-card{
   background:var(--surface);
   border:1px solid var(--rule);
   border-radius:var(--radius);
-  padding:1rem 1.05rem;
+  padding:.95rem 1rem;
 }
 .tl-head{
   display:grid;
-  grid-template-columns:108px 1fr;
-  gap:.6rem;
+  grid-template-columns:110px 1fr;
+  gap:.55rem;
   font-family:var(--sans);
-  font-size:.69rem;
+  font-size:.68rem;
   font-weight:700;
   color:var(--ink-faint);
   text-transform:uppercase;
   letter-spacing:.06em;
-  padding-bottom:.45rem;
+  padding-bottom:.4rem;
   border-bottom:1px solid var(--rule-soft);
-  margin-bottom:.55rem;
+  margin-bottom:.5rem;
 }
-.tl-months{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  text-align:center;
-}
-.tl-row{
-  display:grid;
-  grid-template-columns:108px 1fr;
-  gap:.6rem;
-  align-items:center;
-  padding:.35rem 0;
-}
-.tl-label{
-  font-family:var(--sans);
-  font-size:.76rem;
-  font-weight:600;
-  color:var(--ink);
-  line-height:1.2;
-}
-.tl-label small{display:block;font-weight:400;color:var(--ink-faint);font-size:.68rem}
-.tl-track{
-  position:relative;
-  height:24px;
-  background:var(--shade);
-  border-radius:6px;
-  overflow:hidden;
-}
+.tl-months{display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
+.tl-row{display:grid;grid-template-columns:110px 1fr;gap:.55rem;align-items:center;padding:.32rem 0}
+.tl-label{font-family:var(--sans);font-size:.75rem;font-weight:600;color:var(--ink);line-height:1.2}
+.tl-label small{display:block;font-weight:400;color:var(--ink-faint);font-size:.67rem}
+.tl-track{position:relative;height:23px;background:var(--shade);border-radius:6px;overflow:hidden}
 .tl-bar{
-  position:absolute;
-  top:2px;bottom:2px;
-  border-radius:4px;
-  font-family:var(--sans);
-  font-size:.67rem;
-  font-weight:700;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  white-space:nowrap;
-  overflow:hidden;
-  padding:0 5px;
-  text-decoration:none;
+  position:absolute;top:2px;bottom:2px;border-radius:4px;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  white-space:nowrap;overflow:hidden;padding:0 5px;text-decoration:none;
 }
 .b-indigo{background:var(--indigo-bg);color:var(--indigo);border:1px solid color-mix(in srgb,var(--indigo) 30%,transparent)}
 .b-plum{background:var(--plum-bg);color:var(--plum);border:1px solid color-mix(in srgb,var(--plum) 35%,transparent)}
@@ -313,69 +410,55 @@ h3{
 .b-solid-plum{background:var(--plum);color:#fff}
 .b-solid-teal{background:var(--teal);color:#fff}
 
-/* ---------- insight cards ---------- */
-.cards{
+/* ---------- 6-clock convergence grid & insights ---------- */
+.clock-grid{
   display:grid;
-  gap:.8rem;
+  grid-template-columns:1fr 1fr;
+  gap:.7rem;
+  margin-bottom:1.1rem;
 }
-.card{
+.clock-chip{
   background:var(--surface);
   border:1px solid var(--rule);
   border-radius:var(--radius);
-  padding:1rem 1.1rem;
+  padding:.82rem .92rem;
+  font-family:var(--sans);
+  font-size:.83rem;
+  line-height:1.45;
 }
-.card p{margin:.35rem 0 0;font-size:.95rem;color:var(--ink-soft)}
-.card-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:.6rem;
-  flex-wrap:wrap;
-  margin-bottom:.25rem;
+.clock-chip b{
+  display:block;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--indigo);
+  margin-bottom:.2rem;
 }
-.card.accent-amber{border-left:3.5px solid var(--amber)}
-.card.accent-plum{border-left:3.5px solid var(--plum)}
-.card.accent-indigo{border-left:3.5px solid var(--indigo)}
-.card.accent-teal{border-left:3.5px solid var(--teal)}
+.clock-chip span{color:var(--ink-soft)}
+.clock-chip strong{color:var(--ink)}
 
-/* ---------- conflicts table ---------- */
-.conflict-list{display:grid;gap:.75rem}
-.conflict{
+.cards{display:grid;gap:.75rem}
+.card{
   background:var(--surface);
   border:1px solid var(--rule);
   border-radius:var(--radius);
   padding:.95rem 1.05rem;
 }
-.conflict-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:.5rem;
-  flex-wrap:wrap;
-  margin-bottom:.5rem;
-}
-.conflict-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:.6rem;
-  font-family:var(--sans);
-  font-size:.83rem;
-  margin-bottom:.6rem;
-}
-.vs-box{
-  background:var(--shade);
-  border-radius:6px;
-  padding:.55rem .7rem;
-  color:var(--ink-soft);
-}
-.vs-box b{display:block;color:var(--ink);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem}
-.resolve{
-  font-family:var(--sans);
-  font-size:.86rem;
-  color:var(--ink);
-  padding-top:.55rem;
-  border-top:1px dashed var(--rule);
-}
+.card p{margin:.32rem 0 0;font-size:.94rem;color:var(--ink-soft)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.2rem}
+.card.accent-amber{border-left:3.5px solid var(--amber)}
+.card.accent-plum{border-left:3.5px solid var(--plum)}
+.card.accent-indigo{border-left:3.5px solid var(--indigo)}
+.card.accent-teal{border-left:3.5px solid var(--teal)}
+
+/* ---------- conflicts ---------- */
+.conflict-list{display:grid;gap:.7rem}
+.conflict{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:.9rem 1rem}
+.conflict-top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.45rem}
+.conflict-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;font-family:var(--sans);font-size:.82rem;margin-bottom:.55rem}
+.vs-box{background:var(--shade);border-radius:6px;padding:.52rem .68rem;color:var(--ink-soft)}
+.vs-box b{display:block;color:var(--ink);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.14rem}
+.resolve{font-family:var(--sans);font-size:.85rem;color:var(--ink);padding-top:.5rem;border-top:1px dashed var(--rule)}
 .resolve strong{color:var(--teal)}
 
 /* ---------- phase playbook ---------- */
@@ -383,189 +466,99 @@ h3{
   background:var(--surface);
   border:1px solid var(--rule);
   border-radius:var(--radius);
-  padding:1.1rem 1.15rem;
-  margin-bottom:.9rem;
+  padding:1.05rem 1.1rem;
+  margin-bottom:.85rem;
+  position:relative;
 }
 .phase.peak{
   border-color:color-mix(in srgb,var(--plum) 45%,var(--rule));
   box-shadow:0 2px 12px color-mix(in srgb,var(--plum) 8%,transparent);
 }
-.phase-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:.5rem;
-  flex-wrap:wrap;
-  margin-bottom:.35rem;
+.phase.is-now{
+  border-color:var(--teal);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--teal) 35%,transparent);
 }
-.phase-dates{
-  font-family:var(--mono);
-  font-size:.76rem;
-  font-weight:700;
-  color:var(--indigo);
-}
-.phase-transits{
+.now-badge{
+  display:none;
   font-family:var(--sans);
-  font-size:.81rem;
-  color:var(--ink-faint);
-  margin:0 0 .75rem;
-}
-.do-avoid{
-  display:grid;
-  grid-template-columns:1.35fr 1fr;
-  gap:.75rem;
-}
-.da-box{
-  background:var(--shade);
-  border-radius:8px;
-  padding:.7rem .85rem;
-  font-size:.92rem;
-}
-.da-box.do{background:var(--teal-bg)}
-.da-box.avoid{background:var(--crimson-bg)}
-.da-title{
-  font-family:var(--sans);
-  font-size:.7rem;
+  font-size:.66rem;
   font-weight:700;
   text-transform:uppercase;
-  letter-spacing:.08em;
-  margin:0 0 .35rem;
+  letter-spacing:.07em;
+  background:var(--teal);
+  color:#fff;
+  padding:.16rem .48rem;
+  border-radius:999px;
+  vertical-align:middle;
+  margin-left:.35rem;
 }
+.phase.is-now .now-badge{display:inline-block}
+.phase-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.32rem}
+.phase-dates{font-family:var(--mono);font-size:.75rem;font-weight:700;color:var(--indigo)}
+.phase-transits{font-family:var(--sans);font-size:.8rem;color:var(--ink-faint);margin:0 0 .7rem}
+.do-avoid{display:grid;grid-template-columns:1.35fr 1fr;gap:.7rem}
+.da-box{background:var(--shade);border-radius:8px;padding:.68rem .82rem;font-size:.9rem}
+.da-box.do{background:var(--teal-bg)}
+.da-box.avoid{background:var(--crimson-bg)}
+.da-title{font-family:var(--sans);font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .32rem}
 .do .da-title{color:var(--teal)}
 .avoid .da-title{color:var(--crimson)}
 .da-box ul{margin:0;padding-left:1.05rem}
-.da-box li{margin:.25rem 0;line-height:1.48;font-size:.9rem}
+.da-box li{margin:.24rem 0;line-height:1.46;font-size:.89rem}
 
 /* ---------- operating rules ---------- */
-.rules{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:.75rem;
-}
-.rule{
-  background:var(--surface);
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  padding:.85rem .95rem;
-}
-.rule-n{
-  font-family:var(--mono);
-  font-size:.72rem;
-  font-weight:700;
-  color:var(--indigo);
-  margin-bottom:.2rem;
-}
-.rule h3{font-size:.92rem;margin:0 0 .25rem}
-.rule p{margin:0;font-size:.87rem;color:var(--ink-soft);line-height:1.48}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.rule{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:.82rem .92rem}
+.rule-n{font-family:var(--mono);font-size:.71rem;font-weight:700;color:var(--indigo);margin-bottom:.18rem}
+.rule h3{font-size:.91rem;margin:0 0 .22rem}
+.rule p{margin:0;font-size:.86rem;color:var(--ink-soft);line-height:1.46}
 
 /* ---------- life area filter ---------- */
-.filter-row{
-  display:flex;
-  flex-wrap:wrap;
-  gap:.4rem;
-  margin-bottom:.9rem;
-}
+.filter-row{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:.85rem}
 .fbtn{
-  font-family:var(--sans);
-  font-size:.78rem;
-  font-weight:600;
-  padding:.32rem .68rem;
-  border-radius:999px;
-  border:1px solid var(--rule);
-  background:var(--surface);
-  color:var(--ink-soft);
-  cursor:pointer;
+  font-family:var(--sans);font-size:.77rem;font-weight:600;
+  padding:.3rem .66rem;border-radius:999px;border:1px solid var(--rule);
+  background:var(--surface);color:var(--ink-soft);cursor:pointer;
 }
 .fbtn:hover{color:var(--ink)}
 .fbtn.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
-.area-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:.7rem;
-}
-.area-card{
-  background:var(--surface);
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  padding:.85rem .95rem;
-  font-family:var(--sans);
-  font-size:.84rem;
-}
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:.68rem}
+.area-card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:.82rem .92rem;font-family:var(--sans);font-size:.83rem}
 .area-card.hide{display:none}
-.area-card h3{font-size:.92rem;margin:0 0 .4rem;color:var(--ink)}
-.area-line{margin:.25rem 0;color:var(--ink-soft);line-height:1.42}
+.area-card h3{font-size:.91rem;margin:0 0 .38rem;color:var(--ink)}
+.area-line{margin:.24rem 0;color:var(--ink-soft);line-height:1.42}
 .area-line b{color:var(--ink)}
-.area-warn{margin:.35rem 0 0;color:var(--crimson);font-size:.8rem;line-height:1.38}
+.area-warn{margin:.34rem 0 0;color:var(--crimson);font-size:.79rem;line-height:1.38}
 
 /* ---------- collapsible details & tables ---------- */
-details{
-  background:var(--surface);
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  padding:.85rem 1rem;
-  margin-bottom:.8rem;
-}
+details{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:.82rem .98rem;margin-bottom:.75rem}
 summary{
-  font-family:var(--sans);
-  font-weight:700;
-  font-size:.94rem;
-  cursor:pointer;
-  list-style:none;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:.5rem;
+  font-family:var(--sans);font-weight:700;font-size:.93rem;cursor:pointer;
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.5rem;
 }
 summary::-webkit-details-marker{display:none}
-summary::after{
-  content:"+";
-  font-family:var(--mono);
-  font-size:1.1rem;
-  color:var(--indigo);
-}
+summary::after{content:"+";font-family:var(--mono);font-size:1.1rem;color:var(--indigo)}
 details[open] summary::after{content:"−"}
-.tbl-wrap{overflow-x:auto;margin-top:.8rem}
-table{
-  width:100%;
-  border-collapse:collapse;
-  font-family:var(--sans);
-  font-size:.82rem;
-}
-th{
-  text-align:left;
-  font-size:.7rem;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  color:var(--ink-faint);
-  padding:.45rem .5rem;
-  border-bottom:1px solid var(--rule);
-}
-td{
-  padding:.5rem .5rem;
-  border-bottom:1px solid var(--rule-soft);
-  vertical-align:top;
-  line-height:1.42;
-}
-td.dt{font-family:var(--mono);font-size:.76rem;white-space:nowrap;color:var(--indigo);font-weight:600}
+.tbl-wrap{overflow-x:auto;margin-top:.75rem}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.81rem}
+th{text-align:left;font-size:.69rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);padding:.42rem .48rem;border-bottom:1px solid var(--rule)}
+td{padding:.48rem .48rem;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.42}
+td.dt{font-family:var(--mono);font-size:.75rem;white-space:nowrap;color:var(--indigo);font-weight:600}
 tr.hl td{background:var(--plum-bg)}
+tr.past td{opacity:.58}
 
 footer{
-  margin-top:3rem;
-  padding-top:1.25rem;
-  border-top:1px solid var(--rule);
-  font-family:var(--sans);
-  font-size:.78rem;
-  color:var(--ink-faint);
-  line-height:1.55;
+  margin-top:2.8rem;padding-top:1.2rem;border-top:1px solid var(--rule);
+  font-family:var(--sans);font-size:.77rem;color:var(--ink-faint);line-height:1.55;
 }
 
 @media (max-width:640px){
   body{font-size:16px}
-  .page{padding:1.4rem .95rem 4rem}
-  .acts,.do-avoid,.rules,.area-grid,.conflict-grid{grid-template-columns:1fr}
+  .page{padding:1.35rem .92rem 4rem}
+  .live-grid,.acts,.do-avoid,.rules,.area-grid,.conflict-grid,.clock-grid{grid-template-columns:1fr}
   .tl-head,.tl-row{grid-template-columns:86px 1fr;gap:.45rem}
   .tl-label{font-size:.71rem}
-  .tl-bar{font-size:.62rem}
+  .tl-bar{font-size:.61rem}
 }
 </style>
 </head>
@@ -575,8 +568,9 @@ footer{
 
 <nav class="subnav" aria-label="Page sections">
   <div class="subnav-in">
-    <a href="#overview" class="active">Overview</a>
-    <a href="#timeline">Timeline</a>
+    <a href="#overview" class="active">Now</a>
+    <a href="#curves">Curves</a>
+    <a href="#timeline">6 Clocks</a>
     <a href="#insights">Insights</a>
     <a href="#conflicts">Conflicts</a>
     <a href="#playbook">Playbook</a>
@@ -588,18 +582,41 @@ footer{
 
 <main class="page">
 
-  <!-- HERO -->
+  <!-- HERO + LIVE DATE-AWARE COCKPIT -->
   <header class="hero" id="overview">
-    <p class="kicker">Multi-Clock Timing Playbook · Nov 2026 – Jul 2028</p>
+    <p class="kicker">6-Clock Timing Cockpit · Nov 2026 – Jul 2028</p>
     <h1>Steven's Ascendant Years &amp; Major Peak</h1>
     <p class="lede">
-      Four independent timing lenses—Modern outer planets, Hellenistic Zodiacal Releasing &amp; Profections, Quarterly Micro-Timing, and Chani weekly overlays—condensed into one commute-ready map.
+      Modern outer planets, Midpoints &amp; Eclipses, Hellenistic Zodiacal Releasing (L1–L3) &amp; Profections, Secondary Progressions, 2027 Vancouver Solar Return, Firdaria, and Lahiri Vimshottari Dasha—distilled into one live commute brief.
     </p>
-    <div class="now-strip">
-      <strong>Right now (late Nov 2026):</strong> You just cleared the opening Uranus shockwave (Jul 30 &amp; Oct 23, power 200) and sit inside your <strong>#1 quarterly green light (Nov 22 – Dec 3)</strong>. Ship one creative or career piece and sign anything formal <strong>before Dec 4</strong>—then settle into building for the big late-2027 payoff.
+
+    <div class="live-box" id="liveBox" aria-live="polite">
+      <div class="live-top">
+        <span class="live-dot" id="livePhaseLabel">Active Phase</span>
+        <span class="live-date" id="liveToday">Loading today's clocks…</span>
+      </div>
+      <div class="live-grid">
+        <div class="live-stat" id="statPhase">
+          <small>Current Window</small>
+          <strong id="valPhase">—</strong>
+          <span id="subPhase">—</span>
+        </div>
+        <div class="live-stat" id="statNext">
+          <small>Next Inflection</small>
+          <strong id="valNext">—</strong>
+          <span id="subNext">—</span>
+        </div>
+        <div class="live-stat" id="statMerc">
+          <small>Mercury Signings</small>
+          <strong id="valMerc">—</strong>
+          <span id="subMerc">—</span>
+        </div>
+      </div>
+      <p class="live-focus" id="liveFocus"></p>
     </div>
+
     <div class="meta-pills">
-      <span class="pill indigo">Gemini Rising 4°44′–58′</span>
+      <span class="pill indigo">Gemini Rising 4°58′ · Sun/Moon MP 6°02′</span>
       <span class="pill plum">Night Chart · Moon 19°35′ Aqu</span>
       <span class="pill amber">Saturn 4°17′ Sag (7th)</span>
       <span class="pill teal">Sun 22°29′ Vir (4th)</span>
@@ -607,21 +624,71 @@ footer{
     </div>
   </header>
 
-  <!-- TWO-ACT CONVERGENCE + VISUAL TIMELINE -->
+  <!-- 4-DOMAIN CURVES -->
+  <section id="curves">
+    <h2>Four Domain Curves (Nov 2026 – Jul 2028)</h2>
+    <p class="sec-sub">Computed from exact planetary orbs + Hellenistic time lords. Tap legend buttons to isolate curves, or tap any month below to inspect its trade-offs.</p>
+
+    <div class="chart-card">
+      <div class="legend-row" id="curveLegend">
+        <button class="leg-btn" data-key="career" type="button"><span class="swatch" style="background:var(--plum)"></span>Career &amp; Visibility</button>
+        <button class="leg-btn" data-key="home" type="button"><span class="swatch" style="background:var(--teal)"></span>Home &amp; Foundations</button>
+        <button class="leg-btn" data-key="partner" type="button"><span class="swatch" style="background:var(--indigo)"></span>Partnership Flow</button>
+        <button class="leg-btn" data-key="bandwidth" type="button"><span class="swatch" style="background:var(--amber)"></span>Stamina &amp; Bandwidth</button>
+      </div>
+      <div class="svg-wrap">
+        <svg id="curveSvg" viewBox="0 0 720 250" role="img" aria-label="Monthly 4-domain timing curves from Nov 2026 to Jul 2028"></svg>
+      </div>
+      <div class="month-readout" id="monthReadout">
+        <strong id="mrTitle">Mar 2028 (Super-Apex)</strong>
+        <div class="mr-scores" id="mrScores"></div>
+        <span class="mr-hint">Tap any point on the chart to inspect that month · Dashed vertical line = today</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-CLOCK CONSENSUS & VISUAL TIMELINE -->
   <section id="timeline">
-    <h2>The Two-Act Arc</h2>
-    <p class="sec-sub">Modern orbital transits and Hellenistic calendar-lot clocks share zero math—yet both split the next 20 months into the exact same two acts.</p>
+    <h2>Six Independent Clocks, One Story</h2>
+    <p class="sec-sub">Zero shared math across Western Modern, Hellenistic, Persian, Progressions, Solar Returns, and Jyotish—yet all six point at the exact same two-act arc.</p>
 
     <div class="acts">
       <div class="act act1">
         <div class="act-tag">Act I · Now – Oct 2027</div>
         <h3>Workshop &amp; Retooling</h3>
-        <p><strong>Inner volume is high; outer spotlight is quieter.</strong> Uranus renovates your voice, tools, and identity while Hellenistic clocks run engine-room prep (Virgo 4th / Scorpio 6th) inside a creative 5th-house Libra year.</p>
+        <p><strong>Electric inside, quieter outside.</strong> Uranus renovates your voice and identity, Saturn Mahadasha resets foundations, and Hellenistic clocks run engine-room prep inside a creative 5th-house Libra year.</p>
       </div>
       <div class="act act2">
         <div class="act-tag">Act II · Nov 2027 – Jul 2028</div>
-        <h3>Visibility &amp; Earned Payoff</h3>
-        <p><strong>Your strongest milestone of the 2020s.</strong> Hellenistic Major Peak (Oct 10, 2027 – Jun 6, 2028) converges with Jupiter conjunct your Sun (Nov 2027 – Jul 2028) and the final passes of Uranus, Pluto, and Neptune.</p>
+        <h3>The Super-Apex &amp; Earned Payoff</h3>
+        <p><strong>Strongest milestone of the 2020s.</strong> Peak-within-the-peak execution window: <strong>Feb 15 – Mar 26, 2028</strong> (ZR L3 Cap Major Peak + Jupiter conj Sun 181 + Uranus on Sun/Moon MP + clean Mercury).</p>
+      </div>
+    </div>
+
+    <div class="clock-grid">
+      <div class="clock-chip">
+        <b>1. Modern + Midpoints</b>
+        <span>Uranus hits ASC (May 13, 2027) then marches onto your <strong>Sun/Moon MP (6°02′ Gem)</strong> on <strong>Jun 1, 2027 · Jan 28 &amp; Feb 28, 2028</strong>, overlapping <strong>Jupiter conj Sun (Nov 27 – Jul 28, peak 181 Mar 13)</strong>.</span>
+      </div>
+      <div class="clock-chip">
+        <b>2. Hellenistic ZR (L1–L3) &amp; Profection</b>
+        <span>Age 41 (Sep 15, 2027) ignites <strong>Venus + Lot of Spirit</strong> 25 days before <strong>Libra Major Peak (Oct 10, 2027 – Jun 6, 2028)</strong>. Inside it, <strong>L3 Cap Major Peak</strong> ends on the exact day <strong>Mar 13, 2028</strong>.</span>
+      </div>
+      <div class="clock-chip">
+        <b>3. 2027 Vancouver Solar Return</b>
+        <span><strong>Sep 15, 2027:</strong> 17°59′ Virgo (natal 4th) rising with <strong>SR Jupiter + Sun</strong>, a <strong>Full Moon (18°00′ Pis)</strong> dead-on natal 10th-house Jupiter, and <strong>SR Venus</strong> on natal Mercury!</span>
+      </div>
+      <div class="clock-chip">
+        <b>4. Secondary Progressions</b>
+        <span><strong>Progressed Sun (2°07′ Sco)</strong> is <strong>0.05° exact on your Lot of Spirit right now (Nov 2026)</strong>; Progressed Moon entered Leo Oct 26, 2026 and hits Mar 2, Apr 24, May 16, 2027 &amp; opposes natal Moon May 30, 2028.</span>
+      </div>
+      <div class="clock-chip">
+        <b>5. Lahiri Vimshottari Dasha</b>
+        <span>Your 16-year Jupiter Mahadasha ended and a <strong>19-year Saturn Mahadasha (Saturn–Saturn)</strong> opened <strong>May 8, 2026</strong>—the exact month Uranus re-entered Ascendant orb.</span>
+      </div>
+      <div class="clock-chip">
+        <b>6. Night-Chart Firdaria</b>
+        <span>Standard Al-Biruni shifts into <strong>Sun–Venus on Feb 18, 2027 – Jul 24, 2028</strong> (matching Spring 2027 → Jul 2028 to the week). Bonatti variant runs <strong>North Node</strong> (Sep 2025 – Sep 2028).</span>
       </div>
     </div>
 
@@ -634,49 +701,42 @@ footer{
       </div>
 
       <div class="tl-row">
-        <div class="tl-label">Uranus → Asc<small>opp Natal Saturn</small></div>
+        <div class="tl-label">Uranus → 4–6°<small>ASC + Sun/Moon MP</small></div>
         <div class="tl-track">
           <a href="#p0" class="tl-bar b-indigo" style="left:0%;width:14%">Peak</a>
-          <a href="#p2" class="tl-bar b-indigo" style="left:24%;width:18%">Hit #3 May</a>
-          <a href="#p4" class="tl-bar b-indigo" style="left:64%;width:22%">Near-Pass Feb</a>
+          <a href="#p2" class="tl-bar b-indigo" style="left:24%;width:21%">ASC May · MP Jun</a>
+          <a href="#p4" class="tl-bar b-indigo" style="left:65%;width:22%">MP Jan/Feb 28</a>
         </div>
       </div>
 
       <div class="tl-row">
-        <div class="tl-label">Pluto &amp; Neptune<small>Ballast + Vision</small></div>
+        <div class="tl-label">Eclipses<small>Moon · MC · Venus</small></div>
         <div class="tl-track">
-          <a href="#p1" class="tl-bar b-teal" style="left:0%;width:100%">Pluto Trine (Jan · Sep · Nov 27) + Neptune Sextile (Apr · Oct 27 · Feb 28)</a>
-        </div>
-      </div>
-
-      <div class="tl-row">
-        <div class="tl-label">Moon Sequence<small>Eclipse + Jup/Sat</small></div>
-        <div class="tl-track">
-          <a href="#p1" class="tl-bar b-amber" style="left:13%;width:8%" title="Feb 6 Solar Eclipse">★ Feb 6</a>
-          <a href="#p2" class="tl-bar b-amber" style="left:21%;width:18%">Mar–May Anchor</a>
+          <a href="#p1" class="tl-bar b-amber" style="left:13%;width:11%">★ Feb 6/20</a>
+          <a href="#p3" class="tl-bar b-amber" style="left:43%;width:12%">★ Aug 17 MC</a>
+          <a href="#p4" class="tl-bar b-amber" style="left:66%;width:11%">★ Jan 26 Ven</a>
         </div>
       </div>
 
       <div class="tl-row">
         <div class="tl-label">Jupiter → Sun<small>12-Yr Peak (4th)</small></div>
         <div class="tl-track">
-          <a href="#p4" class="tl-bar b-solid-teal" style="left:58%;width:41%">Nov 27 → Mar 28 Apex (181) → Jul 28</a>
+          <a href="#p4" class="tl-bar b-solid-teal" style="left:58%;width:41%">Nov 27 → Mar 13 Apex (181) → Jul 28</a>
         </div>
       </div>
 
       <div class="tl-row">
-        <div class="tl-label">ZR Spirit<small>Hellenistic Career</small></div>
+        <div class="tl-label">ZR Spirit L2/L3<small>Hellenistic Career</small></div>
         <div class="tl-track">
-          <a href="#p1" class="tl-bar b-plum" style="left:0%;width:52%">Virgo (Workshop / Prep)</a>
-          <a href="#p4" class="tl-bar b-solid-plum" style="left:52%;width:40%">LIBRA MAJOR PEAK (Oct 27 – Jun 28)</a>
+          <a href="#p1" class="tl-bar b-plum" style="left:0%;width:52%">Virgo Prep (L3 Can Apr–Jun)</a>
+          <a href="#p4" class="tl-bar b-solid-plum" style="left:52%;width:40%">LIBRA PEAK · L3 Cap Jan–Mar 13</a>
         </div>
       </div>
 
       <div class="tl-row">
-        <div class="tl-label">Profection<small>Annual Ruler</small></div>
+        <div class="tl-label">Firdaria + Dasha<small>Persian + Jyotish</small></div>
         <div class="tl-track">
-          <a href="#p0" class="tl-bar b-plum" style="left:0%;width:49%">Age 40: 5th Libra (Venus)</a>
-          <a href="#p3" class="tl-bar b-plum" style="left:49%;width:51%">Age 41: 6th Scorpio (Mars → Spirit)</a>
+          <a href="#p2" class="tl-bar b-teal" style="left:15%;width:84%">Firdaria Sun–Venus (Feb 27–Jul 28) inside Saturn Mahadasha</a>
         </div>
       </div>
     </div>
@@ -685,39 +745,39 @@ footer{
   <!-- EMERGENT INSIGHTS -->
   <section id="insights">
     <h2>4 Insights Only Visible Together</h2>
-    <p class="sec-sub">What none of the individual forecasts caught on its own—revealed only by layering your charts.</p>
+    <p class="sec-sub">What none of the individual forecasts saw alone—now verified with exact calculations.</p>
 
     <div class="cards">
       <article class="card accent-amber">
         <div class="card-head">
-          <h3>1. The Hidden Partnership Mirror (4° Gemini / 4° Sagittarius)</h3>
+          <h3>1. The `4°–6°` Gemini/Sag Mega-Cluster (ASC + Saturn + Sun/Moon MP)</h3>
           <span class="pill amber">Every Clock</span>
         </div>
-        <p>Astrolog's power scan only scores Sun, Moon, Ascendant, and MC—so it hid that <strong>natal Saturn sits at 4°17′ Sagittarius</strong> (directly opposite your Ascendant and Tiffany's Jupiter at 3°38′ Gemini). Uranus isn't just renovating you solo; it's testing freedom vs. commitment—while <strong>Pluto and Neptune harmonize your Saturn</strong> the whole time. Transparent renegotiation with Tiffany strengthens foundations instead of cracking them.</p>
+        <p>Your Ascendant (`4°58′` Gem), natal Saturn (`4°17′` Sag), Tiffany's Jupiter (`3°38′` Gem), and your <strong>Sun/Moon midpoint (`6°02′` Gem/Sag)</strong> sit inside one 2° cluster. Uranus doesn't stop after May 2027—it hits your Sun/Moon MP on <strong>Jun 1, 2027, Jan 28 &amp; Feb 28, 2028</strong> while Pluto &amp; Neptune harmonize Saturn. Co-evolving commitments with Tiffany is the load-bearing beam of the entire 2-year upgrade.</p>
       </article>
 
       <article class="card accent-indigo">
         <div class="card-head">
-          <h3>2. The Feb 6, 2027 Eclipse → Spring Moon Chain</h3>
-          <span class="pill indigo">Modern + Quarterly</span>
+          <h3>2. The Three-Eclipse Relay: Feb 2027 → Aug 2027 → Jan 2028</h3>
+          <span class="pill indigo">Eclipses + Antiscia</span>
         </div>
-        <p>Your Modern scan missed the <strong>Feb 6, 2027 Annular Solar Eclipse</strong> (17°47′ Aquarius, &lt;2° from your sect-leader Moon), while the Quarterly notes stop at Feb 28. Layering them reveals one continuous sequence: <strong>Feb 6 eclipse reset → Mar 2 Jupiter opp Moon &amp; North Node → Apr 22 Saturn sextile anchor → May 24 final pass</strong>. What shifts emotionally in early February becomes the exact seed you lock in during April.</p>
+        <p><strong>Feb 6, 2027</strong> (Solar Eclipse on Moon) launches the Spring Jupiter/Saturn/Progressed-Moon sequence. Then <strong>Aug 17, 2027</strong> (Lunar Eclipse at `24°04′` Aqu) hits your <strong>natal Midheaven (`1.4°`) and Venus Antiscion (`0.8°`)</strong> 7 weeks before the Major Peak. Finally, <strong>Jan 26, 2028</strong> (Solar Eclipse at `6°11′` Aqu) squares natal Venus (`0.6°`) and trines Uranus on your Sun/Moon MP right inside the L3 Capricorn Super-Apex.</p>
       </article>
 
       <article class="card accent-plum">
         <div class="card-head">
-          <h3>3. Age-41 Profection Ignites Your Lot of Spirit 25 Days Early</h3>
-          <span class="pill plum">Hellenistic Stack</span>
+          <h3>3. The Super-Apex Signing Corridor: Feb 15 – Mar 26, 2028</h3>
+          <span class="pill plum">Peak-in-Peak</span>
         </div>
-        <p>On <strong>Sep 15, 2027</strong>, your birthday year shifts into <strong>6th-house Scorpio</strong>—directly lighting up your <strong>natal Venus (main helper) and Lot of Spirit (calling)</strong> under your exalted, in-sect Mars in Capricorn. Just 25 days later, ZR Spirit enters its <strong>Libra Major Peak (Oct 10)</strong>, followed by Jupiter hitting your Sun (Nov 14). Daily craft turns directly into public consequence.</p>
+        <p>Zooming into ZR Level-3 + Mercury's ephemeris exposes a razor-sharp 5-week sweet spot: Mercury exits retrograde on <strong>Feb 15, 2028</strong>, opening clean signings straight across <strong>Feb 17</strong> (Neptune #3), <strong>Feb 28</strong> (Uranus on Sun/Moon MP), and <strong>Mar 13</strong> (Jupiter conj Sun peak power 181 + closing day of L3 Capricorn Major Peak). Aim your single boldest move here.</p>
       </article>
 
       <article class="card accent-teal">
         <div class="card-head">
-          <h3>4. Stepping Out From Behind the Curtain</h3>
-          <span class="pill teal">Natal + Peak</span>
+          <h3>4. Your Behind-the-Curtain Mercury Steps Onto the Stage</h3>
+          <span class="pill teal">Natal + 2027 SR</span>
         </div>
-        <p>Your chart ruler <strong>Mercury</strong> sits under the Sun's glare in Libra (5th)—a lifelong pattern of building smart work quietly behind the scenes. The <strong>Oct 2027 – Jun 2028 Major Peak</strong> pulls Libra straight into the 10th-from-Fortune career spotlight right as Jupiter hits your Sun. Spend 2027 deciding what deserves to be seen so you actually claim visibility when the curtain rises.</p>
+        <p>Natally, chart ruler Mercury sits under the Sun's glare in Libra (5th), pushing your best work into private background mode. In <strong>Sep–Nov 2027</strong>, the 2027 Vancouver Solar Return puts <strong>SR Venus dead-on your natal Mercury (`0°59′`)</strong>, Age-41 profection ignites your <strong>Lot of Spirit</strong>, and ZR pulls Libra straight into the 10th-from-Fortune spotlight. Decide during 2027 what deserves your name on it.</p>
       </article>
     </div>
   </section>
@@ -725,7 +785,7 @@ footer{
   <!-- CONFLICTS -->
   <section id="conflicts">
     <h2>Where the Clocks Conflict (and How to Read Them)</h2>
-    <p class="sec-sub">Four genuine tensions across the vault—each turns into sharper guidance once reconciled.</p>
+    <p class="sec-sub">Four real tensions across the vault—reconciled into clear operating rules.</p>
 
     <div class="conflict-list">
       <div class="conflict">
@@ -734,10 +794,10 @@ footer{
           <span class="pill indigo">Inner vs. Outer</span>
         </div>
         <div class="conflict-grid">
-          <div class="vs-box"><b>Modern Scan</b>"Peak reinvention" (Uranus 200 in Oct 2026) + "busiest stretch" (Spring 2027).</div>
-          <div class="vs-box"><b>Hellenistic ZR</b>Quieter, non-peak engine-room prep through Oct 2027.</div>
+          <div class="vs-box"><b>Modern + Progressions</b>Uranus power 200 (Oct 2026), Progressed Sun exact on Spirit (Nov 2026), busiest stretch Spring 2027.</div>
+          <div class="vs-box"><b>Hellenistic ZR</b>Quieter, non-peak engine-room prep through Oct 10, 2027.</div>
         </div>
-        <div class="resolve"><strong>Resolution:</strong> Outer planets measure <em>internal itch &amp; identity renovation</em>; ZR measures <em>external career prominence</em>. Feel the urgency inside now, expect outside recognition later.</div>
+        <div class="resolve"><strong>Resolution:</strong> Outer planets &amp; progressions measure <em>internal identity renovation</em>; ZR measures <em>external career prominence</em>. Feel the urgency inside now; harvest outside recognition late 2027–2028.</div>
       </div>
 
       <div class="conflict">
@@ -747,33 +807,33 @@ footer{
         </div>
         <div class="conflict-grid">
           <div class="vs-box"><b>Timing Playbook</b>Rates Feb 14–22 as <code>++</code>: Venus on Fortune/Mars/Sun + Pisces career month (pay/body gains).</div>
-          <div class="vs-box"><b>Plain Forecast</b>Calls Feb 6–25 a slow-down stretch (Feb 6 Moon eclipse, Feb 9 Mercury Rx, Tiffany's Saturn square).</div>
+          <div class="vs-box"><b>Plain Forecast</b>Calls Feb 6–25 a slow-down stretch (Feb 6 Moon eclipse, Feb 10 Mercury Rx, Tiffany's Saturn hit).</div>
         </div>
-        <div class="resolve"><strong>Resolution:</strong> Great for <em>private financial/body traction</em> and carrying extra load while Tiffany rests; <strong>bad for cold launches or signing new external contracts</strong> (Mercury Rx Feb 9 – Mar 3).</div>
+        <div class="resolve"><strong>Resolution:</strong> Great for <em>private financial/body traction</em> and carrying extra weight while Tiffany rests; <strong>don't sign new external contracts</strong> during Mercury Rx (Feb 10 – Mar 3).</div>
       </div>
 
       <div class="conflict">
         <div class="conflict-top">
-          <h3>Late 2027 – Mid 2028: Effortless luck or earned grind?</h3>
-          <span class="pill amber">Jupiter Quality</span>
+          <h3>Late 2027 – Mid 2028: Effortless luck or Saturn grind?</h3>
+          <span class="pill amber">Jupiter vs. Saturn</span>
         </div>
         <div class="conflict-grid">
-          <div class="vs-box"><b>Modern Lens</b>Jupiter conj Sun = classic 12-year luck, confidence, ease.</div>
-          <div class="vs-box"><b>Hellenistic Lens</b>Night-chart Jupiter is out of sect, retrograde, and Saturn-overcome; Fortune sits in 7th-house Sagittarius.</div>
+          <div class="vs-box"><b>Modern + Firdaria</b>Jupiter conj Sun (181) + Sun–Venus Firdaria + booming 2027 Vancouver Solar Return.</div>
+          <div class="vs-box"><b>Hellenistic + Jyotish</b>Out-of-sect retrograde Jupiter + Fortune in 7th Sag + opening years of 19-yr Saturn Mahadasha.</div>
         </div>
-        <div class="resolve"><strong>Resolution:</strong> Plan for <strong>high-yield, earned breakthroughs</strong>—not passive windfalls. Preparation done in 2026–2027 determines the size of the 2028 payoff.</div>
+        <div class="resolve"><strong>Resolution:</strong> <strong>High-yield, earned breakthroughs</strong>—not passive windfalls. Preparation done in 2026–2027 scales the 2028 dividend; boundaries and pacing protect it.</div>
       </div>
 
       <div class="conflict">
         <div class="conflict-top">
-          <h3>Oct 23, 2026: Maximum disruption vs. quiet restoration</h3>
-          <span class="pill">Personal vs. Collective</span>
+          <h3>Personal degree vs. rising-sign weeklies (Oct 23, 2026)</h3>
+          <span class="pill">Degree Beats Sign</span>
         </div>
         <div class="conflict-grid">
-          <div class="vs-box"><b>Personal Astrolog</b>Uranus exact on Ascendant (power 200 — highest spike of 2025–2028).</div>
+          <div class="vs-box"><b>Personal Astrolog</b>Uranus exact on Ascendant (power 200) + Progressed Moon entering Leo Oct 26.</div>
           <div class="vs-box"><b>Chani Weekly</b>Quiet, restorative Venus cazimi for Gemini Rising.</div>
         </div>
-        <div class="resolve"><strong>Resolution:</strong> <strong>Exact personal degrees beat generic rising-sign weather.</strong> Whenever a weekly reading collides with a hit to your 4° Gem/Sag or 19°–25° Aqu degrees, trust the personal hit.</div>
+        <div class="resolve"><strong>Resolution:</strong> Whenever a collective weekly collides with a tight personal hit to `4°–6°` Gem/Sag or `19°–25°` Aqu, <strong>trust the personal degree hit</strong>.</div>
       </div>
     </div>
   </section>
@@ -781,137 +841,139 @@ footer{
   <!-- PLAYBOOK -->
   <section id="playbook">
     <h2>Phase-by-Phase Playbook</h2>
-    <p class="sec-sub">What each window is for—so you can prepare mentally ahead of time.</p>
+    <p class="sec-sub">Your current phase is automatically highlighted in teal below.</p>
 
-    <article class="phase" id="p0">
+    <article class="phase" id="p0" data-start="2026-11-01" data-end="2026-12-31">
       <div class="phase-top">
-        <h3>Now – Dec 2026 · Quick Wins, Audit &amp; Sanctuary</h3>
+        <h3>Now – Dec 2026 · Quick Wins, Audit &amp; Sanctuary <span class="now-badge">Active Now</span></h3>
         <span class="phase-dates">2026-11-24 → 12-31</span>
       </div>
-      <p class="phase-transits">Venus in Libra to Dec 4 · Mercury enters glare Dec 4 · Mars in 4th · Venus Return Dec 13 · Christmas pocket Dec 25–27</p>
+      <p class="phase-transits">p.Sun 0.05° on Spirit · Venus in Libra to Dec 4 · Clean signing to Dec 4 · Mars in 4th · Venus Return Dec 13 · Christmas pocket Dec 25–27</p>
       <div class="do-avoid">
         <div class="da-box do">
           <div class="da-title">Optimal Moves</div>
           <ul>
             <li><strong>Before Dec 4:</strong> Ship one creative/career piece, make one ask, sign formal paper.</li>
-            <li><strong>Audit Jul–Nov 2026:</strong> Note what felt stale or electric (especially Jul 30 &amp; Oct 23)—that's your 18-month thesis.</li>
-            <li><strong>Dec 7–30:</strong> Run physical home projects; reset daily routines Dec 13; recharge Dec 25–27 while letting Tiffany enjoy her best month.</li>
+            <li><strong>Audit Jul–Nov 2026:</strong> Write down what felt stale or electric (Aug 12/28 eclipses, Oct 23 Uranus)—that's your 18-month thesis.</li>
+            <li><strong>Dec 7–30:</strong> Run physical home projects; reset daily routines Dec 13; recharge Dec 25–27 while Tiffany enjoys her best month.</li>
           </ul>
         </div>
         <div class="da-box avoid">
           <div class="da-title">Watch-Outs</div>
           <ul>
             <li>Keep <strong>Nov 26</strong> and <strong>Dec 7–12</strong> low-friction.</li>
-            <li>Skip rushing fine-print contracts after Dec 4 (Mercury in glare).</li>
+            <li>Skip rushing fine-print contracts after Dec 4 (Mercury in glare to Jan 24).</li>
           </ul>
         </div>
       </div>
     </article>
 
-    <article class="phase" id="p1">
+    <article class="phase" id="p1" data-start="2027-01-01" data-end="2027-02-28">
       <div class="phase-top">
-        <h3>Phase 1 · Deepen, Renegotiate &amp; Eclipse Reset</h3>
+        <h3>Phase 1 · Deepen, Renegotiate &amp; Eclipse Reset <span class="now-badge">Active Now</span></h3>
         <span class="phase-dates">2027-01 → 02</span>
       </div>
-      <p class="phase-transits">Mars Rx Jan 10 · Venus on Saturn Jan 11 · Pluto trine Asc #3 Jan 20 · Tiffany's peak Jan 20–29 · Solar Eclipse on Moon Feb 6 · Mercury Rx Feb 9–Mar 3</p>
+      <p class="phase-transits">Mars Rx Jan 10 · Venus on Saturn Jan 11 · Pluto trine Asc #3 Jan 20 · Clean signing Jan 25–Feb 9 · Solar Eclipse on Moon Feb 6 · Firdaria Sun–Venus begins Feb 18</p>
       <div class="do-avoid">
         <div class="da-box do">
           <div class="da-title">Optimal Moves</div>
           <ul>
-            <li><strong>Jan 11 &amp; Jan 20:</strong> Have one honest commitment/boundary talk; prune Jul–Nov experiments down to 1–2 durable builds.</li>
-            <li><strong>Jan 25 – Feb 8:</strong> Clean signing window; back Tiffany's #1 career peak (Jan 20–29).</li>
-            <li><strong>Feb 14–22:</strong> Quiet practical/money/body traction while carrying extra weight as Tiffany rests.</li>
+            <li><strong>Jan 11 &amp; Jan 20:</strong> Hold one calm commitment/boundary talk; prune 2026 experiments down to 1–2 durable builds.</li>
+            <li><strong>Jan 25 – Feb 9:</strong> Clean signing window; back Tiffany's #1 career peak (Jan 20–29).</li>
+            <li><strong>Feb 14–22:</strong> Quiet money/body traction and carry practical weight while Tiffany rests through her late-Feb Saturn hit.</li>
           </ul>
         </div>
         <div class="da-box avoid">
           <div class="da-title">Watch-Outs</div>
           <ul>
-            <li>Don't force stalled gears <strong>Jan 10–16</strong> or start new home tear-downs under Mars Rx.</li>
+            <li>Don't force stalled gears <strong>Jan 10–16</strong> or start cold contracts during <strong>Mercury Rx (Feb 10–Mar 3)</strong>.</li>
             <li>Don't react impulsively to the <strong>Feb 6 Moon eclipse</strong>—observe first.</li>
           </ul>
         </div>
       </div>
     </article>
 
-    <article class="phase" id="p2">
+    <article class="phase" id="p2" data-start="2027-03-01" data-end="2027-06-30">
       <div class="phase-top">
-        <h3>Phase 2 · The Convergence &amp; Upgrade <span class="pill amber">Busiest Stretch</span></h3>
+        <h3>Phase 2 · The Convergence &amp; Upgrade <span class="pill amber">Busiest Stretch</span> <span class="now-badge">Active Now</span></h3>
         <span class="phase-dates">2027-03 → 06</span>
       </div>
-      <p class="phase-transits">Jupiter opp Moon #2 Mar 2 (+ Node) · Neptune sextile Asc #1 Apr 17 · Saturn sextile Moon Apr 22 · Uranus conj Asc #3 May 13 (180) · Jupiter opp Moon #3 May 24</p>
+      <p class="phase-transits">Jup opp Moon &amp; p.Moon tri Sat Mar 2 · Sat on ASC/MC MP Mar 19 · Nep #1 Apr 17 · Sat sext Moon Apr 22 · Ura #3 May 13 · Ura on Sun/Moon MP Jun 1 · ZR L3 Cancer Peak Apr 10–Jun 12</p>
       <div class="do-avoid">
         <div class="da-box do">
           <div class="da-title">Optimal Moves</div>
           <ul>
-            <li><strong>March:</strong> Expand through other people—mentors, travel, study, sharp outside feedback on the Feb 6 eclipse thread.</li>
-            <li><strong>Apr 17–22 (Best anchor of 2027):</strong> Pair Neptune vision with Saturn structure—lock in 1–2 concrete habits, schedules, or flagship containers.</li>
-            <li><strong>May 13–24:</strong> Graduate from "testing" to "embodying"—make the visible voice, workflow, or identity pivot.</li>
+            <li><strong>March (Clean signing Mar 4–Apr 13):</strong> Expand via mentors, travel, or sharp collaborators on the Feb 6 eclipse thread.</li>
+            <li><strong>Apr 17–24 (Best anchor of 2027):</strong> Pair Neptune vision + Saturn sextile Moon + p.Moon trine Sun/Moon MP—lock in 1–2 flagship commitments.</li>
+            <li><strong>May 12 – Jun 10 (Clean signing):</strong> Graduate from testing to embodying (Uranus #3 May 13 → Sun/Moon MP Jun 1).</li>
           </ul>
         </div>
         <div class="da-box avoid">
           <div class="da-title">Watch-Outs</div>
           <ul>
-            <li>Gemini/Uranus scatter: saying yes to 5 directions in March and finishing none. Let Apr 22 filter ruthlessly.</li>
-            <li>Reactive impatience with obligations as Fortune enters 7th house (Jun 12).</li>
+            <li>Gemini/Uranus scatter in March—let Apr 22 filter ruthlessly.</li>
+            <li>Mercury Rx <strong>Jun 11–Jul 4</strong> + Fortune entering 7th house <strong>Jun 12</strong> (check boundaries early).</li>
           </ul>
         </div>
       </div>
     </article>
 
-    <article class="phase" id="p3">
+    <article class="phase" id="p3" data-start="2027-07-01" data-end="2027-10-09">
       <div class="phase-top">
-        <h3>Phase 3 · Clear the Base &amp; Dress Rehearsal</h3>
-        <span class="phase-dates">2027-07 → 10</span>
+        <h3>Phase 3 · Clear the Base, MC Eclipse &amp; Dress Rehearsal <span class="now-badge">Active Now</span></h3>
+        <span class="phase-dates">2027-07 → 10-09</span>
       </div>
-      <p class="phase-transits">Mars conj 4th-house Sun Jul · Age 41 Scorpio/Spirit Profection Sep 15 · Pluto trine Asc #4 Sep 16 · Neptune sextile Asc #2 Oct 7 · Major Peak opens Oct 10</p>
+      <p class="phase-transits">Mars conj Sun Jul · Lunar Eclipse on MC &amp; Venus Antiscion Aug 17 · Clean signing Aug 28–Oct 7 · Age 41 Spirit Profection + 2027 SR Sep 15 · Pluto #4 Sep 16 · Nep #2 Oct 7</p>
       <div class="do-avoid">
         <div class="da-box do">
           <div class="da-title">Optimal Moves</div>
           <ul>
-            <li><strong>July:</strong> Burn off home, property, or family loose ends decisively so your foundation is rock-solid.</li>
-            <li><strong>Sep 16 – Oct 7:</strong> Polish your flagship narrative, craft, and positioning right before the curtain rises on Oct 10.</li>
+            <li><strong>July:</strong> Clear home, property, or family loose ends decisively so your base is spotless.</li>
+            <li><strong>Aug 17 MC Eclipse → Sep 15 Birthday:</strong> Watch what career/visibility theme crystallizes; select your ONE flagship piece for the fall stage.</li>
+            <li><strong>Aug 28 – Oct 7 (Clean signing):</strong> Polish narrative, craft, and pre-launch agreements before Oct 8 Mercury Rx.</li>
           </ul>
         </div>
         <div class="da-box avoid">
           <div class="da-title">Watch-Outs</div>
           <ul>
-            <li>Coasting during the Uranus lull (Aug–Nov) or dragging unresolved domestic clutter into your fall launch.</li>
+            <li>Coasting during the Uranus lull or dragging domestic clutter into October.</li>
+            <li>Mercury Rx hits <strong>Oct 8–28</strong> right as the Major Peak opens—draft &amp; negotiate, sign starting Oct 29.</li>
           </ul>
         </div>
       </div>
     </article>
 
-    <article class="phase peak" id="p4">
+    <article class="phase peak" id="p4" data-start="2027-10-10" data-end="2028-07-31">
       <div class="phase-top">
-        <h3>Phase 4 · The Spotlight &amp; Earned Payoff <span class="pill plum">Headline Apex</span></h3>
-        <span class="phase-dates">2027-11 → 2028-07</span>
+        <h3>Phase 4 · The Spotlight &amp; Super-Apex <span class="pill plum">Headline Peak</span> <span class="now-badge">Active Now</span></h3>
+        <span class="phase-dates">2027-10-10 → 2028-07</span>
       </div>
-      <p class="phase-transits">ZR Libra Major Peak (to Jun 6) · Jupiter conj Sun #1 Nov 14 · Pluto trine #5 Nov 17 · Uranus near-pass Feb (172) + Neptune #3 Feb 17 · Jupiter conj Sun #2 Mar 13 (181) · #3 Jul 13</p>
+      <p class="phase-transits">ZR Libra Major Peak (to Jun 6) · Jup conj Sun #1 Nov 14 &amp; Pluto #5 Nov 17 · L3 Cap Major Peak Jan 5–Mar 13 · Venus Eclipse Jan 26 · Super-Apex Signing Feb 15–Mar 26 · Jup #2 Mar 13 (181) · #3 Jul 13</p>
       <div class="do-avoid">
         <div class="da-box do">
           <div class="da-title">Optimal Moves</div>
           <ul>
-            <li><strong>Nov 2027:</strong> Launch, pitch, publish, or claim larger scope—Jupiter + final Pluto trine makes moves stick.</li>
-            <li><strong>Feb – Mar 2028 (The Apex):</strong> Aim your boldest career/visibility asks or major home/property/family upgrades right here.</li>
-            <li><strong>May – Jul 2028:</strong> Harvest results and stabilize your upgraded baseline before Uranus exits orb.</li>
+            <li><strong>Oct 29 – Nov 14, 2027 (Clean launch):</strong> Stake your claim as Jupiter hits your Sun #1 and Pluto's final trine locks it in.</li>
+            <li><strong>Feb 15 – Mar 26, 2028 (THE SUPER-APEX):</strong> Clean Mercury + L3 Cap Major Peak + Neptune #3 (Feb 17) + Uranus on Sun/Moon MP (Feb 28) + Jupiter on Sun peak 181 (Mar 13). Aim your boldest career ask or major home/property move right here.</li>
+            <li><strong>Jun 14 – Jul 13, 2028:</strong> Harvest results &amp; stabilize baseline after p.Moon opp Moon (May 30).</li>
           </ul>
         </div>
         <div class="da-box avoid">
           <div class="da-title">Watch-Outs</div>
           <ul>
-            <li>Hiding behind the curtain out of Mercury habit when the sky is offering visibility.</li>
-            <li>Neglecting partnership boundaries or sleep while accelerating (Fortune in 7th Sagittarius to Jun 2028).</li>
+            <li>Hiding behind the curtain out of habit when visibility is wide open.</li>
+            <li>Signing during <strong>Jan 24–Feb 14</strong> or <strong>May 21–Jun 13, 2028</strong> (Mercury Rx), or neglecting sleep/boundaries while accelerating.</li>
           </ul>
         </div>
       </div>
     </article>
 
-    <h3 style="margin:1.6rem 0 .7rem">Six Mental Operating Rules</h3>
+    <h3 style="margin:1.5rem 0 .65rem">Six Mental Operating Rules</h3>
     <div class="rules">
       <div class="rule">
         <div class="rule-n">01 · PROACTIVE NOVELTY</div>
         <h3>Feed Uranus on purpose</h3>
-        <p>Schedule fresh tools, skills, writing upgrades, and style refreshes so restlessness drives creativity instead of blowups.</p>
+        <p>Schedule fresh tools, skills, writing upgrades, and style refreshes so restlessness powers creativity instead of blowups.</p>
       </div>
       <div class="rule">
         <div class="rule-n">02 · RIGHT SCOREBOARD</div>
@@ -921,22 +983,22 @@ footer{
       <div class="rule">
         <div class="rule-n">03 · ACTIVE SEXTILES</div>
         <h3>Book the gentle openings</h3>
-        <p>Sextiles don't fire on autopilot. Intentionally block creative reflection (Apr 17, Oct 7, Feb 17) and commitment reviews (Apr 22, Dec–Jan).</p>
+        <p>Sextiles require initiative. Intentionally block creative reflection (Apr 17, Oct 7, Feb 17) and commitment reviews (Apr 22, Dec–Jan).</p>
       </div>
       <div class="rule">
         <div class="rule-n">04 · CO-EVOLVE</div>
         <h3>Upgrade commitments together</h3>
-        <p>Keep Tiffany in the loop early as your tastes evolve. Pluto and Neptune back your Saturn—honest renegotiation builds trust.</p>
+        <p>Uranus hits your Saturn &amp; Sun/Moon MP through Feb 2028 while Pluto/Neptune support them—bring Tiffany into shifts early.</p>
       </div>
       <div class="rule">
-        <div class="rule-n">05 · VISIBILITY</div>
-        <h3>Step out from the curtain</h3>
-        <p>Decide during 2027 what work deserves credit, so you actually publish and ask when Oct 2027 – Mar 2028 opens.</p>
+        <div class="rule-n">05 · ANTI-CURTAIN BET</div>
+        <h3>Put your name on one flagship</h3>
+        <p>Choose ONE piece of work by Sep 15, 2027 and commit to making it visible between Nov 2027 and Mar 2028.</p>
       </div>
       <div class="rule">
         <div class="rule-n">06 · STAMINA</div>
         <h3>Guard routines as infrastructure</h3>
-        <p>6th-house Venus and 7th-house Saturn punish burnout. Protect sleep and pacing through Jan/Feb 2027 and the 2028 surge.</p>
+        <p>Saturn Mahadasha + 6th-house Venus reward durability and punish burnout. Protect sleep around Jan–Feb 2027 and early 2028.</p>
       </div>
     </div>
   </section>
@@ -959,39 +1021,39 @@ footer{
     <div class="area-grid" id="areaGrid">
       <div class="area-card" data-cat="career">
         <h3>Career &amp; Visibility</h3>
-        <div class="area-line"><b>Primary:</b> Oct 2027 – Jun 2028 (apex Nov 2027 &amp; Feb–Mar 2028)</div>
-        <div class="area-line"><b>Near-term:</b> Nov 24 – Dec 24, 2026; Feb 15+ &amp; May 2027</div>
-        <div class="area-warn">Watch: Don't stay hidden out of habit in 2028; earn growth cleanly.</div>
+        <div class="area-line"><b>Super-Apex:</b> Feb 15 – Mar 26, 2028 (L3 Cap + Jup 181 + clean Mercury)</div>
+        <div class="area-line"><b>Launch / Prep:</b> Oct 29–Nov 14, 2027; Aug 17, 2027 MC eclipse; Nov 24–Dec 24, 2026</div>
+        <div class="area-warn">Watch: Don't hide behind the curtain in 2028; earn growth cleanly.</div>
       </div>
       <div class="area-card" data-cat="creative">
         <h3>Creative Builds, Tools &amp; Voice</h3>
-        <div class="area-line"><b>Primary:</b> Nov 22 – Dec 3, 2026; Apr 17 – May 24, 2027; Sep–Nov 2027</div>
-        <div class="area-line"><b>Prep:</b> All Age 40 (to Sep 2027); Jan 20, 2027 deepening</div>
+        <div class="area-line"><b>Primary:</b> Nov 22–Dec 3, 2026; Apr 17–May 24, 2027; Sep–Nov 2027</div>
+        <div class="area-line"><b>Inner Engine:</b> p.Moon in Leo (3rd) all 2027–2028; p.Sun on Spirit now</div>
         <div class="area-warn">Watch: Scatter in Mar 2027—filter ruthlessly on Apr 22.</div>
       </div>
       <div class="area-card" data-cat="home">
         <h3>Home, Property &amp; Foundations</h3>
-        <div class="area-line"><b>Primary:</b> Nov 2027 – Jul 2028 (Jupiter on 4th Sun, apex Mar 2028)</div>
+        <div class="area-line"><b>Primary:</b> Nov 2027 – Jul 2028 (Jupiter on 4th Sun + 2027 Virgo SR rising!)</div>
         <div class="area-line"><b>Prep:</b> Dec 2026 (physical projects); Jul 2027 (Mars clears friction)</div>
         <div class="area-warn">Watch: Jan 10 – Feb 21, 2027 (Mars Rx: finish/redo only).</div>
       </div>
       <div class="area-card" data-cat="partner">
         <h3>Partnership &amp; Commitments (Tiffany)</h3>
-        <div class="area-line"><b>Primary:</b> Nov 22 – Dec 3, 2026; Apr &amp; Nov 2027 (supported renegotiation)</div>
+        <div class="area-line"><b>Primary:</b> Nov 22–Dec 3, 2026; Apr &amp; Nov 2027; Feb 28, 2028 (Sun/Moon MP)</div>
         <div class="area-line"><b>Support:</b> Back Tiffany Jan 20–29, 2027; carry weight Feb 14–22</div>
         <div class="area-warn">Watch: ~Jan 11, 2027 gravity; Jun 2027–Jun 2028 boundary check.</div>
       </div>
       <div class="area-card" data-cat="study">
         <h3>Study, Travel &amp; Worldview</h3>
-        <div class="area-line"><b>Primary:</b> Mar 2 – May 24, 2027 (Jupiter opp Moon + Apr 22 anchor)</div>
+        <div class="area-line"><b>Primary:</b> Mar 2 – May 24, 2027 (Jupiter opp Moon + Apr 22 Saturn anchor)</div>
         <div class="area-line"><b>Prep:</b> Dec 25–27, 2026; Jan 20, 2027 (Pluto in 9th)</div>
         <div class="area-warn">Watch: Feb 6, 2027 Moon eclipse—observe first, commit in April.</div>
       </div>
       <div class="area-card" data-cat="money">
-        <h3>Money, Health &amp; Formal Signings</h3>
+        <h3>Money &amp; Clean Signing Windows</h3>
         <div class="area-line"><b>Money/Body:</b> Feb 9–22, 2027; Dec 2026 (via craft); Nov 2027–Jul 2028</div>
-        <div class="area-line"><b>Clean Signings:</b> Before Dec 4, 2026 · Jan 25 – Feb 8, 2027 · After Mar 3</div>
-        <div class="area-warn">Watch: Avoid signing Dec 4–Jan 24 (glare) &amp; Feb 9–Mar 3 (Mercury Rx).</div>
+        <div class="area-line"><b>Best Clean Signings:</b> To Dec 4 · Jan 25–Feb 9 · Mar 4–Apr 13 · May 12–Jun 10 · Aug 28–Oct 7 · Oct 29–Nov 14 · <b>Feb 15–Mar 26, 2028</b></div>
+        <div class="area-warn">Mercury Rx: Feb 10–Mar 3, Jun 11–Jul 4, Oct 8–28 (2027); Jan 24–Feb 14, May 21–Jun 13 (2028).</div>
       </div>
     </div>
   </section>
@@ -999,39 +1061,44 @@ footer{
   <!-- EXPANDABLE DATES & SCOREBOARD -->
   <section id="dates">
     <h2>Reference Ledger &amp; Empirical Scoreboard</h2>
-    <p class="sec-sub">Expand when you want exact dates or calibration checkpoints.</p>
+    <p class="sec-sub">Past dates dim automatically as you move through 2027–2028.</p>
 
     <details>
-      <summary>Full Chronological Date Ledger (25 Key Inflection Points, Nov 2026 – 2030)</summary>
+      <summary>Full Chronological Date Ledger (30 Multi-Clock Milestones, Nov 2026 – 2030)</summary>
       <div class="tbl-wrap">
-        <table>
+        <table id="ledgerTable">
           <thead><tr><th>Date</th><th>Clock</th><th>Event &amp; Tactical Meaning</th></tr></thead>
           <tbody>
-            <tr><td class="dt">2026-11-22–12-03</td><td>Hellenistic</td><td><strong>#1 Q1 green light:</strong> Venus in Libra (year house), sextile Jupiter Nov 28. Ship &amp; sign before Dec 4.</td></tr>
-            <tr><td class="dt">2026-12-04</td><td>Hellenistic</td><td>Venus leaves Libra; Mercury enters glare (to Jan 25). Shift to building &amp; sanctuary.</td></tr>
-            <tr><td class="dt">2026-12-13 / 25–27</td><td>Hellenistic</td><td>Venus Return (routine reset) + Christmas #2 pocket (trine Jupiter, supports Moon).</td></tr>
-            <tr><td class="dt">2027-01-10–11</td><td>Hellenistic</td><td>Mars stations Rx in 4th; Venus meets natal Saturn (weighty boundary talk; redo home projects).</td></tr>
-            <tr><td class="dt">2027-01-20</td><td>Modern</td><td><strong>Pluto trine Asc #3</strong> (+ sextile Saturn): deepen 1–2 experiments into lasting systems.</td></tr>
-            <tr><td class="dt">2027-01-20–29</td><td>Hellenistic</td><td>Tiffany's #1 peak; Steven gets brief clarity Jan 24/28. <strong>Signing window: Jan 25 – Feb 8.</strong></td></tr>
-            <tr><td class="dt">2027-02-06</td><td>Sky / Hell.</td><td><strong>Annular Solar Eclipse (17°47′ Aqu, &lt;2° from Moon):</strong> emotional/worldview reset launching Spring arc.</td></tr>
-            <tr><td class="dt">2027-02-09–03-03</td><td>Sky / Hell.</td><td>Mercury Rx (draft, don't sign). Quiet money/body lift for Steven <strong>Feb 14–22</strong> while Tiffany rests.</td></tr>
-            <tr><td class="dt">2027-03-02</td><td>Modern</td><td><strong>Jupiter opp Moon #2</strong> (+ Mar North Node on Moon): expand through mentors, travel, collaborators.</td></tr>
-            <tr><td class="dt">2027-04-17</td><td>Modern</td><td><strong>Neptune sextile Asc #1</strong> (+ trine Saturn): schedule creative/intuitive exploration deliberately.</td></tr>
-            <tr><td class="dt">2027-04-22</td><td>Modern</td><td><strong>Saturn sextile Moon:</strong> best structural anchor of 2027—formalize 1–2 flagship commitments.</td></tr>
-            <tr><td class="dt">2027-05-13</td><td>Modern</td><td><strong>Uranus conj Asc #3 (final exact, power 180):</strong> step visibly into the upgraded identity/workflow.</td></tr>
-            <tr><td class="dt">2027-05-24</td><td>Modern</td><td><strong>Jupiter opp Moon #3:</strong> close and integrate the Spring worldview/network expansion.</td></tr>
-            <tr><td class="dt">2027-06-12</td><td>Hellenistic</td><td>ZR Fortune shifts into 7th-house Sagittarius (to Jun 2028): partnership &amp; boundaries stay central.</td></tr>
-            <tr><td class="dt">2027-07</td><td>Modern</td><td>Mars conj 4th-house Virgo Sun: clear home, property, and foundation friction cleanly.</td></tr>
-            <tr><td class="dt">2027-09-15</td><td>Hellenistic</td><td><strong>Age 41 Profection (6th Scorpio, LoY Mars):</strong> ignites natal Venus + Lot of Spirit.</td></tr>
-            <tr><td class="dt">2027-09-16 / 10-07</td><td>Modern</td><td>Pluto trine Asc #4 + Neptune sextile Asc #2: final polish &amp; dress rehearsal before launch.</td></tr>
-            <tr class="hl"><td class="dt">2027-10-10</td><td>Hellenistic</td><td><strong>ZR Spirit MAJOR PEAK begins (Libra, to Jun 6, 2028):</strong> Mercury &amp; creative craft enter career spotlight.</td></tr>
-            <tr class="hl"><td class="dt">2027-11-14 / 17</td><td>Modern</td><td><strong>Jupiter conj Sun #1 + final Pluto trine #5:</strong> launch, pitch, and stake lasting claims.</td></tr>
-            <tr><td class="dt">2027-12–2028-01</td><td>Modern</td><td>Saturn sextile Moon returns: steady discipline and pacing into the apex.</td></tr>
-            <tr class="hl"><td class="dt">2028-02 / 02-17</td><td>Modern</td><td><strong>Uranus final near-pass (power 172) + final Neptune sextile #3:</strong> final outer-planet culmination.</td></tr>
-            <tr class="hl"><td class="dt">2028-03-13</td><td>Modern</td><td><strong>Jupiter conj Sun #2 (peak power 181):</strong> THE APEX of the 2026–2028 arc (career + 4th-house home).</td></tr>
-            <tr><td class="dt">2028-06-06</td><td>Hellenistic</td><td>ZR Major Peak &amp; Fortune Sagittarius sub-chapter close; consolidate reputation and gains.</td></tr>
-            <tr><td class="dt">2028-07-13</td><td>Modern</td><td><strong>Jupiter conj Sun #3</strong> as Uranus exits orb: final harvest &amp; new baseline.</td></tr>
-            <tr><td class="dt">2030-08-25</td><td>Hellenistic</td><td>Next dual-lot turning point (Loosing of the Bond, echoing 2013): multi-year pivot 2030–2032.</td></tr>
+            <tr data-d="2026-12-03"><td class="dt">2026-11-22–12-03</td><td>Hellenistic</td><td><strong>#1 Q1 green light:</strong> Venus in Libra + p.Sun 0.05° on Spirit. Ship &amp; sign before Dec 4.</td></tr>
+            <tr data-d="2026-12-04"><td class="dt">2026-12-04</td><td>Hellenistic</td><td>Venus leaves Libra; Mercury enters glare (to Jan 24). Shift to building &amp; sanctuary.</td></tr>
+            <tr data-d="2026-12-27"><td class="dt">2026-12-13 / 25–27</td><td>Hellenistic</td><td>Venus Return (routine reset) + Christmas #2 pocket (trine Jupiter, supports Moon).</td></tr>
+            <tr data-d="2027-01-11"><td class="dt">2027-01-10–11</td><td>Hellenistic</td><td>Mars stations Rx in 4th; Venus meets natal Saturn (weighty boundary talk; redo home).</td></tr>
+            <tr data-d="2027-01-20"><td class="dt">2027-01-20</td><td>Modern</td><td><strong>Pluto trine Asc #3</strong> (+ sextile Saturn): deepen 1–2 experiments into lasting systems.</td></tr>
+            <tr data-d="2027-01-29"><td class="dt">2027-01-20–29</td><td>Hellenistic</td><td>Tiffany's #1 peak; Steven brief clarity Jan 24/28. <strong>Clean signing: Jan 25–Feb 9.</strong></td></tr>
+            <tr data-d="2027-02-06"><td class="dt">2027-02-06</td><td>Eclipse</td><td><strong>Annular Solar Eclipse (17°38′ Aqu, 2° from Moon):</strong> worldview reset launching Spring arc.</td></tr>
+            <tr data-d="2027-02-18"><td class="dt">2027-02-18</td><td>Firdaria</td><td><strong>Sun–Venus Firdaria begins</strong> (to Jul 24, 2028); quiet money/body lift Feb 14–22 (Merc Rx Feb 10–Mar 3).</td></tr>
+            <tr data-d="2027-03-02"><td class="dt">2027-03-02</td><td>Mod + Prog</td><td><strong>Jupiter opp Moon #2 + p.Moon trine Saturn</strong> (+ Mar Node): expand via mentors/travel.</td></tr>
+            <tr data-d="2027-03-19"><td class="dt">2027-03-19</td><td>Midpoint</td><td><strong>Saturn conj ASC/MC Midpoint (15°13′ Ari):</strong> serious career-to-identity grounding.</td></tr>
+            <tr data-d="2027-04-10"><td class="dt">2027-04-10–06-12</td><td>ZR L3</td><td>Spirit L3 Cancer (moderate peak) overlaps Fortune L3 Cancer through May 3.</td></tr>
+            <tr data-d="2027-04-17"><td class="dt">2027-04-17</td><td>Modern</td><td><strong>Neptune sextile Asc #1</strong> (+ trine Saturn): deliberately schedule creative/reflective work.</td></tr>
+            <tr data-d="2027-04-22"><td class="dt">2027-04-22–24</td><td>Mod + Prog</td><td><strong>Saturn sextile Moon + p.Moon tri Sun/Moon MP:</strong> best structural anchor of 2027.</td></tr>
+            <tr data-d="2027-05-13"><td class="dt">2027-05-13</td><td>Modern</td><td><strong>Uranus conj Asc #3 (final exact, power 180):</strong> step visibly into upgraded identity (clean Merc May 12–Jun 10).</td></tr>
+            <tr data-d="2027-05-24"><td class="dt">2027-05-24</td><td>Modern</td><td><strong>Jupiter opp Moon #3:</strong> close and integrate Spring worldview/network expansion.</td></tr>
+            <tr data-d="2027-06-01"><td class="dt">2027-06-01</td><td>Midpoint</td><td><strong>Uranus opp Sun/Moon Midpoint (6°02′ Gem) #1:</strong> partnership/life-integration shift.</td></tr>
+            <tr data-d="2027-06-12"><td class="dt">2027-06-12</td><td>Hellenistic</td><td>ZR Fortune shifts into 7th-house Sagittarius (to Jun 2028): boundaries stay central.</td></tr>
+            <tr data-d="2027-07-15"><td class="dt">2027-07</td><td>Modern</td><td>Mars conj 4th-house Virgo Sun: clear home, property, and foundation friction cleanly.</td></tr>
+            <tr data-d="2027-08-17"><td class="dt">2027-08-17</td><td>Eclipse</td><td><strong>Lunar Eclipse (24°04′ Aqu) conj natal MC (1.4°) &amp; Venus Antiscion (0.8°):</strong> career spotlight alert!</td></tr>
+            <tr data-d="2027-09-15"><td class="dt">2027-09-15</td><td>SR + Prof</td><td><strong>Age 41 Scorpio Profection (Venus + Spirit) + 2027 Vancouver SR</strong> (Virgo + Jup rising, Full Moon on natal Jup!).</td></tr>
+            <tr data-d="2027-10-07"><td class="dt">2027-09-16 / 10-07</td><td>Modern</td><td>Pluto trine Asc #4 + Neptune sextile Asc #2: final polish (clean signing Aug 28–Oct 7).</td></tr>
+            <tr class="hl" data-d="2027-10-10"><td class="dt">2027-10-10–30</td><td>ZR L2+L3</td><td><strong>MAJOR PEAK opens (L2 Libra + L3 Libra MAJOR PEAK):</strong> negotiate during Oct 8–28 Merc Rx, sign Oct 29–Nov 14.</td></tr>
+            <tr class="hl" data-d="2027-11-14"><td class="dt">2027-11-14 / 17</td><td>Modern</td><td><strong>Jupiter conj Sun #1 + final Pluto trine #5:</strong> launch, pitch, and stake lasting claims.</td></tr>
+            <tr class="hl" data-d="2028-01-05"><td class="dt">2028-01-05–03-13</td><td>ZR L3</td><td><strong>L3 Capricorn SUPER-APEX (1st from Fortune MAJOR PEAK)</strong> inside L2 Libra Major Peak!</td></tr>
+            <tr data-d="2028-01-26"><td class="dt">2028-01-26–28</td><td>Ecl + MP</td><td><strong>Solar Eclipse (6°11′ Aqu) sq Venus (0.6°)</strong> + <strong>Uranus on Sun/Moon MP #2</strong> (Merc Rx Jan 24–Feb 14).</td></tr>
+            <tr class="hl" data-d="2028-02-17"><td class="dt">2028-02-15–03-26</td><td>ALL CLOCKS</td><td><strong>SUPER-APEX CLEAN SIGNING CORRIDOR:</strong> Nep #3 Feb 17 · Uranus MP #3 Feb 28 · Jup conj Sun #2 Mar 13 (181)!</td></tr>
+            <tr data-d="2028-05-30"><td class="dt">2028-05-30</td><td>Progressions</td><td><strong>Progressed Moon opp natal Moon (19°35′ Leo):</strong> 27-year emotional culmination.</td></tr>
+            <tr data-d="2028-06-06"><td class="dt">2028-06-06</td><td>Hellenistic</td><td>ZR Major Peak &amp; Fortune Sagittarius close; Fortune enters Capricorn Major Peak (to 2030).</td></tr>
+            <tr data-d="2028-07-13"><td class="dt">2028-07-13</td><td>Modern</td><td><strong>Jupiter conj Sun #3</strong> as Uranus exits orb: final harvest &amp; new baseline (clean Merc Jun 14–Jul 11).</td></tr>
+            <tr data-d="2030-08-25"><td class="dt">2030-08-25</td><td>Hellenistic</td><td>Next dual-lot turning point (Loosing of the Bond, echoing 2013) inside Saturn–Mercury Bhukti.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1046,9 +1113,9 @@ footer{
             <tr><td class="dt">2013-04-26</td><td>Dual-lot ZR chapter flip → confirmed etched-in-mind turning point (Apr/May 2013)</td><td><span class="pill teal">Confirmed ✓</span></td></tr>
             <tr><td class="dt">2018-12–2020-03</td><td>ZR Spirit minor peak → confirmed 2019 financial audit (busiest work period to date)</td><td><span class="pill teal">Confirmed ✓</span></td></tr>
             <tr><td class="dt">2022-07–2024-07</td><td>ZR Spirit moderate peak → confirmed pivotal vocation &amp; direction shift</td><td><span class="pill teal">Confirmed ✓</span></td></tr>
-            <tr><td class="dt">2026-07 &amp; 10-23</td><td>Score now: Did late Oct feel like Uranus disruption (power 200) or Chani Venus cazimi?</td><td><span class="pill amber">Log Now</span></td></tr>
+            <tr><td class="dt">2026-05–10</td><td>Log now: Did May–Oct 2026 feel like a real multi-year chapter switch (Saturn Dasha May 8 + Aug 12/28 eclipses + Oct 23 Uranus)?</td><td><span class="pill amber">Log Now</span></td></tr>
             <tr><td class="dt">2027-03-01</td><td>Score 12 dated quarterly playbook predictions (≥6/12 = evidence for)</td><td><span class="pill indigo">Scheduled</span></td></tr>
-            <tr><td class="dt">2027-10–2028-06</td><td>Headline joint test: Hellenistic Major Peak + Age 41 Spirit + Jupiter conj Sun</td><td><span class="pill plum">Calendar Set</span></td></tr>
+            <tr><td class="dt">2027-10–2028-06</td><td>Headline 6-clock test: Major Peak + 2027 Virgo SR + Jupiter conj Sun + L3 Cap Super-Apex</td><td><span class="pill plum">Calendar Set</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1056,27 +1123,259 @@ footer{
   </section>
 
   <footer>
-    Synthesized 2026-11-24 from vault notes: <em>Steven - Timing Hub</em>, <em>Steven - Ascendant Years Forecast 2026-06 to 2028-07</em>, <em>Astrolog Research - Steven Long Transits 2025-01 to 2028-12</em>, <em>Hellenistic - Natal Reading Steven 2026-11-19</em>, <em>Hellenistic - Steven and Tiffany Timing Playbook &amp; Forecast (Nov 2026 – Feb 2027)</em>, and Chani Gemini Rising overlays. Exact Ascendant dates assume birth-certificate 22:29 (AA); Sun/Moon/Jupiter dates are birth-time independent.
+    Computed 2026-11-24 via <code>pyswisseph 2.10.03</code> cross-checked against <code>Astrolog 8.00</code> (Phanat Nikhom 101:11E 13:26N, 22:29 UTC+7, AA rating). Synthesizes <em>Steven - Timing Hub</em>, <em>Steven - Multi-Clock Deep Scan 2026-11 to 2028-07</em>, <em>Ascendant Years Forecast</em>, <em>Hellenistic Natal Reading &amp; Quarterly Playbook</em>, and Chani overlays.
   </footer>
 </main>
 
 <script>
 (function(){
-  // Dark mode toggle with localStorage persistence
+  // ---------- DATA FROM steven-multiclock-scan-2026-2028.json ----------
+  var CURVES = [
+    {ym:'2026-11',l:'Nov 26',career:59,home:46,partner:71,bandwidth:60,note:'Q1 #1 green light (to Dec 3); p.Sun exact on Spirit'},
+    {ym:'2026-12',l:'Dec 26',career:50,home:59,partner:78,bandwidth:63,note:'Mars 4th home projects; Venus Return Dec 13; Dec 25–27 recharge'},
+    {ym:'2027-01',l:'Jan 27',career:45,home:40,partner:58,bandwidth:45,note:'Saturn/Mars friction (~Jan 11); Pluto trine Jan 20; back Tiffany Jan 20–29'},
+    {ym:'2027-02',l:'Feb 27',career:51,home:40,partner:73,bandwidth:37,note:'Feb 6 Moon eclipse + Merc Rx; quiet money/body lift Feb 14–22; Sun–Venus Firdaria starts'},
+    {ym:'2027-03',l:'Mar 27',career:51,home:47,partner:73,bandwidth:58,note:'Jup opp Moon #2 + p.Moon tri Sat (Mar 2); Sat on ASC/MC MP (Mar 19)'},
+    {ym:'2027-04',l:'Apr 27',career:53,home:52,partner:79,bandwidth:64,note:'Best 2027 anchor week: Nep #1 Apr 17 + Sat sext Moon Apr 22 + L3 Cancer Peak'},
+    {ym:'2027-05',l:'May 27',career:58,home:62,partner:64,bandwidth:56,note:'Final exact Uranus conj ASC (May 13, 180) + Jup opp Moon #3 (May 24)'},
+    {ym:'2027-06',l:'Jun 27',career:51,home:58,partner:53,bandwidth:57,note:'Uranus on Sun/Moon MP #1 (Jun 1); Fortune shifts to 7th Sag (Jun 12)'},
+    {ym:'2027-07',l:'Jul 27',career:51,home:47,partner:63,bandwidth:67,note:'Mars conj 4th-house Sun: clear home/foundation clutter cleanly'},
+    {ym:'2027-08',l:'Aug 27',career:51,home:47,partner:71,bandwidth:63,note:'Aug 17 Lunar Eclipse on natal MC (1.4°) & Venus Antiscion (0.8°)'},
+    {ym:'2027-09',l:'Sep 27',career:60,home:48,partner:76,bandwidth:70,note:'Age 41 Scorpio/Spirit profection + 2027 Virgo SR (Sep 15); Pluto #4 (Sep 16)'},
+    {ym:'2027-10',l:'Oct 27',career:93,home:61,partner:79,bandwidth:65,note:'Oct 10 MAJOR PEAK opens (L2+L3 Libra); negotiate during Merc Rx, sign Oct 29+'},
+    {ym:'2027-11',l:'Nov 27',career:98,home:89,partner:85,bandwidth:73,note:'Launch window: Jup conj Sun #1 (Nov 14) + final Pluto trine #5 (Nov 17)'},
+    {ym:'2027-12',l:'Dec 27',career:98,home:73,partner:74,bandwidth:69,note:'Sustained Major Peak momentum; Saturn sextile Moon returns for stamina'},
+    {ym:'2028-01',l:'Jan 28',career:95,home:66,partner:64,bandwidth:65,note:'L3 Cap SUPER-APEX begins Jan 5; Venus eclipse Jan 26; Uranus MP #2 Jan 28'},
+    {ym:'2028-02',l:'Feb 28',career:98,home:70,partner:60,bandwidth:62,note:'Super-Apex opens Feb 15 (clean Merc): Nep #3 Feb 17 + Uranus MP #3 Feb 28'},
+    {ym:'2028-03',l:'Mar 28',career:98,home:82,partner:58,bandwidth:64,note:'THE APEX: Mar 13 Jup conj Sun #2 (181) + L3 Cap Peak climax (clean Merc to Mar 26)'},
+    {ym:'2028-04',l:'Apr 28',career:92,home:64,partner:55,bandwidth:62,note:'Major Peak harvest (L3 Aquarius); Nep conj Sun Antiscion Apr 27'},
+    {ym:'2028-05',l:'May 28',career:87,home:59,partner:59,bandwidth:64,note:'p.Moon opp natal Moon (May 30) — 27-yr emotional culmination'},
+    {ym:'2028-06',l:'Jun 28',career:63,home:66,partner:72,bandwidth:78,note:'Jun 6 Major Peak closes; Fortune enters Cap Major Peak; clean Merc Jun 14+'},
+    {ym:'2028-07',l:'Jul 28',career:70,home:81,partner:80,bandwidth:84,note:'Jul 13 Jup conj Sun #3 + Uranus exits orb: lock in upgraded baseline'}
+  ];
+
+  var MERC_CLEAN = [
+    ['2026-11-20','2026-12-04'],['2027-01-25','2027-02-09'],['2027-03-04','2027-04-13'],
+    ['2027-05-12','2027-06-10'],['2027-07-05','2027-07-27'],['2027-08-28','2027-10-07'],
+    ['2027-10-29','2027-11-14'],['2028-01-07','2028-01-23'],['2028-02-15','2028-03-26'],
+    ['2028-04-26','2028-05-20'],['2028-06-14','2028-07-11']
+  ];
+  var MERC_RX = [
+    ['2027-02-10','2027-03-03'],['2027-06-11','2027-07-04'],['2027-10-08','2027-10-28'],
+    ['2028-01-24','2028-02-14'],['2028-05-21','2028-06-13']
+  ];
+
+  var MILESTONES = [
+    ['2026-12-04','Venus leaves Libra / Merc glare','Sign formal paper before Dec 4'],
+    ['2026-12-13','Venus Return (6th house)','Reset daily craft & health routines'],
+    ['2026-12-25','Christmas #2 Pocket','Recharge & ripen 2027 vision'],
+    ['2027-01-11','Venus on natal Saturn','Weighty commitment/boundary check'],
+    ['2027-01-20','Pluto trine Asc #3 (exact)','Deepen 1–2 experiments into durable systems'],
+    ['2027-01-25','Clean Signing Window Opens','Best paper window to Feb 9 + Tiffany peak'],
+    ['2027-02-06','Solar Eclipse on Moon','Worldview reset launching Spring Moon arc'],
+    ['2027-02-18','Sun–Venus Firdaria Starts','17-month benefic sub-period opens'],
+    ['2027-03-02','Jupiter opp Moon #2 + p.Moon','Expand via mentors, travel & outside feedback'],
+    ['2027-03-19','Saturn conj ASC/MC Midpoint','Serious career-to-identity grounding'],
+    ['2027-04-17','Neptune sextile Asc #1','Schedule creative/intuitive reflection'],
+    ['2027-04-22','Saturn sextile Moon Anchor','Lock in 1–2 flagship commitments for 2027'],
+    ['2027-05-13','Uranus conj Asc #3 (180)','Graduate from prototype to visible shift'],
+    ['2027-06-01','Uranus on Sun/Moon MP #1','Partnership/life-integration milestone'],
+    ['2027-06-12','ZR Fortune → 7th Sagittarius','Keep partnership boundaries crisp'],
+    ['2027-08-17','Lunar Eclipse on MC & Ven Ant.','Career visibility alert before Major Peak'],
+    ['2027-09-15','Age 41 Birthday + 2027 SR','Scorpio/Spirit profection + Virgo/Jup SR'],
+    ['2027-10-10','ZR MAJOR PEAK OPENS','Libra L2 + L3 Major Peak (to Jun 6, 2028)'],
+    ['2027-11-14','Jupiter conj Sun #1','12-year Sun peak + Pluto #5 Nov 17'],
+    ['2028-01-05','L3 Cap SUPER-APEX Opens','1st-from-Fortune peak inside Major Peak'],
+    ['2028-01-26','Solar Eclipse sq Venus','High-voltage craft/values activation'],
+    ['2028-02-15','SUPER-APEX Signing Opens','Clean Mercury through Mar 26'],
+    ['2028-02-28','Uranus on Sun/Moon MP #3','Final outer-planet integration hit'],
+    ['2028-03-13','JUPITER CONJ SUN #2 (181)','THE APEX of 2026–2028 + L3 Cap climax'],
+    ['2028-05-30','Progressed Moon opp Moon','27-year emotional culmination'],
+    ['2028-06-06','ZR Major Peak Closes','Consolidate reputation & gains'],
+    ['2028-07-13','Jupiter conj Sun #3','Final harvest as Uranus exits orb']
+  ];
+
+  var PHASES = [
+    {id:'p0',start:'2026-11-01',end:'2026-12-31',name:'Now – Dec 2026: Quick Wins & Audit',sub:'Act I · Workshop & Retooling',focus:'<b>Right now:</b> Ship one creative/career piece and sign formal paper <b>before Dec 4</b>, audit what sparked in Jul–Nov 2026, then settle into December home projects and holiday sanctuary (Dec 25–27).'},
+    {id:'p1',start:'2027-01-01',end:'2027-02-28',name:'Phase 1: Deepen & Eclipse Reset',sub:'Act I · Pluto #3 + Feb 6 Moon Eclipse',focus:'<b>Focus:</b> Navigate Jan 10–16 patiently (~Jan 11 boundary talk), lock 1–2 durable systems on <b>Jan 20</b>, back Tiffany Jan 20–29, sign <b>Jan 25–Feb 9</b>, and observe the Feb 6 Moon eclipse without knee-jerk moves.'},
+    {id:'p2',start:'2027-03-01',end:'2027-06-30',name:'Phase 2: Spring Convergence',sub:'Act I · Busiest 2027 Stretch',focus:'<b>Focus:</b> Expand through mentors/travel in March, lock 1–2 flagship commitments during <b>Apr 17–24</b> (best 2027 anchor), and embody your upgraded direction cleanly on <b>May 13 – Jun 1</b>.'},
+    {id:'p3',start:'2027-07-01',end:'2027-10-09',name:'Phase 3: Base-Clearing & Rehearsal',sub:'Act I → Act II Runway',focus:'<b>Focus:</b> Clear domestic clutter in July, pay close attention to the <b>Aug 17 MC eclipse</b>, and pick your ONE flagship work by your <b>Sep 15 Age-41 birthday</b> to unveil when the Major Peak opens Oct 10.'},
+    {id:'p4',start:'2027-10-10',end:'2028-07-31',name:'Phase 4: Major Peak & Super-Apex',sub:'Act II · Headline 6-Clock Payoff',focus:'<b>Focus:</b> Step out from behind the curtain. Stake claims <b>Oct 29–Nov 17, 2027</b>, aim your single boldest career or home/property move at the <b>Feb 15–Mar 26, 2028 Super-Apex</b>, and lock in gains by Jul 13.'}
+  ];
+
+  // ---------- LIVE DATE-AWARE ENGINE ----------
+  function isoLocal(d){
+    var y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+    return y + '-' + m + '-' + day;
+  }
+  function parseIso(s){ var p = s.split('-'); return new Date(Number(p[0]), Number(p[1])-1, Number(p[2])); }
+  function daysBetween(a,b){ return Math.round((b - a) / 86400000); }
+
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var todayIso = isoLocal(today);
+  var fmtPretty = today.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric'});
+  document.getElementById('liveToday').textContent = 'Live for ' + fmtPretty;
+
+  // Active phase
+  var activePhase = PHASES[0];
+  for (var i=0; i<PHASES.length; i++){
+    if (todayIso >= PHASES[i].start && todayIso <= PHASES[i].end) { activePhase = PHASES[i]; break; }
+    if (todayIso > PHASES[PHASES.length-1].end) activePhase = PHASES[PHASES.length-1];
+  }
+  document.getElementById('livePhaseLabel').textContent = 'Live Cockpit · ' + activePhase.sub;
+  document.getElementById('valPhase').textContent = activePhase.name;
+  document.getElementById('subPhase').textContent = activePhase.start + ' → ' + activePhase.end;
+  document.getElementById('liveFocus').innerHTML = activePhase.focus;
+  var pEl = document.getElementById(activePhase.id);
+  if (pEl) pEl.classList.add('is-now');
+
+  // Next inflection countdown
+  var nextMs = null;
+  for (var j=0; j<MILESTONES.length; j++){
+    if (MILESTONES[j][0] >= todayIso) { nextMs = MILESTONES[j]; break; }
+  }
+  if (nextMs) {
+    var diff = daysBetween(today, parseIso(nextMs[0]));
+    var when = diff === 0 ? 'Today' : (diff === 1 ? 'Tomorrow' : 'In ' + diff + ' days (' + nextMs[0].slice(5) + ')');
+    document.getElementById('valNext').textContent = nextMs[1];
+    document.getElementById('subNext').textContent = when + ' · ' + nextMs[2];
+  } else {
+    document.getElementById('valNext').textContent = 'Arc Complete';
+    document.getElementById('subNext').textContent = 'Next milestone: Aug 25, 2030 dual-lot pivot';
+  }
+
+  // Mercury signing status
+  var mercBox = document.getElementById('statMerc');
+  var inClean = MERC_CLEAN.find(function(r){ return todayIso >= r[0] && todayIso <= r[1]; });
+  var inRx = MERC_RX.find(function(r){ return todayIso >= r[0] && todayIso <= r[1]; });
+  var nextClean = MERC_CLEAN.find(function(r){ return r[0] > todayIso; });
+  if (inClean) {
+    mercBox.classList.add('ok');
+    document.getElementById('valMerc').textContent = 'Clean for Signings ✓';
+    document.getElementById('subMerc').textContent = 'Direct & clear through ' + inClean[1];
+  } else if (inRx) {
+    mercBox.classList.add('bad');
+    document.getElementById('valMerc').textContent = 'Mercury Retrograde';
+    document.getElementById('subMerc').textContent = 'Draft/revise to ' + inRx[1] + (nextClean ? ' · Next clean: ' + nextClean[0] : '');
+  } else {
+    mercBox.classList.add('warn');
+    document.getElementById('valMerc').textContent = 'Mercury in Sun\'s Glare';
+    document.getElementById('subMerc').textContent = nextClean ? 'Next clean signing: ' + nextClean[0] + ' → ' + nextClean[1] : 'Check ephemeris';
+  }
+
+  // Dim past ledger rows
+  document.querySelectorAll('#ledgerTable tbody tr[data-d]').forEach(function(tr){
+    if (tr.getAttribute('data-d') < todayIso) tr.classList.add('past');
+  });
+
+  // ---------- INTERACTIVE 4-DOMAIN CURVES SVG ----------
+  var svg = document.getElementById('curveSvg');
+  var SERIES = [
+    {key:'career',   label:'Career',    color:'var(--plum)'},
+    {key:'home',     label:'Home',      color:'var(--teal)'},
+    {key:'partner',  label:'Partner',   color:'var(--indigo)'},
+    {key:'bandwidth',label:'Bandwidth', color:'var(--amber)'}
+  ];
+  var visible = {career:true, home:true, partner:true, bandwidth:true};
+  var activeIdx = 16; // default Mar 2028 Apex, or today's month if in range
+  var curYm = todayIso.slice(0,7);
+  for (var ci=0; ci<CURVES.length; ci++){ if (CURVES[ci].ym === curYm) { activeIdx = ci; break; } }
+
+  function renderChart(){
+    var W = 720, H = 250, padL = 34, padR = 16, padT = 18, padB = 34;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var n = CURVES.length;
+    function xAt(i){ return padL + (i / (n - 1)) * plotW; }
+    function yAt(v){ return padT + (1 - (v - 20) / 85) * plotH; }
+
+    var html = [];
+    // Major Peak shaded region (Oct 2027 idx 11 to Jun 2028 idx 19)
+    var xPeak0 = xAt(11), xPeak1 = xAt(19);
+    html.push('<rect x="'+xPeak0.toFixed(1)+'" y="'+padT+'" width="'+(xPeak1-xPeak0).toFixed(1)+'" height="'+plotH+'" fill="var(--plum-bg)" opacity="0.85" rx="4"/>');
+    html.push('<text x="'+((xPeak0+xPeak1)/2).toFixed(1)+'" y="'+(padT+12)+'" text-anchor="middle" font-family="var(--sans)" font-size="10" font-weight="700" fill="var(--plum)">MAJOR PEAK (OCT 27 – JUN 28)</text>');
+
+    // Horizontal grid lines
+    [30, 50, 70, 90].forEach(function(g){
+      var y = yAt(g);
+      html.push('<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="var(--rule-soft)" stroke-width="1"/>');
+      html.push('<text x="'+(padL-6)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--ink-faint)">'+g+'</text>');
+    });
+
+    // Today vertical cursor
+    var startD = parseIso('2026-11-15'), endD = parseIso('2028-07-15');
+    if (today >= startD && today <= endD) {
+      var frac = (today - startD) / (endD - startD);
+      var xNow = padL + frac * plotW;
+      html.push('<line x1="'+xNow.toFixed(1)+'" y1="'+padT+'" x2="'+xNow.toFixed(1)+'" y2="'+(padT+plotH)+'" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="4 3"/>');
+      html.push('<text x="'+(xNow+4).toFixed(1)+'" y="'+(padT+plotH-5)+'" font-family="var(--sans)" font-size="9.5" font-weight="700" fill="var(--teal)">TODAY</text>');
+    }
+
+    // Selected month highlight line
+    var xSel = xAt(activeIdx);
+    html.push('<line x1="'+xSel.toFixed(1)+'" y1="'+padT+'" x2="'+xSel.toFixed(1)+'" y2="'+(padT+plotH)+'" stroke="var(--ink-faint)" stroke-width="1" opacity="0.45"/>');
+
+    // Polylines
+    SERIES.forEach(function(s){
+      if (!visible[s.key]) return;
+      var pts = CURVES.map(function(c, idx){ return xAt(idx).toFixed(1)+','+yAt(c[s.key]).toFixed(1); }).join(' ');
+      html.push('<polyline fill="none" stroke="'+s.color+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="'+pts+'"/>');
+      var vSel = CURVES[activeIdx][s.key];
+      html.push('<circle cx="'+xSel.toFixed(1)+'" cy="'+yAt(vSel).toFixed(1)+'" r="4.5" fill="'+s.color+'" stroke="var(--surface)" stroke-width="2"/>');
+    });
+
+    // X-axis labels + invisible tap hit columns
+    var colW = plotW / (n - 1);
+    CURVES.forEach(function(c, idx){
+      var x = xAt(idx);
+      if (idx % 2 === 0 || idx === n - 1) {
+        html.push('<text x="'+x.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-family="var(--sans)" font-size="9.5" font-weight="'+(idx===activeIdx?'700':'500')+'" fill="'+(idx===activeIdx?'var(--ink)':'var(--ink-faint)')+'">'+c.l+'</text>');
+      }
+      html.push('<rect data-i="'+idx+'" x="'+(x-colW/2).toFixed(1)+'" y="'+padT+'" width="'+colW.toFixed(1)+'" height="'+(plotH+24)+'" fill="transparent" style="cursor:pointer"/>');
+    });
+
+    svg.innerHTML = html.join('');
+    updateReadout();
+  }
+
+  function updateReadout(){
+    var c = CURVES[activeIdx];
+    document.getElementById('mrTitle').textContent = c.l + ' · ' + c.note;
+    document.getElementById('mrScores').innerHTML = SERIES.map(function(s){
+      return '<span class="mr-chip" style="border-left:3px solid '+s.color+'">'+s.label+': <b>'+c[s.key]+'</b></span>';
+    }).join('');
+  }
+
+  svg.addEventListener('click', function(e){
+    var r = e.target.closest('rect[data-i]');
+    if (!r) return;
+    activeIdx = Number(r.getAttribute('data-i'));
+    renderChart();
+  });
+
+  document.getElementById('curveLegend').addEventListener('click', function(e){
+    var b = e.target.closest('.leg-btn');
+    if (!b) return;
+    var k = b.getAttribute('data-key');
+    visible[k] = !visible[k];
+    b.classList.toggle('off', !visible[k]);
+    renderChart();
+  });
+
+  renderChart();
+
+  // ---------- DARK MODE TOGGLE ----------
   var btn = document.getElementById('themeBtn');
   var saved = null;
   try { saved = localStorage.getItem('steven-timing-theme'); } catch(e){}
-  if (saved === 'dark') {
-    document.body.classList.add('dark');
-    btn.textContent = 'Light';
-  }
+  if (saved === 'dark') { document.body.classList.add('dark'); btn.textContent = 'Light'; }
   btn.addEventListener('click', function(){
     var isDark = document.body.classList.toggle('dark');
     btn.textContent = isDark ? 'Light' : 'Dark';
     try { localStorage.setItem('steven-timing-theme', isDark ? 'dark' : 'light'); } catch(e){}
   });
 
-  // Life-area filter buttons
+  // ---------- LIFE-AREA FILTER ----------
   var filters = document.getElementById('areaFilters');
   var cards = document.querySelectorAll('#areaGrid .area-card');
   filters.addEventListener('click', function(e){
@@ -1085,12 +1384,10 @@ footer{
     filters.querySelectorAll('.fbtn').forEach(function(x){ x.classList.remove('on'); });
     b.classList.add('on');
     var cat = b.getAttribute('data-f');
-    cards.forEach(function(c){
-      c.classList.toggle('hide', cat !== 'all' && c.getAttribute('data-cat') !== cat);
-    });
+    cards.forEach(function(c){ c.classList.toggle('hide', cat !== 'all' && c.getAttribute('data-cat') !== cat); });
   });
 
-  // Active section highlight in sticky nav
+  // ---------- STICKY NAV ACTIVE SECTION ----------
   var links = document.querySelectorAll('.subnav a[href^="#"]');
   var secs = Array.from(links).map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   if ('IntersectionObserver' in window) {
