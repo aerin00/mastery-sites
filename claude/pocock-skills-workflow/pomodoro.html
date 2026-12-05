@@ -698,7 +698,7 @@ versioned <code>localStorage</code> key, <code>pomo.v1</code>.</pre>
       tEl.textContent = `${mm}:${ss}`;
 
       const labelMap = { focus: 'FOCUS', short: 'SHORT BREAK', long: 'LONG BREAK' };
-      const st = pomo.status === 'completed' ? 'COMPLETED · CLICK START' : `${labelMap[pomo.phase]} · ${pomo.cycle} OF 4`;
+      const st = pomo.status === 'completed' ? 'COMPLETED · CLICK NEXT' : `${labelMap[pomo.phase]} · ${pomo.cycle} OF 4`;
       sEl.textContent = st;
 
       const circ = 226.2;
@@ -713,9 +713,10 @@ versioned <code>localStorage</code> key, <code>pomo.v1</code>.</pre>
       if (pomo.status !== 'running') return;
       const left = Math.max(0, pomo.endsAt - Date.now());
       if (left <= 0) {
+        const overdueMs = Date.now() - pomo.endsAt;
         pomo.remainingMs = 0;
         pomo.status = 'completed';
-        playChime();
+        if (overdueMs <= 60_000) playChime();
         updatePomoDOM();
         return;
       }

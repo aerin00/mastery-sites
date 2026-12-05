@@ -3,7 +3,9 @@
 
   const root = document.documentElement;
   const themeKey = 'pocock-atlas-theme';
-  const factsURL = new URL('facts.json', document.currentScript.src);
+  const scriptBase = document.currentScript?.src || location.href;
+  const factsURL = new URL('facts.json', scriptBase);
+  const lookupURL = new URL('lookup.js', scriptBase);
   let saved;
   try { saved = localStorage.getItem(themeKey); } catch { /* Private browsing. */ }
   root.dataset.theme = saved === 'obsidian' ? saved : 'paper';
@@ -150,7 +152,35 @@
     return el;
   }
 
-  window.Kit = {state, facts, copy, ladder};
+  let lookupPromise;
+  function loadLookupData() {
+    if (window.KitLookupData) return Promise.resolve(window.KitLookupData);
+    if (!lookupPromise) {
+      lookupPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = lookupURL.href;
+        script.onload = () => window.KitLookupData ? resolve(window.KitLookupData) : reject(new Error('Lookup data unavailable'));
+        script.onerror = () => { lookupPromise = null; reject(new Error('Could not load lookup catalog')); };
+        document.head.append(script);
+      });
+    }
+    return lookupPromise;
+  }
+
+  let lookupController = null;
+  const lookup = {
+    open(slug = 'search', invokerEl = null, isTouch = false) {
+      if (lookupController) lookupController.open(slug, invokerEl, isTouch);
+      else state.set({ lookup: slug || 'search' });
+    },
+    close() {
+      if (lookupController) lookupController.close();
+      else state.set({ lookup: null });
+    },
+    data: loadLookupData
+  };
+
+  window.Kit = {state, facts, copy, ladder, lookup};
   document.addEventListener('DOMContentLoaded', () => {
     const themeSelector = '[data-test="theme"]';
     function labelTheme(el) {
@@ -214,6 +244,8 @@
       else tip.textContent = el.dataset.tip || '';
       if (el.dataset.fig === 'illustrative' && !tip.textContent.includes(exampleTip)) tip.append(' ' + exampleTip);
       if (!tip.textContent.trim()) return;
+      const tipHost = el.closest?.('dialog[open]') || document.body;
+      if (tip.parentElement !== tipHost) tipHost.append(tip);
       owner = el;
       const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
       el.setAttribute('aria-describedby', [...new Set([...ids, tip.id])].join(' '));
@@ -253,7 +285,7 @@
         try { localStorage.setItem(themeKey, root.dataset.theme); } catch { /* Theme still applies. */ }
         document.querySelectorAll(themeSelector).forEach(labelTheme);
       }
-      if (target(e)) show(target(e));
+      if (target(e) && !e.target.closest?.('.kit-term[data-lookup-slug]')) show(target(e));
     });
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
@@ -324,25 +356,25 @@
       if (el.matches(features)) enhance(el);
       el.querySelectorAll(features).forEach(node => enhance(node));
     }
-    // Plain-word definitions for terms the pages cannot avoid. One visible use of each term carries a tooltip.
+    // Plain-word definitions for terms the pages cannot avoid. One visible use of each term carries a tooltip and opens Look up.
     const TERMS = [
-      ['worktree', /\bworktrees?\b/i, 'Worktree: a second copy of the project folder on its own branch, so agents working side by side do not overwrite each other\'s files. Clashes can still appear when the branches are merged.'],
-      ['subagent', /\bsubagents?\b/i, 'Subagent: a helper agent that starts with an empty chat, does one job and reports back.'],
-      ['seam', /\bseams?\b/i, 'Seam: the public boundary where a test can drive a piece of code without reaching inside it.'],
-      ['monorepo', /\bmonorepos?\b/i, 'Monorepo: one repository that holds several packages or apps.'],
-      ['adr', /\bADRs?\b/, 'ADR (architecture decision record): a short note on one hard-to-undo decision and why it was made.'],
-      ['two-way door', /\btwo-way door\b/i, 'Two-way door: a change that is cheap to reverse. A one-way door is not.'],
-      ['blast radius', /\bblast radius\b/i, 'Blast radius: what could break if the change is wrong.']
+      ['worktree', /\bworktrees?\b/i, 'Worktree: a second copy of the project folder on its own branch, so agents working side by side do not overwrite each other\'s files. Clashes can still appear when the branches are merged.', 'git-worktree'],
+      ['subagent', /\bsubagents?\b/i, 'Subagent: a helper agent that starts with an empty chat, does one job and reports back.', 'subagent'],
+      ['seam', /\bseams?\b/i, 'Seam: the public boundary where a test can drive a piece of code without reaching inside it.', 'seam'],
+      ['monorepo', /\bmonorepos?\b/i, 'Monorepo: one repository that holds several packages or apps.', 'monorepo'],
+      ['adr', /\bADRs?\b/, 'ADR (architecture decision record): a short note on one hard-to-undo decision and why it was made.', 'adr'],
+      ['two-way door', /\btwo-way door\b/i, 'Two-way door: a change that is cheap to reverse. A one-way door is not.', 'two-way-door'],
+      ['blast radius', /\bblast radius\b/i, 'Blast radius: what could break if the change is wrong.', 'blast-radius']
     ];
-    const termSkip = 'script,style,svg,pre,code,button,a,summary,select,textarea,input,h1,nav,header,[data-tip],[data-tip-html],[data-copy],[data-test="prompt"],.kit-tooltip';
+    const termSkip = 'script,style,svg,pre,code,button,a,summary,select,textarea,input,h1,nav,header,[data-tip],[data-tip-html],[data-copy],[data-test="prompt"],.kit-tooltip,.kit-lookup-dialog';
     const shown = el => {
       for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) if (!d.open) return false;
       return el.checkVisibility ? el.checkVisibility({visibilityProperty: true}) : el.getClientRects().length > 0;
     };
     let termTimer;
     function defineTerms() {
-      const scopes = [document.querySelector('main') || document.body, ...document.querySelectorAll('dialog[open]')];
-      for (const scope of scopes) for (const [key, pattern, definition] of TERMS) {
+      const scopes = [document.querySelector('main') || document.body, ...document.querySelectorAll('dialog[open]:not(.kit-lookup-dialog)')];
+      for (const scope of scopes) for (const [key, pattern, definition, slug] of TERMS) {
         if ([...scope.querySelectorAll('.kit-term[data-term="' + key + '"]')].some(shown)) continue;
         const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {acceptNode: node =>
           pattern.test(node.data) && node.parentElement && !node.parentElement.closest(termSkip) && shown(node.parentElement)
@@ -352,14 +384,425 @@
         const match = node.data.match(pattern);
         const word = node.splitText(match.index);
         word.splitText(match[0].length);
-        const span = document.createElement('span');
-        span.className = 'kit-term';
-        span.dataset.term = key;
-        span.dataset.tip = definition;
-        word.replaceWith(span);
-        span.append(word);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'kit-term';
+        btn.dataset.term = key;
+        btn.dataset.lookupSlug = slug;
+        btn.dataset.tip = definition;
+        word.replaceWith(btn);
+        btn.append(word);
       }
     }
+
+    // Cross-page "Look up" desk drawer
+    function initLookup() {
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const tools = document.querySelector('[data-kit="page-tools"]');
+      let triggerBtn = null;
+      if (tools && !tools.querySelector('[data-kit="lookup-open"]')) {
+        triggerBtn = document.createElement('button');
+        triggerBtn.type = 'button';
+        triggerBtn.className = 'kit-btn kit-lookup-trigger';
+        triggerBtn.dataset.kit = 'lookup-open';
+        triggerBtn.dataset.test = 'lookup';
+        triggerBtn.setAttribute('aria-haspopup', 'dialog');
+        triggerBtn.setAttribute('aria-label', 'Look up a term or symptom (?)');
+        triggerBtn.title = 'Look up a term or symptom (?)';
+        triggerBtn.innerHTML = '<span class="kit-lookup-short" aria-hidden="true">?</span><span class="kit-lookup-label">Look up</span>';
+        const themeBtn = tools.querySelector('[data-test="theme"]');
+        if (themeBtn) themeBtn.before(triggerBtn);
+        else tools.append(triggerBtn);
+      } else {
+        triggerBtn = document.querySelector('[data-kit="lookup-open"]');
+      }
+
+      const dialog = document.createElement('dialog');
+      dialog.className = 'kit-lookup-dialog';
+      dialog.dataset.kit = 'lookup-dialog';
+      dialog.dataset.test = 'lookup-dialog';
+      dialog.setAttribute('aria-labelledby', 'kit-lookup-heading');
+      dialog.innerHTML = `<div class="kit-lookup-shell">
+        <div class="kit-lookup-head">
+          <button type="button" class="kit-btn" id="kit-lookup-back" hidden>← Back</button>
+          <h2 id="kit-lookup-heading" tabindex="-1">Look up</h2>
+          <button type="button" class="kit-btn" id="kit-lookup-close">Close</button>
+        </div>
+        <div class="kit-lookup-body" id="kit-lookup-body"></div>
+      </div>`;
+      document.body.append(dialog);
+
+      const backBtn = dialog.querySelector('#kit-lookup-back');
+      const heading = dialog.querySelector('#kit-lookup-heading');
+      const closeBtn = dialog.querySelector('#kit-lookup-close');
+      const body = dialog.querySelector('#kit-lookup-body');
+
+      let trail = [];
+      let queryText = '';
+      let activeChapter = null;
+      let showAllHits = false;
+      let invoker = null;
+      let launchTouch = false;
+      let lastMode = '';
+
+      function recordInvoker(el) {
+        if (!el || dialog.contains(el)) return;
+        const termKey = el.dataset?.term || null;
+        const inDialog = !!el.closest?.('dialog[open]:not(.kit-lookup-dialog)');
+        invoker = { el, termKey, inDialog };
+      }
+
+      function restoreFocus() {
+        const target = invoker;
+        invoker = null;
+        if (target?.el?.isConnected && shown(target.el)) {
+          target.el.focus({ preventScroll: true });
+          return;
+        }
+        if (target?.termKey) {
+          defineTerms();
+          const scope = target.inDialog
+            ? document.querySelector('dialog[open]:not(.kit-lookup-dialog)')
+            : document.querySelector('main') || document.body;
+          const replacement = scope && [...scope.querySelectorAll('.kit-term[data-term="' + target.termKey + '"]')].find(shown);
+          if (replacement) {
+            replacement.focus({ preventScroll: true });
+            return;
+          }
+        }
+        triggerBtn?.focus({ preventScroll: true });
+      }
+
+      function currentPageFile() {
+        const name = location.pathname.split('/').pop();
+        return name && name.includes('.') ? name : 'index.html';
+      }
+
+      function navigateRoute(href) {
+        const url = new URL(href, location.href);
+        const destFile = url.pathname.split('/').pop() || 'index.html';
+        if (destFile === currentPageFile()) {
+          const params = new URLSearchParams(url.hash.slice(1));
+          const patch = { lookup: null };
+          for (const [k, v] of params.entries()) patch[k] = v;
+          if (dialog.open) dialog.close();
+          state.set(patch);
+          return true;
+        }
+        return false;
+      }
+
+      function renderSearchResults(data, container) {
+        const q = queryText.trim();
+        if (!q) {
+          const chapButtons = data.CHAPTERS.map(c =>
+            `<button type="button" class="kit-lookup-chapter-btn" data-lookup-chapter="${esc(c.id)}"><small>${esc(c.number)}</small><strong>${esc(c.title)}</strong></button>`
+          ).join('');
+          const chapterSection = activeChapter
+            ? (() => {
+                const ch = data.CHAPTERS.find(c => c.id === activeChapter);
+                const list = data.search('', activeChapter);
+                return `<div class="kit-lookup-section">
+                  <div class="kit-lookup-section-head">
+                    <p class="kit-lookup-kicker">${esc(ch.number + ' · ' + ch.title)}</p>
+                    <button type="button" class="kit-btn" data-lookup-chapter="">All chapters</button>
+                  </div>
+                  <p>${esc(ch.summary)}</p>
+                  <div class="kit-lookup-results" data-group="chapter-entries">${list.map(entry =>
+                    `<button type="button" class="kit-lookup-hit" data-lookup-open="${esc(entry.slug)}">
+                      <span class="kit-lookup-hit-top"><strong>${esc(entry.term)}</strong><span class="kit-lookup-badge">${esc(entry.source)}</span></span>
+                      <span>${esc(entry.shortMeaning)}</span>
+                    </button>`
+                  ).join('')}</div>
+                </div>`;
+              })()
+            : `<details class="kit-toggle kit-lookup-chapters" data-lookup-browse>
+                <summary>Browse by chapter (${data.ENTRIES.length} entries)</summary>
+                <div class="kit-lookup-chapters-grid" data-group="lookup-chapters">${chapButtons}</div>
+              </details>`;
+
+          container.innerHTML = `<p class="kit-lookup-kicker">Start from a symptom</p>
+            <div class="kit-lookup-suggestions" data-group="lookup-suggestions">${data.SUGGESTIONS.map(s =>
+              `<button type="button" class="kit-lookup-chip" data-lookup-open="${esc(s.slug)}">${esc(s.label)}</button>`
+            ).join('')}</div>
+            ${chapterSection}`;
+          return;
+        }
+
+        const hits = data.search(q);
+        if (!hits.length) {
+          container.innerHTML = `<p class="kit-lookup-empty">No match for “${esc(q)}”. Try a shorter symptom word like <code>forgets</code>, <code>zero tests</code>, or <code>sandbox</code>.</p>`;
+          return;
+        }
+        const visible = showAllHits ? hits : hits.slice(0, 4);
+        const moreBtn = !showAllHits && hits.length > 4
+          ? `<button type="button" class="kit-btn" data-lookup-more>Show all ${hits.length} matches</button>`
+          : '';
+        container.innerHTML = `<p class="kit-lookup-kicker">${hits.length} ${hits.length === 1 ? 'match' : 'matches'}</p>
+          <div class="kit-lookup-results" data-group="lookup-results">${visible.map(entry =>
+            `<button type="button" class="kit-lookup-hit" data-lookup-open="${esc(entry.slug)}">
+              <span class="kit-lookup-hit-top"><strong>${esc(entry.term)}</strong><span class="kit-lookup-badge">${esc(entry.source)}</span></span>
+              <span>${esc(entry.shortMeaning)}</span>
+            </button>`
+          ).join('')}</div>${moreBtn}`;
+      }
+
+      function renderSearchView(data, unknownSlug) {
+        heading.textContent = 'Look up';
+        backBtn.hidden = true;
+        const notice = unknownSlug
+          ? `<p class="kit-lookup-notice">No entry matched “${esc(unknownSlug)}”. Search or pick a symptom below.</p>`
+          : '';
+        if (lastMode !== 'search' || unknownSlug) {
+          body.innerHTML = `${notice}
+            <div class="kit-lookup-search">
+              <label for="kit-lookup-input">Term or symptom</label>
+              <input id="kit-lookup-input" data-test="lookup-search" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. forgets, zero tests, sandbox…" value="${esc(queryText)}">
+            </div>
+            <div id="kit-lookup-results-region"></div>`;
+          const input = body.querySelector('#kit-lookup-input');
+          input.addEventListener('input', () => {
+            queryText = input.value;
+            showAllHits = false;
+            renderSearchResults(data, body.querySelector('#kit-lookup-results-region'));
+          });
+          lastMode = 'search';
+        }
+        renderSearchResults(data, body.querySelector('#kit-lookup-results-region'));
+      }
+
+      function renderEntryView(data, entry) {
+        const chapter = data.CHAPTERS.find(c => c.id === entry.chapterId);
+        heading.textContent = entry.term;
+        backBtn.hidden = false;
+        backBtn.textContent = trail.length ? '← Back' : '← Search';
+        lastMode = 'entry:' + entry.slug;
+
+        const proseHtml = data.parseProse(entry.body, entry.slug).map(seg =>
+          seg.kind === 'link'
+            ? `<button type="button" class="kit-lookup-crosslink" data-lookup-cross="${esc(seg.slug)}">${esc(seg.label)}</button>`
+            : esc(seg.text).replace(/`([^`]+)`/g, '<code>$1</code>')
+        ).join('');
+
+        const pairHtml = entry.promptPair ? (() => {
+          const isCard = entry.promptPair.origin === 'card';
+          const badge = isCard
+            ? `<span class="kit-lookup-badge">${esc(entry.promptPair.source)}</span>`
+            : `<span class="kit-lookup-badge" data-tone="illustrative" data-fig="illustrative">Illustrative · ${esc(entry.promptPair.source)}</span>`;
+          return `<section class="kit-lookup-section">
+            <div class="kit-lookup-section-head"><p class="kit-lookup-kicker">Instead of / Say this</p>${badge}</div>
+            <div class="kit-lookup-pair">
+              <div class="kit-lookup-pair-box" data-side="bad"><small>Instead of</small><p>“${esc(entry.promptPair.bad)}”</p></div>
+              <div class="kit-lookup-pair-box" data-side="good"><small>Say this</small><p>“${esc(entry.promptPair.good)}”</p></div>
+            </div>
+          </section>`;
+        })() : '';
+
+        const action = entry.primaryAction;
+        const actionHtml = action.kind === 'copy'
+          ? `<section class="kit-lookup-section">
+              <div class="kit-lookup-section-head">
+                <p class="kit-lookup-kicker">Next step</p>
+                <span class="kit-lookup-badge"${action.textOrigin === 'illustrative' ? ' data-tone="illustrative" data-fig="illustrative"' : ''}>${action.textOrigin === 'card' ? 'From card' : 'Illustrative prompt'}</span>
+              </div>
+              <div class="kit-lookup-action-row">
+                <button type="button" class="kit-btn kit-btn-primary" data-lookup-copy>${esc(action.label)}</button>
+                <p class="kit-lookup-copy-preview">${esc(action.text)}</p>
+              </div>
+            </section>`
+          : `<section class="kit-lookup-section">
+              <div class="kit-lookup-section-head">
+                <p class="kit-lookup-kicker">Next step</p>
+                <span class="kit-lookup-badge" data-tone="matt">Matt v1.3.2</span>
+              </div>
+              <div class="kit-lookup-action-row">
+                <a class="kit-btn kit-btn-primary" data-lookup-route href="${esc(action.href)}">${esc(action.label)}</a>
+              </div>
+            </section>`;
+
+        const showSecondaryLink = entry.mattLink && (action.kind !== 'route' || entry.mattLink.href !== action.href);
+        const mattHtml = showSecondaryLink
+          ? `<section class="kit-lookup-section">
+              <div class="kit-lookup-section-head">
+                <p class="kit-lookup-kicker">Where in the workflow</p>
+                ${entry.mattLink.label.startsWith('Matt') ? '<span class="kit-lookup-badge" data-tone="matt">Matt v1.3.2</span>' : ''}
+              </div>
+              <p><a class="kit-source" data-lookup-route href="${esc(entry.mattLink.href)}">${esc(entry.mattLink.label)}</a></p>
+            </section>`
+          : '';
+
+        const diagramObj = entry.diagram && data.DIAGRAMS[entry.diagram];
+        const diagramHtml = diagramObj
+          ? `<details class="kit-toggle kit-lookup-diagram">
+              <summary>See the model · ${esc(diagramObj.title)}</summary>
+              <div class="kit-lookup-section-head" style="margin:6px 0 8px"><span class="kit-lookup-badge">${esc(diagramObj.source)}</span></div>
+              <figure style="margin:0">${diagramObj.svg}<figcaption>${esc(diagramObj.caption)}</figcaption></figure>
+              ${diagramObj.unverified ? `<details class="kit-toggle" data-kit="unverified-note"><summary>Unverified card note</summary><p style="margin:0;font-size:13px">${esc(diagramObj.unverified)}</p></details>` : ''}
+            </details>`
+          : '';
+
+        body.innerHTML = `<article class="kit-lookup-card" data-entry-slug="${esc(entry.slug)}">
+          <div class="kit-lookup-meta">
+            <span class="kit-lookup-badge">${esc(chapter ? chapter.number + ' · ' + chapter.title : '')}</span>
+            <span class="kit-lookup-badge">${esc(entry.source)}</span>
+          </div>
+          ${entry.plainLabel ? `<p class="kit-lookup-plain">${esc(entry.plainLabel)}</p>` : ''}
+          <section class="kit-lookup-section">
+            <p class="kit-lookup-lead">${esc(entry.shortMeaning)}</p>
+            <p>${proseHtml}</p>
+          </section>
+          ${pairHtml}
+          ${actionHtml}
+          ${mattHtml}
+          ${diagramHtml}
+        </article>`;
+
+        const copyBtn = body.querySelector('[data-lookup-copy]');
+        if (copyBtn) copyBtn.onclick = () => copy(action.text, copyBtn);
+        body.scrollTop = 0;
+      }
+
+      async function renderLookup() {
+        const slug = state.get('lookup');
+        if (!slug) {
+          if (dialog.open) {
+            dialog.close();
+            lastMode = '';
+            trail = [];
+            activeChapter = null;
+            restoreFocus();
+          }
+          return;
+        }
+        hide();
+        const wasOpen = dialog.open;
+        if (!wasOpen) dialog.showModal();
+        let data;
+        try {
+          data = await loadLookupData();
+        } catch {
+          heading.textContent = 'Look up';
+          backBtn.hidden = true;
+          body.innerHTML = '<p class="kit-lookup-empty">Could not load the lookup catalog.</p>';
+          if (!wasOpen) heading.focus({ preventScroll: true });
+          return;
+        }
+        if (!state.get('lookup')) return;
+        if (slug === 'search') {
+          renderSearchView(data, null);
+          if (!wasOpen) {
+            const input = body.querySelector('#kit-lookup-input');
+            if (!launchTouch && input) input.focus({ preventScroll: true });
+            else heading.focus({ preventScroll: true });
+          }
+        } else {
+          const entry = data.getEntry(slug);
+          if (entry) {
+            renderEntryView(data, entry);
+            heading.focus({ preventScroll: true });
+          } else {
+            renderSearchView(data, slug);
+            heading.focus({ preventScroll: true });
+          }
+        }
+        launchTouch = false;
+      }
+
+      function openLookup(slug = 'search', invokerEl = null, isTouch = false) {
+        if (!dialog.open) {
+          recordInvoker(invokerEl || document.activeElement);
+          launchTouch = !!isTouch;
+          trail = [];
+          activeChapter = null;
+          showAllHits = false;
+        }
+        state.set({ lookup: slug || 'search' });
+      }
+
+      function closeLookup() {
+        if (!state.get('lookup') && !dialog.open) return;
+        state.set({ lookup: null });
+      }
+
+      lookupController = { open: openLookup, close: closeLookup };
+
+      triggerBtn?.addEventListener('click', e => openLookup('search', triggerBtn, e.pointerType === 'touch'));
+      closeBtn.addEventListener('click', closeLookup);
+      backBtn.addEventListener('click', () => {
+        if (trail.length) {
+          const prev = trail.pop();
+          state.set({ lookup: prev });
+        } else {
+          state.set({ lookup: 'search' });
+        }
+      });
+      dialog.addEventListener('cancel', e => { e.preventDefault(); closeLookup(); });
+      dialog.addEventListener('click', e => {
+        if (e.target === dialog) closeLookup();
+      });
+      body.addEventListener('click', e => {
+        const openHit = e.target.closest('[data-lookup-open]');
+        if (openHit) {
+          trail = [];
+          state.set({ lookup: openHit.dataset.lookupOpen });
+          return;
+        }
+        const cross = e.target.closest('[data-lookup-cross]');
+        if (cross) {
+          const current = state.get('lookup');
+          if (current && current !== 'search') trail.push(current);
+          state.set({ lookup: cross.dataset.lookupCross });
+          return;
+        }
+        const chapBtn = e.target.closest('[data-lookup-chapter]');
+        if (chapBtn) {
+          activeChapter = chapBtn.dataset.lookupChapter || null;
+          loadLookupData().then(data => renderSearchResults(data, body.querySelector('#kit-lookup-results-region')));
+          return;
+        }
+        const moreBtn = e.target.closest('[data-lookup-more]');
+        if (moreBtn) {
+          showAllHits = true;
+          loadLookupData().then(data => renderSearchResults(data, body.querySelector('#kit-lookup-results-region')));
+          return;
+        }
+        const routeLink = e.target.closest('[data-lookup-route]');
+        if (routeLink && navigateRoute(routeLink.getAttribute('href'))) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('click', e => {
+        const termBtn = e.target.closest?.('.kit-term[data-lookup-slug]');
+        if (termBtn) {
+          e.preventDefault();
+          hide();
+          openLookup(termBtn.dataset.lookupSlug, termBtn, e.pointerType === 'touch');
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (dialog.open) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeLookup();
+            return;
+          }
+          if (e.key !== 'Tab') e.stopPropagation();
+          return;
+        }
+        if (e.key === '?' && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat && !e.isComposing) {
+          if (e.target?.closest?.('input,textarea,select,[contenteditable=""],[contenteditable="true"]')) return;
+          e.preventDefault();
+          openLookup('search', document.activeElement, false);
+        }
+      }, true);
+
+      state.onChange(renderLookup);
+      if (state.get('lookup')) renderLookup();
+    }
+    initLookup();
     const queueTerms = () => { clearTimeout(termTimer); termTimer = setTimeout(defineTerms, 80); };
     document.addEventListener('toggle', queueTerms, true);
     scan(document.body);

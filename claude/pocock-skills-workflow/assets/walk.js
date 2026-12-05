@@ -173,8 +173,12 @@ function markFigures(root, pattern=quantities, skip='pre,code,[data-fig]'){
     node.replaceWith(frag);
   }
 }
+let lastWalkKey = null;
 function render(){
   const i=readStep(), c=chapters[i];
+  const walkKey=i+'|'+(Kit.state.get('track')||'');
+  if(walkKey===lastWalkKey) return;
+  lastWalkKey=walkKey;
   for(const g of document.querySelectorAll('[data-segment]')) g.classList.toggle('future',Number(g.dataset.segment)>i);
   for(const g of document.querySelectorAll('[data-station]')){
     const n=Number(g.dataset.station);
