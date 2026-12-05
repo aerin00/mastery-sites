@@ -1,37 +1,22 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Static HTML sites at `category/site/index.html`, plus a generated root `index.html`. Cloudflare deploys `origin/main` to https://mastery-sites.stenguye.workers.dev/ on every push. README.md explains the conventions for people.
 
-## What this is
-
-A monorepo of standalone static HTML sites (`category/site-slug/index.html`) deployed by Cloudflare Workers Builds from `origin/main`. There is no build step and no dependencies: Python 3 stdlib and Node (tests only). [README.md](README.md) documents conventions, front-matter fields and deploy workflow in detail; read it before adding or moving sites.
-
-## Commands
+## Check your work
 
 ```bash
-python generate_index.py                  # regenerate root index.html (always commit the output)
-python generate_index.py --strict         # make lint warnings fatal
-python import_site.py SRC.html category/slug --description "..." [--tags a,b] [--pinned] [--archive]
-python update_repo_states.py --dry-run    # preview watchlist/repo-states (needs a GitHub token)
-
-# Full test suite (same as CI)
-python -m unittest discover -s tests -v
-node tests/test_index.cjs index.html      # run after regenerating; executes the index's inline JS against a DOM stub
-
-# Single test
-python -m unittest tests.test_generate_index.<Class>.<test_name> -v
+python -m unittest discover -s tests && node tests/test_index.cjs index.html
 ```
 
-## Architecture
+The tests enforce the site conventions: metadata, the All-sites bar, folder names, a fresh root index, `.assetsignore` and line endings. Fix what they report. `python generate_index.py` rebuilds the root index.
 
-- **`generate_index.py` is the source of truth for the root `index.html`.** It scans for folders containing `index.html` (a site) or whose children do (a category), max one level deep, and emits one self-contained page with inline CSS/JS. Never hand-edit the root `index.html`. Per-category colors and blurbs live in `CATEGORY_DOTS` / `CATEGORY_BLURBS`; a new category needs entries in both or lint warns.
-- **Site metadata lives in each site's own `index.html`**: the `<title>` and an `<!-- index: ... -->` comment (description, tags, pinned, `ingested`) in the first 8000 chars, plus the `#ms-homebar` All-sites bar as the first child of `<body>`. The `ingested` timestamp is the first-entry date: preserve it when editing or moving a site. Malformed dates abort generation.
-- **`import_site.py`** copies an inbox page into place, injects the front-matter and homebar without touching anything else, refuses duplicates by content fingerprint, and runs the generator.
-- **`watchlist/repo-states/index.html` is generated** by `update_repo_states.py` and refreshed daily by `.github/workflows/update-repo-states.yml`, which regenerates, tests, and pushes a `chore: refresh watchlist/repo-states` commit as a bot. Never hand-edit the page, never change its `INGESTED` constant, and expect to pull before pushing. The workflow needs the `REPO_STATES_TOKEN` secret.
-- **`.assetsignore`** (gitignore syntax) keeps repo-only files off the public site, since the whole repo root is published. Add any new root-level tooling file to it.
+## Rules the tests cannot check
 
-## Working rules
-
-- Committing and pushing to `origin/main` triggers a production deploy; do it only with the user's approval, then check the `Workers Builds: mastery-sites` result and the live path.
-- Preserve source HTML on imports: add metadata only to the deployed copy, and archive inbox sources only after the live deploy is verified.
-- Site folder names are lowercase-hyphenated; category names are lowercase single words.
+- Push only after Steven says yes, because a push is a production deploy. Commit locally, then stop and ask. After a push, check the commit's `Workers Builds: mastery-sites` result and load each changed live path.
+- Other clones and scheduled jobs push to the same remote. Run `git pull --rebase origin main` before you start and before you push.
+- Add a page with `python import_site.py SRC.html category/slug --description "..."`. Leave the source file where it is until the live page is verified, then run the same command with `--archive`.
+- Scheduled jobs write these pages. Change the generator, never the page, and leave uncommitted changes in them alone:
+  - `watchlist/repo-states`: `update_repo_states.py`, run by a GitHub Action.
+  - `astrology/merriman-market-watch`, `watchlist/amex-points`, `hermes/field-notes`: Hermes jobs whose generators live outside this repo. Tell Steven what needs to change instead of editing the page.
+- Commit messages are a plain summary that names the site path.
+- Secrets never enter the repo.

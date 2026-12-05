@@ -5,15 +5,16 @@ A monorepo of standalone static HTML sites, organized by category and deployed t
 ## Layout
 
 ```
-00_Mastery_Sites/
+mastery-sites/
 ├── index.html              ← generated homepage and current site inventory
-├── generate_index.py       ← regenerates index.html
-├── import_site.py          ← imports an inbox page as a new site
+├── generate_index.py       ← regenerates index.html and lints every site
+├── import_site.py          ← imports one page as a new site
+├── publish_inbox.py        ← imports, tests, commits and pushes everything in inbox/
 ├── update_repo_states.py   ← regenerates watchlist/repo-states from the GitHub API
-├── tests/                  ← Python unit tests and Node harness for the index
-├── .github/workflows/      ← daily repo-states refresh
+├── update_pocock_sync.py   ← refreshes claude/pocock-skills-workflow/sync-status.json
+├── tests/                  ← Python unit tests and Node harnesses
+├── .github/workflows/      ← tests on every push, plus the scheduled refreshes
 ├── .assetsignore           ← keeps repo-only files off the public site
-├── README.md               ← conventions and workflow
 └── <category>/
     └── <site-slug>/
         ├── index.html
@@ -138,7 +139,7 @@ python generate_index.py --root DIR   # scan a different directory
 python generate_index.py --dry-run    # print HTML instead of writing
 ```
 
-The generator also lints every site and prints `lint:` warnings to stderr for a missing description, missing ingested date, missing All-sites bar, a category without a `CATEGORY_DOTS` or `CATEGORY_BLURBS` entry, or a category folder named `all`, `recent`, or `pinned` (those names belong to the built-in nav views). Warnings do not stop generation; `--strict` makes them fatal and `--no-lint` silences them.
+The generator also lints every site and prints `lint:` warnings to stderr. Warnings do not stop generation; `--strict` makes them fatal and `--no-lint` silences them. The test suite runs the same lint, so a failing site also fails the tests.
 
 `--titles` is still accepted for backward compatibility but is a no-op: titles are always read.
 
@@ -153,11 +154,10 @@ Category dot colors and per-category blurbs live in `generate_index.py` (`CATEGO
 
 ```bash
 python -m unittest discover -s tests -v
-python generate_index.py
 node tests/test_index.cjs index.html
 ```
 
-The Python tests cover ingestion metadata and date validation. The Node harness executes the generated inline JavaScript against a small DOM stub, checking ordering, filters, pagination, URL-hash state, unknown dates, and the empty index. No package installation is required; these checks do not replace visual browser inspection.
+The tests need only the standard library, Node and git. `tests/test_repo_conventions.py` enforces the conventions on the real repository: every site passes the lint, the root index matches the generator, repo-only files are listed in `.assetsignore`, text files use LF, and an edit or move keeps a site's `ingested` date. `.github/workflows/test.yml` runs the suite on every push. These checks do not replace looking at the page in a browser.
 
 ## Scheduled job: repo-states
 
@@ -185,13 +185,3 @@ The production site is deployed by **Cloudflare Workers Builds** from `origin/ma
 Regenerate and commit the root index before pushing. Check the GitHub commit's `Workers Builds: mastery-sites` result and verify the live homepage and changed site paths before considering deployment complete. Build settings are managed outside this repository; this workflow does not change them.
 
 The build publishes the whole repository root, so `.assetsignore` (gitignore syntax) keeps `.git`, `.github/`, the Python tooling, `tests/`, and this README off the public site. Add any new repo-only file at the root to it.
-
-## Rules
-
-1. Every site is a folder with an `index.html`. No exceptions.
-2. Max one level of nesting: `category/site/index.html`. Not `category/subcategory/site/index.html`.
-3. Always set a `<title>` in each site's `index.html`.
-4. Always include the `<!-- index: ... -->` block (description, tags, ingested date, pinned) and the All-sites bar (`#ms-homebar`) as the first child of `<body>`.
-5. Always run `python generate_index.py` after structural changes. Do not hand-edit `watchlist/repo-states/index.html`; `update_repo_states.py` owns it.
-6. The generator is the source of truth for the root `index.html`; regenerate and commit its output rather than hand-editing it.
-7. Keep repository tooling at the root and site assets beside their page. The generator discovers only folders containing `index.html`, directly or one category level down; it skips dot-directories and known noise (`.git`, `node_modules`, `__pycache__`).

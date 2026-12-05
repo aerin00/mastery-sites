@@ -106,6 +106,11 @@ class RepositoryTests(unittest.TestCase):
                 crlf.append(rel)
         self.assertEqual(crlf, [], 'CRLF line endings; convert to LF')
 
+    def test_claude_and_agents_instructions_are_the_same_file(self):
+        """Claude Code reads CLAUDE.md, other agents read AGENTS.md: keep one text."""
+        self.assertEqual((ROOT / 'CLAUDE.md').read_bytes(), (ROOT / 'AGENTS.md').read_bytes(),
+                         'edit AGENTS.md, then: cp AGENTS.md CLAUDE.md')
+
     def test_repo_states_ingested_constant_is_fixed(self):
         self.assertEqual(update_repo_states.INGESTED, '2026-10-02T14:18:10-07:00')
 
