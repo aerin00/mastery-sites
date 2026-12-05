@@ -495,9 +495,10 @@
       function renderSearchResults(data, container) {
         const q = queryText.trim();
         if (!q) {
-          const chapButtons = data.CHAPTERS.map(c =>
-            `<button type="button" class="kit-lookup-chapter-btn" data-lookup-chapter="${esc(c.id)}"><small>${esc(c.number)}</small><strong>${esc(c.title)}</strong></button>`
-          ).join('');
+          const chapButtons = data.CHAPTERS.map(c => {
+            const count = data.search('', c.id).length;
+            return `<button type="button" class="kit-lookup-chapter-btn" data-lookup-chapter="${esc(c.id)}"><small>${esc(c.number)} · ${count}</small><strong>${esc(c.title)}</strong></button>`;
+          }).join('');
           const chapterSection = activeChapter
             ? (() => {
                 const ch = data.CHAPTERS.find(c => c.id === activeChapter);
@@ -505,7 +506,7 @@
                 return `<div class="kit-lookup-section">
                   <div class="kit-lookup-section-head">
                     <p class="kit-lookup-kicker">${esc(ch.number + ' · ' + ch.title)}</p>
-                    <button type="button" class="kit-btn" data-lookup-chapter="">All chapters</button>
+                    <button type="button" class="kit-btn" data-lookup-chapter="">All topics</button>
                   </div>
                   <p>${esc(ch.summary)}</p>
                   <div class="kit-lookup-results" data-group="chapter-entries">${list.map(entry =>
@@ -516,12 +517,12 @@
                   ).join('')}</div>
                 </div>`;
               })()
-            : `<details class="kit-toggle kit-lookup-chapters" data-lookup-browse>
-                <summary>Browse by chapter (${data.ENTRIES.length} entries)</summary>
+            : `<div class="kit-lookup-section">
+                <p class="kit-lookup-kicker">Browse by topic (${data.ENTRIES.length} entries)</p>
                 <div class="kit-lookup-chapters-grid" data-group="lookup-chapters">${chapButtons}</div>
-              </details>`;
+              </div>`;
 
-          container.innerHTML = `<p class="kit-lookup-kicker">Start from a symptom</p>
+          container.innerHTML = `<p class="kit-lookup-kicker">Common starting points</p>
             <div class="kit-lookup-suggestions" data-group="lookup-suggestions">${data.SUGGESTIONS.map(s =>
               `<button type="button" class="kit-lookup-chip" data-lookup-open="${esc(s.slug)}">${esc(s.label)}</button>`
             ).join('')}</div>
@@ -531,7 +532,11 @@
 
         const hits = data.search(q);
         if (!hits.length) {
-          container.innerHTML = `<p class="kit-lookup-empty">No match for “${esc(q)}”. Try a shorter symptom word like <code>forgets</code>, <code>zero tests</code>, or <code>sandbox</code>.</p>`;
+          const fallbacks = (data.FALLBACK_CHIPS || []).map(c =>
+            `<button type="button" class="kit-lookup-chip" data-lookup-open="${esc(c.slug)}">${esc(c.label)}</button>`
+          ).join('');
+          container.innerHTML = `<p class="kit-lookup-empty">No direct match for “${esc(q)}”. Try a shorter word (like <code>new idea</code>, <code>bug</code>, <code>ui</code>, or <code>forgets</code>), pick a starting point, or <a class="kit-source" data-lookup-route href="index.html#skill=ask-matt">ask /ask-matt</a>.</p>
+            <div class="kit-lookup-suggestions" data-group="lookup-fallbacks">${fallbacks}</div>`;
           return;
         }
         const visible = showAllHits ? hits : hits.slice(0, 4);
@@ -551,13 +556,14 @@
         heading.textContent = 'Look up';
         backBtn.hidden = true;
         const notice = unknownSlug
-          ? `<p class="kit-lookup-notice">No entry matched “${esc(unknownSlug)}”. Search or pick a symptom below.</p>`
+          ? `<p class="kit-lookup-notice">No entry matched “${esc(unknownSlug)}”. Search or pick a starting point below.</p>`
           : '';
         if (lastMode !== 'search' || unknownSlug) {
           body.innerHTML = `${notice}
+            <p class="kit-lookup-intro">Search a situation, an agent hiccup, or a coding term.</p>
             <div class="kit-lookup-search">
-              <label for="kit-lookup-input">Term or symptom</label>
-              <input id="kit-lookup-input" data-test="lookup-search" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. forgets, zero tests, sandbox…" value="${esc(queryText)}">
+              <label for="kit-lookup-input">What are you doing or stuck on?</label>
+              <input id="kit-lookup-input" data-test="lookup-search" type="search" autocomplete="off" spellcheck="false" placeholder="Try: new idea, fact check, ui, forgets…" value="${esc(queryText)}">
             </div>
             <div id="kit-lookup-results-region"></div>`;
           const input = body.querySelector('#kit-lookup-input');

@@ -389,6 +389,12 @@ svg[data-layout="phone"] { display: none; }
   flex-direction: column;
   gap: 10px;
 }
+.kit-lookup-intro {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
 .kit-lookup-search {
   display: flex;
   flex-direction: column;
@@ -537,7 +543,7 @@ svg[data-layout="phone"] { display: none; }
   gap: 8px;
   flex-wrap: wrap;
 }
-.kit-lookup-section p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.kit-lookup-section p:not(.kit-lookup-kicker) { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
 .kit-lookup-section p.kit-lookup-lead { color: var(--ink); font-weight: 500; }
 .kit-lookup-crosslink {
   appearance: none; background: none; border: 0; padding: 0; margin: 0;

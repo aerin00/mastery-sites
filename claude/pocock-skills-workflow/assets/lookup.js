@@ -3,48 +3,54 @@
 
   const CHAPTERS = [
     {
-      id: 'models',
+      id: 'start',
       number: '01',
-      title: 'Choose a model',
-      summary: 'Read the meter and pick reasoning effort and speed.'
+      title: 'Start & shape work',
+      summary: 'New ideas, foggy scope, sharper prompts, and UI polish.'
     },
     {
       id: 'context',
       number: '02',
       title: 'Pack the context',
-      summary: 'Keep the facts and decisions a chat needs within reach.'
+      summary: 'Keep the facts, decisions, and handoff notes a chat needs.'
     },
     {
       id: 'harness',
       number: '03',
       title: 'Equip the session',
-      summary: 'See how files, tools, and seams shape what an agent edits.'
+      summary: 'See how instruction files, tools, worktrees, and seams work.'
     },
     {
       id: 'failures',
       number: '04',
-      title: 'Recognize a failure',
-      summary: 'Put a plain name to the moment a promising run goes sideways.'
+      title: 'Unblock a bad run',
+      summary: 'Stalled replies, bugs, unrelated edits, and false-green tests.'
     },
     {
       id: 'verification',
       number: '05',
-      title: 'Check the result',
-      summary: 'Write checks that separate working code from broken code.'
+      title: 'Check & review',
+      summary: 'Code review discipline, regression tests, and merge danger.'
     },
     {
-      id: 'orchestration',
+      id: 'models',
       number: '06',
-      title: 'Coordinate the work',
-      summary: 'Slice work cleanly and hand each worker a clear job.'
+      title: 'Models & parallel work',
+      summary: 'Effort, speed, billing meters, subagents, and thin slices.'
     }
   ];
 
   const SUGGESTIONS = [
-    { label: 'Forgets an old correction', query: 'forgets', slug: 'context-rot' },
-    { label: 'Zero tests ran', query: 'zero tests ran', slug: 'vacuously-true' },
-    { label: 'Touched unrelated files', query: 'touched unrelated files', slug: 'drive-by-cleanup' },
-    { label: 'Permission denied', query: 'permission denied', slug: 'os-sandbox' }
+    { label: 'Starting a new idea', query: 'new idea', slug: 'new-idea' },
+    { label: 'Fact-check & cite sources', query: 'fact check', slug: 'verify-sources' },
+    { label: 'Fix ugly AI UI', query: 'ugly ui', slug: 'ui-polish' },
+    { label: 'Agent forgets or drifts', query: 'forgets', slug: 'context-rot' }
+  ];
+
+  const FALLBACK_CHIPS = [
+    { label: 'Starting a new idea', slug: 'new-idea' },
+    { label: 'Debugging a bug', slug: 'stubborn-bug' },
+    { label: 'Agent stopped or confusing', slug: 'agent-stalled' }
   ];
 
   const TERM_TO_SLUG = {
@@ -163,45 +169,152 @@
   };
 
   const ENTRIES = [
-    // 01 · Choose a model (2)
+    // 01 · Start & shape work (6)
     {
-      slug: 'effort-and-speed',
-      chapterId: 'models',
-      term: 'Effort & speed',
-      plainLabel: 'Thinking time and reply speed',
-      source: 'Burn Room',
-      shortMeaning: 'Effort budgets reasoning work. Speed sets how fast replies stream.',
-      body: 'The answer arrived sooner but missed the same edge case. Raising speed alone buys quicker output, not deeper thinking. Check [[plan-allowance-vs-paid-credits|which meter moves]] before repeating a fast run.',
-      aliases: ['effort', 'speed', 'thinking time', 'reasoning effort', 'effort levels', 'speed tiers'],
-      symptoms: ['fast missed edge case', 'shallow answer', 'quick but wrong'],
-      mattLink: { label: 'Think through branches with /grill-with-docs', href: 'index.html#skill=grill-with-docs' },
+      slug: 'new-idea',
+      chapterId: 'start',
+      term: 'Starting a new idea',
+      plainLabel: 'Pick the right first command before writing code',
+      source: 'Matt v1.3.2 · workflow guide',
+      shortMeaning: 'No project folder yet? Start with /grill-me. Clear feature in a repo? Start with /grill-with-docs. Too big for one chat? Start with /wayfinder.',
+      body: 'Do not ask an agent to build the whole app from a rough sentence. Shape the smallest working [[tracer-bullet|tracer bullet]] and agree on [[acceptance-criteria|acceptance criteria]] first. If the job fits in one chat, run `/implement` right after grilling; otherwise write a spec and tickets, clear the chat, and build fresh.',
+      promptPair: {
+        bad: 'build the full app',
+        good: 'build the smallest version that tests one assumption: will people pay for this?',
+        origin: 'card',
+        source: 'coding-vocab · useful-features/HYtws3wbEAA32vJ.png'
+      },
+      aliases: ['new idea', 'brand new idea', 'new app idea', 'start a feature', 'new project', 'build something', 'where to start', 'where do i start', 'foggy idea', 'too big', 'no repo', 'mvp', 'keep it simple', '/grill-me', '/grill-with-docs', '/wayfinder'],
+      symptoms: ['i have a new idea', 'starting from scratch', 'too big for one chat', 'where do i begin', 'where do i start', 'new feature', 'new app', 'new app idea', 'keep it simple'],
+      mattLink: { label: 'Matt v1.3.2 · Compare No repo, Small job, and Foggy idea in Paths', href: 'paths.html#group=shaping' },
+      primaryAction: {
+        kind: 'route',
+        label: 'Build a New Feature prompt in Composer',
+        href: 'composer.html#situation=feature'
+      }
+    },
+    {
+      slug: 'vague-prompt',
+      chapterId: 'start',
+      term: 'Sharpening a vague prompt',
+      plainLabel: 'Tell the agent who it is for, what counts as done, and what to skip',
+      source: 'coding-vocab · useful-features',
+      shortMeaning: 'Replace broad wishes (“add reports”) with who needs it, what done looks like, and what stays out of scope.',
+      body: 'With coding agents, every extra feature is one prompt away, so vague requests invite bloat. Pair a plain user story with [[acceptance-criteria|acceptance criteria]] and explicitly cut extras that do not serve the main job.',
+      promptPair: {
+        bad: 'add a reports feature',
+        good: 'as a freelancer, I want a monthly income summary, so I can file taxes',
+        origin: 'card',
+        source: 'coding-vocab · useful-features/HYtwqAyagAAjh6b.png'
+      },
+      aliases: ['vague prompt', 'better prompt', 'prompt', 'prompting', 'user story', 'requirements', 'scope', 'feature creep', 'write a spec', 'just one feature'],
+      symptoms: ['agent builds the wrong thing', 'how to prompt', 'rewrite prompt', 'too many features', 'prompt is too vague', 'just one feature'],
+      mattLink: { label: 'Matt v1.3.2 · /grill-with-docs interviews out vague scope', href: 'index.html#skill=grill-with-docs' },
       primaryAction: {
         kind: 'copy',
-        label: 'Copy check prompt',
-        text: 'Slow down and compare the competing edge cases before editing code, then verify the chosen behavior with a runnable check.',
+        label: 'Copy sharper prompt template',
+        text: 'As a <user>, I want <one specific outcome>, so I can <reason>. Acceptance criteria: <exact pass/fail cases>. Leave everything else out of this change.',
         textOrigin: 'illustrative'
       }
     },
     {
-      slug: 'plan-allowance-vs-paid-credits',
-      chapterId: 'models',
-      term: 'Plan allowance vs paid credits',
-      plainLabel: 'Included use and extra charges',
-      source: 'Burn Room',
-      shortMeaning: 'Included subscription usage and separately billed credits move on different meters.',
-      body: 'Your plan still shows time left, yet a credit balance fell. Fast tiers or extra modes can draw separate charges even inside an allowance window. Check your billing meter for the chosen [[effort-and-speed|speed]] before launching parallel runs.',
-      aliases: ['paid credits', 'billing', 'quota', 'allowance', '/fast billing'],
-      symptoms: ['charged extra', 'credit balance fell', '/fast billing', 'unexpected usage charge'],
-      mattLink: { label: 'Keep always-loaded text lean with /writing-for-agents', href: 'index.html#skill=writing-for-agents' },
+      slug: 'ui-polish',
+      chapterId: 'start',
+      term: 'Fixing ugly AI UI',
+      plainLabel: 'Replace “make it look clean” with specific layout rules',
+      source: 'coding-vocab · stop-ugly-ui',
+      shortMeaning: 'AI gives every element equal weight and spreads color everywhere unless you specify hierarchy, spacing, and restraint.',
+      body: 'Instead of asking for a “modern” or “clean” screen, name one visual rule at a time: one headline and one primary button, generous whitespace, a single accent color for actions, and a helpful [[empty-state|empty state]] with clear [[information-scent|button labels]].',
+      promptPair: {
+        bad: 'make it look clean',
+        good: 'one clear visual hierarchy: one headline, one primary button, everything else quieter',
+        origin: 'card',
+        source: 'coding-vocab · stop-ugly-ui/visual-hierarchy.png'
+      },
+      aliases: ['ugly ui', 'looks ugly', 'ui', 'design', 'layout', 'visual hierarchy', 'whitespace', 'spacing', 'styling', 'css', 'frontend', 'one accent color', 'restraint', 'contrast ratio', 'hard to read'],
+      symptoms: ['make it look clean', 'make it look modern', 'looks ai-made', 'looks ugly', 'too cluttered', 'screen looks cluttered', 'too colorful', 'hard to read', 'low contrast'],
+      mattLink: { label: 'Matt v1.3.2 · Compare layout options live with /prototype', href: 'index.html#skill=prototype' },
       primaryAction: {
         kind: 'copy',
-        label: 'Copy pre-run check',
-        text: 'Before launching parallel or fast runs, confirm whether this setting draws from included plan allowance or separate paid credits.',
+        label: 'Copy prompt line',
+        text: 'one clear visual hierarchy: one headline, one primary button, everything else quieter',
+        textOrigin: 'card'
+      }
+    },
+    {
+      slug: 'acceptance-criteria',
+      chapterId: 'start',
+      term: 'Acceptance criteria',
+      plainLabel: 'Exact conditions that count as done',
+      source: 'coding-vocab · useful-features',
+      shortMeaning: 'Concrete, testable conditions a feature must satisfy before anyone calls it finished.',
+      body: 'Ask an agent for “working login” and it stops at the happy path. Naming the edge cases up front turns “done” into checks a [[regression-test|test]] can actually run.',
+      promptPair: {
+        bad: 'make login work',
+        good: 'acceptance criteria: wrong password shows an error, 5 failures lock the account for 10 minutes',
+        origin: 'card',
+        source: 'coding-vocab · useful-features/HYtwqowa8AAa65p.png'
+      },
+      aliases: ['done criteria', 'definition of done', 'edge cases', 'checklist'],
+      symptoms: ['stopped at happy path', 'agent says it works', 'vague ticket'],
+      mattLink: { label: 'Matt v1.3.2 · /to-tickets slices verifiable work', href: 'index.html#skill=to-tickets' },
+      primaryAction: {
+        kind: 'copy',
+        label: 'Copy prompt line',
+        text: 'acceptance criteria: wrong password shows an error, 5 failures lock the account for 10 minutes',
+        textOrigin: 'card'
+      }
+    },
+    {
+      slug: 'empty-state',
+      chapterId: 'start',
+      term: 'Empty state',
+      plainLabel: 'What a screen shows before any data exists',
+      source: 'coding-vocab · stop-ugly-ui',
+      shortMeaning: 'The first-visit screen shown when a list, inbox, or dashboard has zero items yet.',
+      body: 'Agents design the populated dashboard and forget that every new user meets the empty screen first. Explain what belongs here and offer one clear next action.',
+      promptPair: {
+        bad: 'build the dashboard',
+        good: 'design the empty state: explain what goes here, plus one action to start',
+        origin: 'card',
+        source: 'coding-vocab · stop-ugly-ui/empty-state.png'
+      },
+      aliases: ['blank screen', 'zero data state', 'first visit screen', 'onboarding'],
+      symptoms: ['blank white page', 'looks broken when empty', 'no data yet'],
+      mattLink: { label: 'Matt v1.3.2 · Try layouts live with /prototype', href: 'index.html#skill=prototype' },
+      primaryAction: {
+        kind: 'copy',
+        label: 'Copy prompt line',
+        text: 'design the empty state: explain what goes here, plus one action to start',
+        textOrigin: 'card'
+      }
+    },
+    {
+      slug: 'information-scent',
+      chapterId: 'start',
+      term: 'Information scent',
+      plainLabel: 'How clearly a label promises what comes next',
+      source: 'coding-vocab · poteto-words',
+      shortMeaning: 'How strongly a link, heading, or button label signals the exact outcome a reader wants.',
+      body: 'People click what looks closest to their goal, not what the author meant. “Returns & refunds” beats “Solutions,” and a completed timer saying “Click Next” matches its “Next” button instead of contradicting it.',
+      promptPair: {
+        bad: 'make the navigation and buttons clearer',
+        good: 'give every link and button strong information scent: name the exact destination or action that happens on click',
+        origin: 'illustrative',
+        source: 'Adapted from coding-vocab · poteto-words/information-scent.png'
+      },
+      aliases: ['vague labels', 'button wording', 'confusing buttons', 'navigation clarity', 'confusing menu', 'labels'],
+      symptoms: ['users click wrong button', 'confusing buttons', 'vague menu labels', 'label does not match button'],
+      mattLink: { label: 'Working example · Pomodoro timer controls', href: 'pomodoro.html#step=7' },
+      primaryAction: {
+        kind: 'copy',
+        label: 'Copy prompt line',
+        text: 'Give every link, status line, and button strong information scent: name the exact destination or action that happens on click.',
         textOrigin: 'illustrative'
       }
     },
 
-    // 02 · Pack the context (5)
+    // 02 · Pack the context (4)
     {
       slug: 'context-window',
       chapterId: 'context',
@@ -210,8 +323,8 @@
       source: 'Burn Room',
       shortMeaning: 'The total instructions, files, tool outputs, and chat history a model can use in one turn.',
       body: 'An error message you pasted an hour ago may no longer travel sharply with the prompt. Everything in the thread competes for space, which leads to [[context-rot|context rot]]. Save settled decisions on disk before starting a [[fresh-session-handoff|fresh session]].',
-      aliases: ['window', 'context', 'smart zone', '150k', 'token limit', 'compaction'],
-      symptoms: ['lost earlier message', 'chat too long', 'hit token limit', 'window full'],
+      aliases: ['window', 'context', 'smart zone', '150k', 'token limit', 'hit my limit', 'compaction', '/clear', '/compact'],
+      symptoms: ['lost earlier message', 'chat too long', 'hit token limit', 'hit my limit', 'window full', 'when to clear'],
       mattLink: { label: 'Matt v1.3.2 · Context window hygiene on Atlas', href: 'index.html#hygiene=1' },
       primaryAction: {
         kind: 'route',
@@ -227,8 +340,8 @@
       source: 'Burn Room',
       shortMeaning: 'Accumulated conversation makes the facts that still matter harder for the model to use.',
       body: 'You corrected the filename twice, yet the next edit still uses its old name. Old drafts sit beside the current one inside the [[context-window|context window]]. At a stopping point, check whether to carry on, clear, or open a [[fresh-session-handoff|fresh session]].',
-      aliases: ['rot', 'drift', 'stale context', 'long chat'],
-      symptoms: ['forgets', 'forgets an old correction', 'forgot', 'forgetting', 'keeps using old instructions', 'loses rules', 'old filename'],
+      aliases: ['rot', 'drift', 'stale context', 'long chat', 'going in circles'],
+      symptoms: ['forgets', 'forgets an old correction', 'forgot', 'forgetting', 'keeps using old instructions', 'loses rules', 'old filename', 'agent forgets', 'going in circles', 'repeating the same mistake'],
       mattLink: { label: 'Matt v1.3.2 · Stopping-point ladder in Paths', href: 'paths.html#path=context-full' },
       primaryAction: {
         kind: 'route',
@@ -245,8 +358,8 @@
       shortMeaning: 'A compact restart note lets a brand-new chat continue real work without re-guessing.',
       body: 'A fresh chat opens and starts diagnosing the bug you already fixed. Hand it the changed files, last verified check, open question, and next step. Use `/handoff` only when work moves to another tool, folder, colleague, or side task.',
       diagram: 'shift-notes',
-      aliases: ['handoff', 'fresh chat', 'session amnesia', 'shift notes', 'features.json', 'baton'],
-      symptoms: ['amnesia', 'new chat repeats work', 'starts from scratch', 'moving to another tool'],
+      aliases: ['handoff', '/handoff', 'fresh chat', 'session amnesia', 'shift notes', 'features.json', 'baton', 'keep track across chats', 'move to another chat'],
+      symptoms: ['amnesia', 'new chat repeats work', 'starts from scratch', 'moving to another tool', 'move to another chat', 'keep track across chats', 'remember across chats', 'switch tools'],
       mattLink: { label: 'Matt v1.3.2 · /handoff & stopping-point ladder', href: 'composer.html#situation=handoff' },
       primaryAction: {
         kind: 'route',
@@ -271,30 +384,6 @@
         href: 'composer.html#file=adr'
       }
     },
-    {
-      slug: 'acceptance-criteria',
-      chapterId: 'context',
-      term: 'Acceptance criteria',
-      plainLabel: 'Exact conditions that count as done',
-      source: 'coding-vocab · useful-features',
-      shortMeaning: 'Concrete, testable conditions a feature must satisfy before anyone calls it finished.',
-      body: 'Ask an agent for “working login” and it stops at the happy path. Naming the edge cases up front turns “done” into checks a [[regression-test|test]] can actually run.',
-      promptPair: {
-        bad: 'make login work',
-        good: 'acceptance criteria: wrong password shows an error, 5 failures lock the account for 10 minutes',
-        origin: 'card',
-        source: 'coding-vocab · useful-features/HYtwqowa8AAa65p.png'
-      },
-      aliases: ['done criteria', 'definition of done', 'edge cases'],
-      symptoms: ['stopped at happy path', 'agent says it works', 'vague ticket'],
-      mattLink: { label: 'Matt v1.3.2 · /to-tickets slices verifiable work', href: 'index.html#skill=to-tickets' },
-      primaryAction: {
-        kind: 'copy',
-        label: 'Copy prompt line',
-        text: 'acceptance criteria: wrong password shows an error, 5 failures lock the account for 10 minutes',
-        textOrigin: 'card'
-      }
-    },
 
     // 03 · Equip the session (7)
     {
@@ -306,8 +395,8 @@
       shortMeaning: 'The instructions, tools, loop, permissions, and checks surrounding the AI model.',
       body: 'The same model can shine in one workspace and flop in another. When a run goes wrong, check [[instruction-file-precedence|which instructions loaded]], what [[os-sandbox|permissions]] blocked it, and which check can catch the mistake permanently.',
       diagram: 'harness-layers',
-      aliases: ['harness', 'harness engineering', 'claude code', 'codex'],
-      symptoms: ['same model worse results', 'can only suggest diffs', 'missing tools'],
+      aliases: ['harness', 'harness engineering', 'claude code', 'codex', 'setup', 'setup repo', '/setup-matt-pocock-skills'],
+      symptoms: ['same model worse results', 'can only suggest diffs', 'missing tools', 'set up a repo'],
       mattLink: { label: 'Matt v1.3.2 · /retro upgrades the harness', href: 'index.html#skill=retro' },
       primaryAction: {
         kind: 'route',
@@ -324,8 +413,8 @@
       shortMeaning: 'Each coding tool has rules for which AGENTS.md, CLAUDE.md, or GEMINI.md files apply.',
       body: 'A nested package uses a different test command, yet the agent keeps running the root one. Check which files the [[agent-harness|harness]] loads for that folder, and keep root files short pointers rather than bloated manuals.',
       diagram: 'agents-map',
-      aliases: ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'project instructions', 'precedence', 'ignored rules'],
-      symptoms: ['ignores AGENTS.md', 'wrong test command', 'nested package', 'giant AGENTS.md'],
+      aliases: ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'project instructions', 'precedence', 'ignored rules', 'remember my rules'],
+      symptoms: ['ignores AGENTS.md', 'remember my rules', 'follow my rules', 'wrong test command', 'nested package', 'giant AGENTS.md'],
       mattLink: { label: 'Matt v1.3.2 · Lean AGENTS.md in Craft Lab', href: 'craft.html#case=agents' },
       primaryAction: {
         kind: 'route',
@@ -424,8 +513,8 @@
         origin: 'card',
         source: 'coding-vocab · prod-vocab/HYoUR9xbQAEzY0k.png'
       },
-      aliases: ['deep modules', 'shallow wrappers', 'narrow interface'],
-      symptoms: ['too many tiny files', 'brittle code', 'tangled module', 'shallow abstraction'],
+      aliases: ['deep modules', 'shallow wrappers', 'narrow interface', 'refactor', 'architecture', 'clean up code', 'keep it simple'],
+      symptoms: ['too many tiny files', 'brittle code', 'tangled module', 'shallow abstraction', 'hard to change'],
       mattLink: { label: 'Matt v1.3.2 · /codebase-design in Craft Lab', href: 'craft.html#case=modules' },
       primaryAction: {
         kind: 'copy',
@@ -435,7 +524,42 @@
       }
     },
 
-    // 04 · Recognize a failure (6)
+    // 04 · Unblock a bad run (6)
+    {
+      slug: 'stubborn-bug',
+      chapterId: 'failures',
+      term: 'Debugging a stubborn bug',
+      plainLabel: 'Get one failing command before editing code',
+      source: 'Matt v1.3.2 · workflow guide',
+      shortMeaning: 'Do not let an agent guess and patch—first build one command that reproduces the exact bug every time.',
+      body: 'Shotgun fixes waste context and mask the real cause. Run `/diagnosing-bugs` to isolate a repeatable red check, verify it catches the bug via a [[negative-control|negative control]], fix it, and lock in a [[regression-test|regression test]] behind a clean [[seam|seam]].',
+      aliases: ['bug', 'bugs', 'fix a bug', 'debug', 'debugging', 'crash', 'broken', 'flaky', 'error', '/diagnosing-bugs', '/triage'],
+      symptoms: ['something is broken', 'not working', 'intermittent failure', 'agent keeps guessing', 'hard bug', 'going in circles'],
+      mattLink: { label: 'Matt v1.3.2 · Watch a live bug rescue in Legacy', href: 'legacy.html#step=2' },
+      primaryAction: {
+        kind: 'route',
+        label: 'Build a Stubborn Bug prompt in Composer',
+        href: 'composer.html#situation=bug'
+      }
+    },
+    {
+      slug: 'agent-stalled',
+      chapterId: 'failures',
+      term: 'Agent stopped or reply is confusing',
+      plainLabel: 'Check whether to nudge, decide yourself, or hit /wait-what',
+      source: 'Burn Room + Matt v1.3.2',
+      shortMeaning: 'If the reply makes no sense, type /wait-what. If the agent paused mid-checklist, check whether the open step is safe to continue or needs your approval.',
+      body: 'An agent often ends a turn with “Would you like me to continue?” Safe local checks can resume by naming the exact unfinished item; risky actions like pushing, deleting, or deploying belong to you (check [[os-sandbox|permission tiers]]). Still unsure which skill fits? Ask `/ask-matt`.',
+      aliases: ['stalled', 'stopped early', 'stopped halfway', 'stuck', 'confused', 'confusing', 'jargon', 'plain english', 'talk in plain english', 'too technical', 'keeps asking me', 'summary stall', '/wait-what', '/ask-matt', 'approval'],
+      symptoms: ['would you like me to continue', 'stopped halfway', 'keeps asking me', 'talk in plain english', 'too technical', 'reply makes no sense', 'too dense', 'not sure what to do next', 'lost', 'push to main'],
+      mattLink: { label: 'Matt v1.3.2 · Stuck or confusing route in Paths', href: 'paths.html#path=agent-confusing' },
+      primaryAction: {
+        kind: 'copy',
+        label: 'Copy plain-English reset',
+        text: '/wait-what Explain your last reply in plain English using our project terms, and name the single open step waiting on me.',
+        textOrigin: 'illustrative'
+      }
+    },
     {
       slug: 'drive-by-cleanup',
       chapterId: 'failures',
@@ -450,8 +574,8 @@
         origin: 'card',
         source: 'coding-vocab · prod-vocab/HYoUYYuaQAAwWlZ.png'
       },
-      aliases: ['scope creep', 'unrelated edits', 'extra changes'],
-      symptoms: ['touched unrelated files', 'refactored everything', '40 files changed', 'noisy diff'],
+      aliases: ['scope creep', 'unrelated edits', 'extra changes', 'changed too many files'],
+      symptoms: ['touched unrelated files', 'changed too many files', 'edited too many files', 'refactored everything', '40 files changed', 'noisy diff'],
       mattLink: { label: 'Matt v1.3.2 · /pr names Merge Danger', href: 'index.html#skill=pr' },
       primaryAction: {
         kind: 'copy',
@@ -468,7 +592,7 @@
       source: 'Burn Room',
       shortMeaning: 'A check derives its expected result from the same code it tests, so it passes even when broken.',
       body: 'A broken calculation still turns green because both sides call the patched function. Write the expected answer independently, then verify with a [[negative-control|negative control]] that the check actually fails on broken code.',
-      aliases: ['always green', 'circular test', 'self-verifying test'],
+      aliases: ['always green', 'circular test', 'self-verifying test', 'weak test'],
       symptoms: ['always passes', 'never fails', 'constant output', 'passes when broken'],
       mattLink: { label: 'Matt v1.3.2 · Red-before-green in /tdd', href: 'index.html#skill=tdd' },
       primaryAction: {
@@ -519,56 +643,49 @@
         href: 'craft.html#case=pr&pin=good-3'
       }
     },
+
+    // 05 · Check & review (6)
     {
-      slug: 'information-scent',
-      chapterId: 'failures',
-      term: 'Information scent',
-      plainLabel: 'How clearly a label promises what comes next',
-      source: 'coding-vocab · poteto-words',
-      shortMeaning: 'How strongly a link, heading, or button label signals the exact outcome a reader wants.',
-      body: 'People click what looks closest to their goal, not what the author meant. “Returns & refunds” beats “Solutions,” and a completed timer saying “Click Next” matches its “Next” button instead of contradicting it.',
+      slug: 'verify-sources',
+      chapterId: 'verification',
+      term: 'Verify sources & stop hallucinating',
+      plainLabel: 'Make the agent read primary sources instead of guessing',
+      source: 'Burn Room + Matt v1.3.2',
+      shortMeaning: 'A confident answer with no checked source can be invented. Run /research to read primary docs and write a cited brief.',
+      body: 'An agent quotes a study, flag, or note that does not exist in your files or official docs. Ask for the exact file or URL and the quoted line—just like a [[regression-test|check]] proves code works. Mark anything uncheckable as unverified instead of filling gaps by guessing.',
       promptPair: {
-        bad: 'make the navigation and buttons clearer',
-        good: 'give every link and button strong information scent: name the exact destination or action that happens on click',
+        bad: 'summarize this topic and include supporting stats',
+        good: 'read the primary source directly; quote the exact line and link the source for every claim, and mark anything you cannot verify as unverified',
         origin: 'illustrative',
-        source: 'Adapted from coding-vocab · poteto-words/information-scent.png'
+        source: 'Adapted from Burn Room (Hallucination & Sourced decision memo) + Matt /research'
       },
-      aliases: ['vague labels', 'button wording', 'navigation clarity', 'confusing menu'],
-      symptoms: ['users click wrong button', 'vague menu labels', 'label does not match button'],
-      mattLink: { label: 'Working example · Pomodoro timer controls', href: 'pomodoro.html#step=7' },
+      aliases: ['fact check', 'fact-check', 'cite sources', 'sources', 'citations', 'grounding', 'hallucination', 'hallucinating', 'hallucinate', 'research', '/research', 'verify sources', 'sourced decision memo', 'primary sources'],
+      symptoms: ['making things up', 'made up', 'invented', 'fake citation', 'fact check', 'cite sources', 'hallucinating', 'is this true', 'verify claims'],
+      mattLink: { label: 'Matt v1.3.2 · /research writes a cited Markdown brief', href: 'index.html#skill=research' },
       primaryAction: {
         kind: 'copy',
-        label: 'Copy prompt line',
-        text: 'Give every link, status line, and button strong information scent: name the exact destination or action that happens on click.',
+        label: 'Copy fact-check prompt',
+        text: 'Read the primary source directly. For every claim, quote the exact line and link the source; mark anything you cannot verify as unverified.',
         textOrigin: 'illustrative'
       }
     },
     {
-      slug: 'empty-state',
-      chapterId: 'failures',
-      term: 'Empty state',
-      plainLabel: 'What a screen shows before any data exists',
-      source: 'coding-vocab · stop-ugly-ui',
-      shortMeaning: 'The first-visit screen shown when a list, inbox, or dashboard has zero items yet.',
-      body: 'Agents design the populated dashboard and forget that every new user meets the empty screen first. Explain what belongs here and offer one clear next action.',
-      promptPair: {
-        bad: 'build the dashboard',
-        good: 'design the empty state: explain what goes here, plus one action to start',
-        origin: 'card',
-        source: 'coding-vocab · stop-ugly-ui/empty-state.png'
-      },
-      aliases: ['blank screen', 'zero data state', 'first visit screen'],
-      symptoms: ['blank white page', 'looks broken when empty', 'no data yet'],
-      mattLink: { label: 'Matt v1.3.2 · Try layouts live with /prototype', href: 'index.html#skill=prototype' },
+      slug: 'code-review-loop',
+      chapterId: 'verification',
+      term: 'Reviewing and shipping a PR',
+      plainLabel: 'Fix cited findings once, then open a short picture-first PR',
+      source: 'Matt v1.3.2 · workflow guide',
+      shortMeaning: 'Review on two separate axes—repo standards and the spec—fix findings that cite a rule or spec line once, then stop and ship.',
+      body: 'Chasing an empty review report loops forever because each fix adds new lines to review. When opening the PR, skip verbose changelogs: show one small picture, before-and-after evidence, its [[two-way-door|reversibility]], and its [[blast-radius|blast radius]].',
+      aliases: ['code review', 'review', 'pr', 'pull request', 'ship', 'merge', 'diff', 'safe to publish', 'ready to deploy', 'publish', 'deploy', '/code-review', '/pr'],
+      symptoms: ['review found issues', 'how to write a pr', 'ready to ship', 'safe to publish', 'ready to deploy', 'should i re-run review'],
+      mattLink: { label: 'Matt v1.3.2 · Compare weak vs strong PRs in Craft Lab', href: 'craft.html#case=pr' },
       primaryAction: {
-        kind: 'copy',
-        label: 'Copy prompt line',
-        text: 'design the empty state: explain what goes here, plus one action to start',
-        textOrigin: 'card'
+        kind: 'route',
+        label: 'See Review findings route in Paths',
+        href: 'paths.html#path=review-dirty'
       }
     },
-
-    // 05 · Check the result (4)
     {
       slug: 'regression-test',
       chapterId: 'verification',
@@ -578,8 +695,8 @@
       shortMeaning: 'An automated check capturing a real past failure so later edits cannot reintroduce it.',
       body: 'A fix works today, then a later edit breaks the edge case again. Capture the exact failing input behind a clean [[seam|seam]] and confirm it fails first so it is not a [[tautological-check|tautological check]].',
       diagram: 'guides-sensors',
-      aliases: ['regression', 'lock in fix', 'sensors vs guides', 'feedback loop'],
-      symptoms: ['same bug came back', 'broke again later', 'keep it fixed'],
+      aliases: ['regression', 'lock in fix', 'sensors vs guides', 'feedback loop', 'test', 'tests', 'tdd', 'how do i test this'],
+      symptoms: ['same bug came back', 'broke again later', 'keep it fixed', 'how do i test this', 'how to test'],
       mattLink: { label: 'Matt v1.3.2 · Late-wake check in Pomodoro', href: 'pomodoro.html#step=6' },
       primaryAction: {
         kind: 'route',
@@ -595,8 +712,8 @@
       source: 'Burn Room',
       shortMeaning: 'Running a check against broken code or a bad input to prove the check can actually catch faults.',
       body: 'A test passes on both the new patch and yesterday’s broken code. Run the old bug through the check first so you know it distinguishes working behavior from a failure before trusting it as a [[regression-test|regression test]].',
-      aliases: ['known-bad test', 'mutant check', 'prove test can fail', 'consensus trap'],
-      symptoms: ['can this test actually fail', 'red before green', 'all reviewers agree'],
+      aliases: ['known-bad test', 'mutant check', 'prove test can fail', 'consensus trap', 'is it actually fixed'],
+      symptoms: ['can this test actually fail', 'is it actually fixed', 'actually fixed', 'really fixed', 'red before green', 'all reviewers agree'],
       mattLink: { label: 'Matt v1.3.2 · Red → green in /tdd', href: 'index.html#skill=tdd' },
       primaryAction: {
         kind: 'copy',
@@ -637,8 +754,8 @@
       source: 'Site definition',
       shortMeaning: 'A reversible change you can back out safely; a one-way door is costly or irreversible.',
       body: 'Naming whether a pull request is a two-way or one-way door—alongside its [[blast-radius|blast radius]]—tells human reviewers how carefully to scrutinize rollback steps before merging.',
-      aliases: ['one-way door', 'reversible change', 'rollback', 'merge danger'],
-      symptoms: ['hard to undo', 'can we revert', 'migration rollback'],
+      aliases: ['one-way door', 'reversible change', 'rollback', 'merge danger', 'can i undo this'],
+      symptoms: ['hard to undo', 'can i undo this', 'can we revert', 'migration rollback'],
       mattLink: { label: 'Matt v1.3.2 · /pr Merge Danger in Legacy', href: 'legacy.html#step=7' },
       primaryAction: {
         kind: 'route',
@@ -647,16 +764,52 @@
       }
     },
 
-    // 06 · Coordinate the work (3)
+    // 06 · Models & parallel work (5)
+    {
+      slug: 'effort-and-speed',
+      chapterId: 'models',
+      term: 'Effort & speed',
+      plainLabel: 'Thinking time and reply speed',
+      source: 'Burn Room',
+      shortMeaning: 'Effort budgets reasoning work. Speed sets how fast replies stream.',
+      body: 'The answer arrived sooner but missed the same edge case. Raising speed alone buys quicker output, not deeper thinking. Check [[plan-allowance-vs-paid-credits|which meter moves]] before repeating a fast run.',
+      aliases: ['effort', 'speed', 'thinking time', 'reasoning effort', 'effort levels', 'speed tiers'],
+      symptoms: ['fast missed edge case', 'shallow answer', 'quick but wrong'],
+      mattLink: { label: 'Think through branches with /grill-with-docs', href: 'index.html#skill=grill-with-docs' },
+      primaryAction: {
+        kind: 'copy',
+        label: 'Copy check prompt',
+        text: 'Slow down and compare the competing edge cases before editing code, then verify the chosen behavior with a runnable check.',
+        textOrigin: 'illustrative'
+      }
+    },
+    {
+      slug: 'plan-allowance-vs-paid-credits',
+      chapterId: 'models',
+      term: 'Plan allowance vs paid credits',
+      plainLabel: 'Included use and extra charges',
+      source: 'Burn Room',
+      shortMeaning: 'Included subscription usage and separately billed credits move on different meters.',
+      body: 'Your plan still shows time left, yet a credit balance fell. Fast tiers or extra modes can draw separate charges even inside an allowance window. Check your billing meter for the chosen [[effort-and-speed|speed]] before launching parallel runs.',
+      aliases: ['paid credits', 'billing', 'quota', 'allowance', '/fast billing', 'costing too much'],
+      symptoms: ['charged extra', 'costing too much', 'spending too much', 'too expensive', 'credit balance fell', '/fast billing', 'unexpected usage charge'],
+      mattLink: { label: 'Keep always-loaded text lean with /writing-for-agents', href: 'index.html#skill=writing-for-agents' },
+      primaryAction: {
+        kind: 'copy',
+        label: 'Copy pre-run check',
+        text: 'Before launching parallel or fast runs, confirm whether this setting draws from included plan allowance or separate paid credits.',
+        textOrigin: 'illustrative'
+      }
+    },
     {
       slug: 'subagent',
-      chapterId: 'orchestration',
+      chapterId: 'models',
       term: 'Subagent',
       plainLabel: 'A helper agent with its own empty chat',
       source: 'Burn Room',
       shortMeaning: 'A delegated worker that starts in a fresh context window, finishes one scoped job, and reports back.',
       body: 'Delegation keeps your main [[context-window|context window]] clean when the agent can handle a bounded task without you. Give parallel workers separate [[git-worktree|worktrees]] so they never collide.',
-      aliases: ['subagents', 'helper agent', 'delegation', 'fresh worker'],
+      aliases: ['subagents', 'helper agent', 'delegation', 'fresh worker', 'parallel'],
       symptoms: ['keep main chat clean', 'delegate side task', 'parallel worker'],
       mattLink: { label: 'Matt v1.3.2 · Subagent rung on Paths ladder', href: 'paths.html#path=context-full' },
       primaryAction: {
@@ -667,7 +820,7 @@
     },
     {
       slug: 'tracer-bullet',
-      chapterId: 'orchestration',
+      chapterId: 'models',
       term: 'Tracer bullet',
       plainLabel: 'The thinnest working path end to end',
       source: 'coding-vocab · prod-vocab',
@@ -679,7 +832,7 @@
         origin: 'card',
         source: 'coding-vocab · prod-vocab/HYoUQ53aoAAfcEY.png'
       },
-      aliases: ['vertical slice', 'thin slice', 'end to end slice'],
+      aliases: ['vertical slice', 'thin slice', 'end to end slice', 'tickets', '/to-tickets'],
       symptoms: ['layer by layer tickets', 'half-built layers', 'nothing testable end to end'],
       mattLink: { label: 'Matt v1.3.2 · Thin slices in Craft Lab', href: 'craft.html#case=tickets&pin=good-1' },
       primaryAction: {
@@ -691,7 +844,7 @@
     },
     {
       slug: 'default-effect',
-      chapterId: 'orchestration',
+      chapterId: 'models',
       term: 'Default effect',
       plainLabel: 'Most people keep whatever starts selected',
       source: 'coding-vocab · addicting-apps',
@@ -714,6 +867,13 @@
       }
     }
   ];
+
+  const STOP_WORDS = new Set([
+    'a', 'an', 'and', 'are', 'as', 'at', 'be', 'but', 'by', 'can', 'do', 'for',
+    'from', 'how', 'i', 'if', 'in', 'into', 'is', 'it', 'me', 'my', 'of', 'on',
+    'or', 'should', 'so', 'that', 'the', 'this', 'to', 'we', 'what', 'when',
+    'where', 'which', 'who', 'why', 'with', 'you', 'your'
+  ]);
 
   const bySlug = new Map(ENTRIES.map(entry => [entry.slug, entry]));
 
@@ -772,6 +932,14 @@
       .trim();
   }
 
+  function stem(token) {
+    if (token.length >= 6 && token.endsWith('ing')) return token.slice(0, -3);
+    if (token.length >= 5 && token.endsWith('ed')) return token.slice(0, -2);
+    if (token.length >= 5 && token.endsWith('es')) return token.slice(0, -2);
+    if (token.length >= 4 && token.endsWith('s') && !token.endsWith('ss')) return token.slice(0, -1);
+    return token;
+  }
+
   const searchIndex = ENTRIES.map(entry => ({
     entry,
     names: [entry.slug, entry.term, entry.plainLabel || '', ...(entry.aliases || [])].map(normalize).filter(Boolean),
@@ -782,6 +950,38 @@
     )
   }));
 
+  function tokenMatches(haystack, token) {
+    if (haystack.includes(token)) return true;
+    const s = stem(token);
+    return s !== token && haystack.includes(s);
+  }
+
+  function scoreItem(item, phrase, tokens) {
+    let score = 0;
+    const exactPhrase = item.names.includes(phrase) || item.symptoms.includes(phrase);
+    if (item.names.includes(phrase)) score += 120;
+    if (item.symptoms.includes(phrase)) score += 90;
+    if (!exactPhrase) {
+      if (item.names.some(name => name.includes(phrase))) score += 35;
+      if (item.symptoms.some(line => line.includes(phrase))) score += 30;
+    }
+    let matchedCount = 0;
+    for (const token of tokens) {
+      if (item.names.some(name => tokenMatches(name, token))) {
+        score += 10;
+        matchedCount++;
+      } else if (item.symptoms.some(line => tokenMatches(line, token))) {
+        score += 6;
+        matchedCount++;
+      } else if (tokenMatches(item.prose, token)) {
+        score += 2;
+        matchedCount++;
+      }
+    }
+    if (exactPhrase) matchedCount = tokens.length;
+    return { score, matchedCount };
+  }
+
   function search(query, chapterId) {
     const candidates = chapterId
       ? searchIndex.filter(item => item.entry.chapterId === chapterId)
@@ -790,28 +990,30 @@
     if (!raw) return candidates.map(item => item.entry);
     const phrase = normalize(raw);
     if (!phrase) return [];
-    const tokens = Array.from(new Set(phrase.split(' ')));
-    const scored = [];
+
+    const allTokens = Array.from(new Set(phrase.split(' ')));
+    const meaningful = allTokens.filter(t => !STOP_WORDS.has(t));
+    const tokens = meaningful.length ? meaningful : allTokens;
+
+    const exact = [];
+    const partial = [];
     for (const item of candidates) {
-      let score = 0;
-      if (item.names.includes(phrase)) score += 100;
-      if (item.symptoms.includes(phrase)) score += 60;
-      let matchedAll = true;
-      for (const token of tokens) {
-        if (item.names.some(name => name.includes(token))) score += 8;
-        else if (item.symptoms.some(line => line.includes(token))) score += 6;
-        else if (item.prose.includes(token)) score += 1;
-        else { matchedAll = false; break; }
+      const { score, matchedCount } = scoreItem(item, phrase, tokens);
+      if (matchedCount === tokens.length && score > 0) {
+        exact.push({ entry: item.entry, score });
+      } else if (tokens.length > 1 && matchedCount > 0 && score >= 6) {
+        partial.push({ entry: item.entry, score: score + matchedCount * 4 });
       }
-      if (matchedAll) scored.push({ entry: item.entry, score });
     }
-    scored.sort((a, b) => b.score - a.score);
-    return scored.map(item => item.entry);
+    const chosen = exact.length ? exact : partial;
+    chosen.sort((a, b) => b.score - a.score);
+    return chosen.map(item => item.entry);
   }
 
   const api = {
     CHAPTERS,
     SUGGESTIONS,
+    FALLBACK_CHIPS,
     TERM_TO_SLUG,
     DIAGRAMS,
     ENTRIES,

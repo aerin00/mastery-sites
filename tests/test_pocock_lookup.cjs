@@ -8,11 +8,11 @@ const vm = require('node:vm');
 const SITE_DIR = path.resolve(__dirname, '..', 'claude', 'pocock-skills-workflow');
 const Lookup = require(path.join(SITE_DIR, 'assets', 'lookup.js'));
 
-test('inventory has 27 unique entries across 6 chapters with valid metadata', () => {
+test('inventory has 34 unique entries across 6 chapters with valid metadata', () => {
   assert.equal(Lookup.CHAPTERS.length, 6);
-  assert.equal(Lookup.ENTRIES.length, 27);
+  assert.equal(Lookup.ENTRIES.length, 34);
   const slugs = new Set(Lookup.ENTRIES.map(e => e.slug));
-  assert.equal(slugs.size, 27);
+  assert.equal(slugs.size, 34);
 
   const chapterIds = new Set(Lookup.CHAPTERS.map(c => c.id));
   for (const entry of Lookup.ENTRIES) {
@@ -64,8 +64,45 @@ test('all 4 opening suggestions, 7 kit-term mappings, and 5 Harness diagrams res
   }
 });
 
-test('benchmark symptom and term queries rank expected entries first', () => {
+test('all 30 builder phrases and core technical queries rank expected entries first', () => {
   const cases = [
+    ['new app idea', 'new-idea'],
+    ['too big', 'new-idea'],
+    ['where do i start', 'new-idea'],
+    ['keep it simple', 'new-idea'],
+    ['just one feature', 'vague-prompt'],
+    ['fact check', 'verify-sources'],
+    ['cite sources', 'verify-sources'],
+    ['making things up', 'verify-sources'],
+    ['hallucinating', 'verify-sources'],
+    ['remember my rules', 'instruction-file-precedence'],
+    ['keep track across chats', 'fresh-session-handoff'],
+    ['move to another chat', 'fresh-session-handoff'],
+    ['looks ugly', 'ui-polish'],
+    ['too cluttered', 'ui-polish'],
+    ['blank screen', 'empty-state'],
+    ['confusing buttons', 'information-scent'],
+    ['hard to read', 'ui-polish'],
+    ['talk in plain english', 'agent-stalled'],
+    ['too technical', 'agent-stalled'],
+    ['stopped halfway', 'agent-stalled'],
+    ['keeps asking me', 'agent-stalled'],
+    ['changed too many files', 'drive-by-cleanup'],
+    ['going in circles', 'context-rot'],
+    ['hit my limit', 'context-window'],
+    ['costing too much', 'plan-allowance-vs-paid-credits'],
+    ['is it actually fixed', 'negative-control'],
+    ['how do i test this', 'regression-test'],
+    ['safe to publish', 'code-review-loop'],
+    ['can i undo this', 'two-way-door'],
+    ['ready to deploy', 'code-review-loop'],
+    ['new idea', 'new-idea'],
+    ['how do i start a new idea', 'new-idea'],
+    ['fix a bug', 'stubborn-bug'],
+    ['make it look clean', 'ui-polish'],
+    ['better prompt', 'vague-prompt'],
+    ['review', 'code-review-loop'],
+    ['stuck', 'agent-stalled'],
     ['forgets', 'context-rot'],
     ['forgets an old correction', 'context-rot'],
     ['always passes', 'tautological-check'],
