@@ -17,6 +17,6 @@ The tests enforce the site conventions: metadata, the All-sites bar, folder name
 - Add a page with `python import_site.py SRC.html category/slug --description "..."`. Leave the source file where it is until the live page is verified, then run the same command with `--archive`.
 - Scheduled jobs write these pages. Change the generator, never the page, and leave uncommitted changes in them alone:
   - `watchlist/repo-states`: `update_repo_states.py`, run by a GitHub Action.
-  - `astrology/merriman-market-watch`, `watchlist/amex-points`, `hermes/field-notes`: Hermes jobs whose generators live outside this repo. Tell Steven what needs to change instead of editing the page.
+  - `astrology/merriman-market-watch`, `hermes/field-notes`: Hermes jobs whose generators live outside this repo. Tell Steven what needs to change instead of editing the page.
 - Commit messages are a plain summary that names the site path.
 - Secrets never enter the repo.

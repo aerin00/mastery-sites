@@ -51,7 +51,7 @@ You can nest one level deep. Deeper nesting is not supported and not needed.
 | Natal and financial astrology                   | `astrology/` |
 | Oracle practice                                | `oracle/`  |
 | Personal health protocols and device routines   | `health/`  |
-| Live watchlists and scheduled-job pages (repo-states, amex-points) | `watchlist/` |
+| Live watchlists and scheduled-job pages (repo-states) | `watchlist/` |
 | Something new that doesn't fit any of the above  | make a new category folder |
 
 When in doubt, start a new category folder. A sparse category is better than a wrong one.
