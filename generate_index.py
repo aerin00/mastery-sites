@@ -842,7 +842,7 @@ def main():
         return
 
     out = root / "index.html"
-    out.write_text(html, encoding="utf-8")
+    out.write_text(html, encoding="utf-8", newline="\n")
     print(f"Wrote {out} with {len(entries)} site{'s' if len(entries) != 1 else ''}.")
 
 

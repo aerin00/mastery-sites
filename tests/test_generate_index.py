@@ -187,3 +187,16 @@ class ImportSiteTests(unittest.TestCase):
                  self.assertRaises(SystemExit):
                 self.m.main()
             self.assertEqual(list(root.iterdir()), [])
+
+    def test_writes_lf_line_endings(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / 'repo'
+            root.mkdir()
+            src = Path(d) / 'page.html'
+            src.write_bytes(self.src.replace('\n', '\r\n').encode('utf-8'))
+            self._run(root, str(src), 'shared/page', '--description', 'd')
+            dest = root / 'shared' / 'page' / 'index.html'
+            self.assertNotIn(b'\r\n', dest.read_bytes())
+            with mock.patch.object(sys, 'argv', ['generate_index.py', '--root', str(root)]):
+                g.main()
+            self.assertNotIn(b'\r\n', (root / 'index.html').read_bytes())

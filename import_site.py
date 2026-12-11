@@ -161,7 +161,7 @@ def main():
     page = build_page(src_text, args.description, args.tags, args.pinned, ingested)
     created = [d for d in (dest.parent, dest.parent.parent) if not d.exists()]
     dest.parent.mkdir(parents=True)
-    dest.write_text(page, encoding="utf-8")
+    dest.write_text(page, encoding="utf-8", newline="\n")
     print(f"wrote {dest.relative_to(ROOT)}")
 
     try:

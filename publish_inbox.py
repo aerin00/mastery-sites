@@ -216,7 +216,7 @@ def main():
         text = src.read_text(encoding="utf-8")
         dupe = deployed.get(fingerprint(text))
         if dupe:  # import_site.py would refuse it mid-run, after earlier pages were imported
-            skipped.append((src, f"already published as {dupe.parent.relative_to(ROOT)}; delete it from inbox/"))
+            skipped.append((src, f"already published as {dupe.parent.relative_to(ROOT).as_posix()}; delete it from inbox/"))
             continue
         fp = fingerprint(text)
         try:
@@ -236,7 +236,7 @@ def main():
         taken.add(f"{plan['category']}/{plan['slug']}")
         plans.append((src, text, plan))
 
-    plans_file.write_text(json.dumps(kept, indent=1), encoding="utf-8")
+    plans_file.write_text(json.dumps(kept, indent=1), encoding="utf-8", newline="\n")
     for src, text, p in plans:
         print(f"\n{src.name}\n  -> {p['category']}/{p['slug']}\n  {p['description']}\n  tags: {', '.join(p['tags']) or '-'}")
     for src, reason in skipped:

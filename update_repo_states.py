@@ -286,7 +286,7 @@ def main(argv: list[str]) -> int:
         sys.stdout.write(html)
         return 0
     PAGE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    PAGE_PATH.write_text(html, encoding="utf-8")
+    PAGE_PATH.write_text(html, encoding="utf-8", newline="\n")
     print(f"repo-states: {len(repos)} repos -> {PAGE_PATH} (refreshed {now:%Y-%m-%d %H:%M UTC})")
     return 0
 
