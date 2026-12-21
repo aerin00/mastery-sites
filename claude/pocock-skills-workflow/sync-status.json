@@ -3,7 +3,7 @@
   "repo_url": "https://github.com/mattpocock/skills",
   "release_tag": "v1.3.2",
   "release_published": "2026-10-29T10:27:41Z",
-  "checked_at": "2026-12-15T11:47:42Z",
+  "checked_at": "2026-12-21T22:20:28Z",
   "in_sync": true,
   "mapped_count": 27,
   "upstream_core_count": 27,
@@ -42,8 +42,8 @@
       "writing-for-agents"
     ],
     "in_progress": [
-      "chief-of-staff",
       "claude-handoff",
+      "ea",
       "loop-me",
       "perfect-docs",
       "setup-ts-deep-modules",
