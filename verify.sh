@@ -15,7 +15,7 @@ done
 "$PYTHON" -m unittest discover -s tests
 node tests/test_index.cjs index.html
 
-# Pinned, so a new linter release cannot turn the checks red. Settings are in pyproject.toml.
+# Pinned, so a new linter release cannot turn the checks red. Settings are in ruff.toml and pyrightconfig.json.
 if command -v uvx >/dev/null; then
   uvx ruff@0.17.8 check --no-cache .
   PYRIGHT_PYTHON_IGNORE_WARNINGS=1 uvx pyright@1.1.411 # no "new version" notice

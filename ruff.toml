@@ -1,15 +1,10 @@
-# Settings for the linters verify.sh runs. This repository is not a package.
-
-[tool.ruff]
+# Settings for the linter verify.sh runs. Not in pyproject.toml: Cloudflare's build installs
+# dependencies by itself, and the one deploy that had a pyproject.toml failed.
 target-version = "py312"
 
-[tool.ruff.lint]
+[lint]
 preview = true
 explicit-preview-rules = true
 # Mistakes only, no style: undefined names, likely bugs, unchecked subprocesses and
 # files opened without an encoding (which breaks on Windows).
 select = ["E9", "F", "B", "PLE", "PLW1510", "PLW1514"]
-
-[tool.pyright]
-include = ["*.py", "tests"]
-pythonVersion = "3.12"

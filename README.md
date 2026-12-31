@@ -14,7 +14,8 @@ mastery-sites/
 ├── update_pocock_sync.py   ← refreshes claude/pocock-skills-workflow/sync-status.json
 ├── check_health.py         ← reports what needs a person: stopped jobs, failed workflows, an expiring token
 ├── verify.sh               ← runs every check: tests, lint, types
-├── pyproject.toml          ← lint and type-check settings
+├── ruff.toml               ← lint settings
+├── pyrightconfig.json      ← type-check settings
 ├── tests/                  ← Python unit tests and Node harnesses
 ├── .github/workflows/      ← checks on every push, the scheduled refreshes, the health watch
 ├── .assetsignore           ← keeps repo-only files off the public site
@@ -168,7 +169,7 @@ Category dot colors and per-category blurbs live in `generate_index.py` (`CATEGO
 bash verify.sh
 ```
 
-This one command runs the tests, then ruff and pyright (settings in `pyproject.toml`). The tests need only the standard library, Node and git. The linters need [uv](https://docs.astral.sh/uv/) and are skipped with a message when it is missing. `.github/workflows/test.yml` runs everything, linters included, on every push and pull request, on Linux and Windows. These checks do not replace looking at the page in a browser.
+This one command runs the tests, then ruff and pyright (settings in `ruff.toml` and `pyrightconfig.json`). The tests need only the standard library, Node and git. The linters need [uv](https://docs.astral.sh/uv/) and are skipped with a message when it is missing. `.github/workflows/test.yml` runs everything, linters included, on every push and pull request, on Linux and Windows. These checks do not replace looking at the page in a browser.
 
 A push deploys even when the checks fail, because Cloudflare does not wait for them. Run `bash verify.sh` before you push.
 
@@ -190,6 +191,7 @@ The other test files cover one script or page each. When something new breaks, a
 
 - a scheduled page that stopped updating
 - a workflow that failed on `main` (scheduled ones must fail twice in a row)
+- a push that Cloudflare failed to deploy
 - `REPO_STATES_TOKEN` expiring, from 14 days before
 - a new or removed skill in mattpocock/skills
 - a live page that does not load, or a repo-only file that is public
@@ -236,4 +238,4 @@ The production site is deployed by **Cloudflare Workers Builds** from `origin/ma
 
 Regenerate and commit the root index before pushing. Check the GitHub commit's `Workers Builds: mastery-sites` result and verify the live homepage and changed site paths before considering deployment complete. Build settings are managed outside this repository; nothing here changes them.
 
-The build publishes the whole repository root, so `.assetsignore` (gitignore syntax) keeps `.git`, `.github/`, the Python tooling, `tests/`, and this README off the public site. Add any new repo-only file at the root to it; the tests name any file you miss.
+The build publishes the whole repository root, so `.assetsignore` (gitignore syntax) keeps `.git`, `.github/`, the Python tooling, `tests/`, and this README off the public site. Add any new repo-only file at the root to it; the tests name any file you miss. The build also installs dependencies by itself, so keep package manifests (npm, pip and the like) out of the root; the tests check that too.

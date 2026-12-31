@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report what needs a person: stopped jobs, failed workflows, an expiring token, a broken live site.
+"""Report what needs a person: stopped jobs, failed workflows or deploys, an expiring token, a broken live site.
 
 Every past outage of this site was silent. The daily jobs stopped for days, once because a token
 expired, and nothing said so. .github/workflows/health.yml runs this script daily and after every
@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from generate_index import collect
-from publish_inbox import LIVE_BASE
+from publish_inbox import CHECK_NAME, LIVE_BASE
 
 ROOT = Path(__file__).resolve().parent
 HERMES = "its Hermes job, which runs outside this repository"
@@ -46,6 +46,7 @@ TOKEN_WARN_DAYS = 14
 # Must never be served; .assetsignore keeps them off the site.
 PRIVATE = (".git/HEAD", ".git/config", ".github/workflows/test.yml", "wrangler.jsonc", "README.md",
            "generate_index.py", "tests/test_index.cjs")
+FAILED = {"failure", "timed_out", "startup_failure"}
 LABEL = "needs-person"
 TITLE = "Mastery Sites needs a person"
 RETRY_SECONDS = 60
@@ -99,11 +100,19 @@ def failed_workflows() -> list[Problem]:
                                                                 f"inactivity. Enable it at {flow['html_url']}."))
         runs = json.loads(run("gh", "api", f"repos/{{owner}}/{{repo}}/actions/workflows/{flow['id']}/runs"
                                            "?branch=main&status=completed&per_page=2"))["workflow_runs"]
-        failed = [r["conclusion"] in {"failure", "timed_out", "startup_failure"} for r in runs]
+        failed = [r["conclusion"] in FAILED for r in runs]
         if failed and (all(failed) and len(failed) == 2 if runs[0]["event"] == "schedule" else failed[0]):
             problems.append(Problem(f"failed:{flow['path']}", f"The `{flow['name']}` workflow failed: "
                                                               f"{runs[0]['html_url']}"))
     return problems
+
+
+def failed_deploy() -> list[Problem]:
+    """The newest commit on main did not deploy. Pages still load, but they are the old version."""
+    checks = json.loads(run("gh", "api", "repos/{owner}/{repo}/commits/main/check-runs"))["check_runs"]
+    return [Problem("failed-deploy", f"Cloudflare did not deploy {c['head_sha'][:7]}, so the live site is out of date. "
+                                     f"Build log: {c['details_url']}")
+            for c in checks if c["name"] == CHECK_NAME and c["conclusion"] in FAILED]
 
 
 def expiring_token(now: dt.datetime, token: str) -> list[Problem]:
@@ -205,6 +214,7 @@ def main() -> int:
         "stopped jobs": lambda: stopped_jobs(ROOT, now),
         "upstream drift": lambda: upstream_drift(ROOT),
         "failed workflows": failed_workflows,
+        "failed deploy": failed_deploy,
         "token expiry": lambda: expiring_token(now, os.environ.get("REPO_STATES_TOKEN", "")),
     }
     if args.live:

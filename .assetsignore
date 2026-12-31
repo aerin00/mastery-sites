@@ -12,4 +12,5 @@
 /inbox/
 /.gitattributes
 /verify.sh
-/pyproject.toml
+/ruff.toml
+/pyrightconfig.json

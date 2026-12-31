@@ -79,6 +79,14 @@ class WorkflowTests(unittest.TestCase):
     def test_workflow_disabled_by_github_is_reported(self):
         self.assertEqual(self._problems([], 'disabled_inactivity'), ['disabled:.github/workflows/x.yml'])
 
+    def test_failed_deploy_is_reported_and_a_running_one_is_not(self):
+        for name, conclusion, expected in ((h.CHECK_NAME, 'failure', ['failed-deploy']), (h.CHECK_NAME, 'success', []),
+                                           (h.CHECK_NAME, None, []), ('test (ubuntu-latest)', 'failure', [])):
+            checks = [{'name': name, 'conclusion': conclusion, 'head_sha': '4f14d583c844', 'details_url': 'log'}]
+            with self.subTest(name=name, conclusion=conclusion), \
+                 mock.patch.object(h, 'run', return_value=json.dumps({'check_runs': checks})):
+                self.assertEqual([p.key for p in h.failed_deploy()], expected)
+
 
 class TokenTests(unittest.TestCase):
     def _problems(self, expires=None, error=None):

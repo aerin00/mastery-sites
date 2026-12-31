@@ -154,6 +154,13 @@ class RepositoryTests(unittest.TestCase):
         exposed = sorted(n for n in top_level if not any(fnmatch(n, p) for p in patterns))
         self.assertEqual(exposed, [], 'add these to .assetsignore')
 
+    def test_cloudflare_finds_nothing_to_install(self):
+        """Its build installs dependencies by itself. The first deploy with a pyproject.toml failed (2026-12-31)."""
+        manifests = {'pyproject.toml', 'requirements.txt', 'setup.py', 'setup.cfg', 'Pipfile', 'poetry.lock', 'uv.lock',
+                     'package.json', 'Gemfile', 'go.mod'}
+        self.assertEqual(sorted(p.name for p in ROOT.iterdir() if p.name in manifests), [],
+                         'keep tool settings in their own files, e.g. ruff.toml')
+
     def test_links_between_pages_resolve(self):
         """Remove or move a site and every link to it must follow."""
         self.assertEqual(dead_links(ROOT), [])

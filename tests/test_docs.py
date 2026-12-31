@@ -15,7 +15,7 @@ import publish_inbox
 import update_repo_states
 
 DOCS = ('README.md', 'AGENTS.md', 'CLAUDE.md')
-CODE_FILE_RE = re.compile(r'[\w.-]+\.(?:py|sh|cjs|yml|toml|md)')
+CODE_FILE_RE = re.compile(r'[\w.-]+\.(?:py|sh|cjs|yml|toml|json|md)')
 
 
 def section(text: str, heading: str) -> str:
@@ -60,7 +60,7 @@ def layout_problems(root: Path, text: str) -> list[str]:
         listed.add(path)
         if '<' not in path and not (root / path).exists():  # <category> and <site-slug> are placeholders
             problems.append(f'Layout lists {path}, which does not exist')
-    scripts = {p.name for p in root.iterdir() if p.suffix in {'.py', '.sh', '.toml', '.md'}}
+    scripts = {p.name for p in root.iterdir() if p.suffix in {'.py', '.sh', '.toml', '.json', '.md'}}
     return problems + [f'Layout is missing {n}' for n in sorted(scripts - listed)]
 
 

@@ -59,8 +59,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('fetch-depth: 0', workflows(ROOT)['health.yml'])
 
     def test_every_workflow_uses_the_supported_python(self):
-        wanted = re.search(r'^pythonVersion = "(.+)"$', (ROOT / 'pyproject.toml').read_text(encoding='utf-8'),
-                           re.MULTILINE)
+        wanted = re.search(r'"pythonVersion": "(.+)"', (ROOT / 'pyrightconfig.json').read_text(encoding='utf-8'))
         self.assertIsNotNone(wanted)
         for name, text in workflows(ROOT).items():
             with self.subTest(workflow=name):
