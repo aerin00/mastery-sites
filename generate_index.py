@@ -22,9 +22,10 @@ its own index.html:
     ingested: 2026-09-10T16:27:00-07:00
     -->
 
-All fields are optional. A missing block (or missing field) falls back
-to description "", tags [], pinned false, ingestion unknown, and the layout degrades gracefully
-(no description line, no tag chips, no TAGS rail section). Titles come from
+The generator degrades gracefully when a field is missing: description "",
+tags [], pinned false, ingestion unknown (no description line, no tag chips,
+no TAGS rail section). lint() is stricter: it wants a description and an
+ingested date on every site, and the test suite runs it. Titles come from
 each page's <title> element; the prettified folder name is the fallback.
 
 Order
@@ -43,6 +44,8 @@ Usage:
     python generate_index.py            # write index.html into --root
     python generate_index.py --root DIR
     python generate_index.py --dry-run  # print HTML instead of writing
+    python generate_index.py --strict   # exit non-zero if a site fails lint()
+    python generate_index.py --no-lint  # skip lint()
     (--titles is accepted for backward compatibility; titles are always read.)
 """
 import argparse
@@ -205,16 +208,22 @@ HOMEBAR_FIRST_RE = re.compile(
     re.IGNORECASE | re.DOTALL)
 CATEGORY_NAME_RE = re.compile(r"[a-z0-9]+")
 SLUG_NAME_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+# Page CSS for a bare `nav` also hits the bar. It once stretched the bar over the whole
+# screen and once hid it, so the bar's own rule must undo it (import_site.HOMEBAR does).
+STYLE_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.IGNORECASE | re.DOTALL)
+BARE_NAV_RE = re.compile(r"(?:^|[\s,;{}>/])nav\s*(?:,[^{}]*)?\{")
+HOMEBAR_RULE_RE = re.compile(r"#" + HOMEBAR_ID + r"\s*\{([^}]*)\}")
+HOMEBAR_RESETS = ("height:auto", "max-height:none", "overflow:visible", "margin:0", "transition:none")
 
 
 def lint(root: Path, entries: list) -> list[str]:
     """Return human-readable warnings for sites missing required metadata.
 
     Checks: front-matter description, ingested date, the All-sites bar as
-    the first child of <body>, lowercase folder names, nesting depth, and
-    a known category (one with a dot colour and a blurb, and not named
-    after a built-in nav view). Never raises; main() decides whether
-    warnings are fatal (--strict)."""
+    the first child of <body> and safe from the page's own nav CSS,
+    lowercase folder names, nesting depth, and a known category (one with a
+    dot colour and a blurb, and not named after a built-in nav view). Never
+    raises; main() decides whether warnings are fatal (--strict)."""
     problems = []
     for e in entries:
         text = (root / e["href"]).read_text(encoding="utf-8", errors="ignore")
@@ -227,6 +236,11 @@ def lint(root: Path, entries: list) -> list[str]:
             problems.append(f"{where}: missing All-sites bar (#{HOMEBAR_ID})")
         elif not HOMEBAR_FIRST_RE.search(text):
             problems.append(f"{where}: All-sites bar (#{HOMEBAR_ID}) is not the first child of <body>")
+        css = "\n".join(STYLE_RE.findall(text))
+        rules = " ".join(HOMEBAR_RULE_RE.findall(css))
+        if HOMEBAR_ID in text and BARE_NAV_RE.search(css) and any(r not in rules for r in HOMEBAR_RESETS):
+            problems.append(f"{where}: the page's CSS for `nav` also styles the All-sites bar; "
+                            "copy the bar and its style from HOMEBAR in import_site.py")
         for kind, name, pattern in (("category", e["category"], CATEGORY_NAME_RE),
                                     ("site folder", e["slug"], SLUG_NAME_RE)):
             if name != "Sites" and not pattern.fullmatch(name):
@@ -838,7 +852,7 @@ def main():
     html = build_html(entries)
 
     if args.dry_run:
-        print(html)
+        sys.stdout.buffer.write(html.encode("utf-8"))  # piped output on Windows is cp1252, which lacks the star
         return
 
     out = root / "index.html"

@@ -6,8 +6,9 @@
 For each inbox/*.html page the script picks a category, folder name,
 description and tags, shows the plan, and waits for "y". Then it:
   1. runs import_site.py for each page (which regenerates the index),
-  2. runs the full test suite and stops before committing if anything fails,
-  3. commits only the new site folders and index.html, pulls, and pushes,
+  2. runs the tests and stops before committing if anything fails,
+  3. commits only the new site folders and index.html and pushes (if another
+     job pushed meanwhile, it rebases and pushes again),
   4. waits for the Workers Builds check and fetches each live URL,
   5. moves each source into inbox/archive/ once its live page is verified.
 
@@ -23,6 +24,7 @@ inbox/ is gitignored and skipped by the generator, so drafts never deploy.
 """
 import argparse
 import html
+import io
 import json
 import os
 import re
@@ -40,6 +42,7 @@ ROOT = Path(__file__).resolve().parent
 INBOX = ROOT / "inbox"
 PLANS_NAME = ".plans.json"  # in INBOX: page fingerprint -> plan, so the real run repeats the dry run
 LIVE_BASE = "https://mastery-sites.stenguye.workers.dev"
+USER_AGENT = "mastery-sites-publish/1.0"  # Cloudflare answers 403 to urllib's default
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "~anthropic/claude-haiku-latest"
 CHECK_NAME = "Workers Builds: mastery-sites"
@@ -99,12 +102,12 @@ def llm_plan(text: str, categories: list[str], model: str, key: str) -> dict:
     req = urllib.request.Request(
         OPENROUTER_URL, data=json.dumps(body).encode("utf-8"),
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
-                 "X-Title": "mastery-sites publish_inbox"})
+                 "User-Agent": USER_AGENT, "X-Title": "mastery-sites publish_inbox"})
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
             content = json.load(r)["choices"][0]["message"]["content"]
     except urllib.error.HTTPError as exc:
-        raise ValueError(f"OpenRouter returned HTTP {exc.code}: {exc.read()[:300]!r}")
+        raise ValueError(f"OpenRouter returned HTTP {exc.code}: {exc.read()[:300]!r}") from exc
     m = re.search(r"\{.*\}", content, re.DOTALL)  # tolerate code fences around the JSON
     if not m:
         raise ValueError(f"LLM reply was not JSON: {content[:200]!r}")
@@ -181,8 +184,7 @@ def wait_for_deploy(sha: str, timeout: int = 600) -> str:
 
 def live_ok(path: str, title: str) -> bool:
     try:
-        # Cloudflare answers 403 to urllib's default User-Agent
-        req = urllib.request.Request(f"{LIVE_BASE}/{path}/", headers={"User-Agent": "mastery-sites-publish/1.0"})
+        req = urllib.request.Request(f"{LIVE_BASE}/{path}/", headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status == 200 and title in html.unescape(r.read().decode("utf-8", "ignore"))
     except (urllib.error.URLError, TimeoutError):
@@ -195,6 +197,8 @@ def main():
     ap.add_argument("--yes", action="store_true", help="Skip the confirmation prompt.")
     ap.add_argument("--local", action="store_true", help="Send nothing to OpenRouter; use category--slug.html names.")
     args = ap.parse_args()
+    if isinstance(sys.stdout, io.TextIOWrapper):  # piped output on Windows is cp1252: escape what it lacks
+        sys.stdout.reconfigure(errors="backslashreplace")
 
     sources = sorted(INBOX.glob("*.html")) if INBOX.is_dir() else []
     if not sources:
@@ -237,7 +241,7 @@ def main():
         plans.append((src, text, plan))
 
     plans_file.write_text(json.dumps(kept, indent=1), encoding="utf-8", newline="\n")
-    for src, text, p in plans:
+    for src, _, p in plans:
         print(f"\n{src.name}\n  -> {p['category']}/{p['slug']}\n  {p['description']}\n  tags: {', '.join(p['tags']) or '-'}")
     for src, reason in skipped:
         print(f"\nSKIP {src.name}: {reason}")
@@ -258,9 +262,9 @@ def main():
 
     try:
         run_tests()
-    except subprocess.CalledProcessError:
+    except subprocess.CalledProcessError as exc:
         raise SystemExit("tests failed; new sites are imported but not committed. "
-                         "Fix them, or remove the new folders and run python generate_index.py")
+                         "Fix them, or remove the new folders and run python generate_index.py") from exc
 
     run(["git", "add", "index.html", *[t for _, t, _ in targets]])
     names = ", ".join(t for _, t, _ in targets)
@@ -280,8 +284,7 @@ def main():
                          "import_site.py SRC TARGET --archive for each verified page")
     for src, target, title in targets:
         if live_ok(target, title):
-            run([sys.executable, "import_site.py", str(src), target, "--description", "-", "--archive"],
-                capture_output=True)
+            run([sys.executable, "import_site.py", str(src), target, "--archive"], capture_output=True)
             print(f"live  {LIVE_BASE}/{target}/  (source archived)")
         else:
             print(f"NOT VERIFIED  {LIVE_BASE}/{target}/  (source left in inbox/)")

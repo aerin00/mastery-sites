@@ -44,14 +44,13 @@ class IngestionMetadataTests(unittest.TestCase):
                 '<title>Example</title>', encoding='utf-8')
             entries = g.collect(root)
             output = g.build_html(entries)
-            payload = json.loads(re.search(r'const SITES = (.*?);\n', output)[1])
+            match = re.search(r'const SITES = (.*?);\n', output)
+            assert match
+            payload = json.loads(match[1])
             self.assertEqual(payload[0].get('ingested_date'), '2026-09-10')
             self.assertEqual(payload[0].get('ingested_sort'), '2026-09-10T23:27:00+00:00')
             self.assertIn('datetime="2026-09-10"', output)
 
-
-if __name__ == '__main__':
-    unittest.main()
 
 
 class LintTests(unittest.TestCase):
@@ -99,22 +98,20 @@ class ImportSiteTests(unittest.TestCase):
         self.assertEqual(g.parse_front_matter(out)['tags'], ['a', 'b'])
 
     def test_homebar_resets_page_nav_rules(self):
-        # Pages often style bare `nav` (height:100vh, max-height:0, flex); the bar's id rule must undo that.
+        # Pages often style bare `nav` (height:100vh, max-height:0, flex); lint() requires these resets there.
         style = self.m.HOMEBAR.split('#ms-homebar{', 1)[1].split('}', 1)[0]
-        for decl in ['height:auto', 'max-height:none', 'overflow:visible', 'margin:0', 'transition:none']:
+        for decl in g.HOMEBAR_RESETS:
             self.assertIn(decl, style)
         self.assertLess(style.index('border:0'), style.index('border-bottom:'))
         self.assertIn('#ms-homebar a{display:inline;margin:0;padding:0;border:0', self.m.HOMEBAR)
-        for page in Path(__file__).resolve().parents[1].glob('*/*/index.html'):
-            text = page.read_text(encoding='utf-8')
-            if '<style>#ms-homebar{' in text:
-                with self.subTest(page=str(page)):
-                    self.assertIn('<style>#ms-homebar{height:auto;', text)
 
     def test_fingerprint_ignores_injected_metadata(self):
-        out = self.m.build_page(self.src, 'desc', '', False, '2026-09-21')
-        self.assertEqual(self.m.fingerprint(out), self.m.fingerprint(self.src))
-        self.assertNotEqual(self.m.fingerprint(out), self.m.fingerprint(self.src + '<!-- x -->'))
+        # The newline after <body> matters: removing the bar also removes it.
+        for src in (self.src, self.src.replace('<p>', '\n<p>')):
+            with self.subTest(src=src):
+                out = self.m.build_page(src, 'desc', '', False, '2026-09-21')
+                self.assertEqual(self.m.fingerprint(out), self.m.fingerprint(src))
+                self.assertNotEqual(self.m.fingerprint(out), self.m.fingerprint(src + '<!-- x -->'))
 
     def test_rejects_source_without_title_or_body(self):
         with self.assertRaises(SystemExit):
@@ -149,9 +146,9 @@ class ImportSiteTests(unittest.TestCase):
                 self._run(root, *args)
             self.assertIn('re-run with --archive', str(stop.exception))
 
-            # The documented second run only archives; it does not re-import.
+            # The second run only archives; it does not re-import and needs no description.
             before = dest.read_text(encoding='utf-8')
-            self.assertFalse(self._run(root, *args, '--archive').called)
+            self.assertFalse(self._run(root, *args[:2], '--archive').called)
             self.assertEqual(dest.read_text(encoding='utf-8'), before)
             self.assertFalse(src.exists())
             self.assertTrue((inbox / 'archive' / 'page.html').exists())
@@ -176,9 +173,10 @@ class ImportSiteTests(unittest.TestCase):
             src = Path(d) / 'page.html'
             src.write_text(self.src, encoding='utf-8')
             args = [str(src), 'shared/page', '--description', 'd']
-            with self.assertRaises(SystemExit):
-                self._run(root, *args, '--ingested', 'yesterday')
-            self.assertEqual(list(root.iterdir()), [])
+            for bad in ([*args, '--ingested', 'yesterday'], args[:2]):
+                with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                    self._run(root, *bad)
+                self.assertEqual(list(root.iterdir()), [])
 
             failure = self.m.subprocess.CalledProcessError(1, 'generate_index.py')
             with mock.patch.object(self.m, 'ROOT', root), \

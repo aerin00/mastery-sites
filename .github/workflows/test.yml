@@ -1,7 +1,8 @@
 name: Tests
 
-# Runs the full suite on every push and pull request, so a broken convention
+# Runs verify.sh on every push and pull request, so a broken convention
 # is reported on the commit instead of waiting for the next scheduled job.
+# Windows is included because pages are also imported and published from there.
 
 on:
   push:
@@ -12,15 +13,31 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.x"
+          python-version: "3.12"
 
-      - name: Tests
+      - name: Install uv, which runs the pinned linters
+        run: pip install uv==0.13.5
+
+      - name: Tests, lint and types
+        env:
+          REQUIRE_LINT: "1"
+        run: bash verify.sh
+
+      # The scheduled jobs commit whatever is in the tree, so tests must not write to it.
+      - name: Checkout is still clean
         run: |
-          python -m unittest discover -s tests -v
-          node tests/test_index.cjs index.html
+          git status --porcelain --ignored
+          test -z "$(git status --porcelain --ignored)"

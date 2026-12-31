@@ -1,9 +1,11 @@
 """Stdlib regression tests for the repo-states watchlist generator."""
 import datetime as dt
+import io
 import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import update_repo_states as u
@@ -83,6 +85,15 @@ class RenderTests(unittest.TestCase):
     def test_empty_description_row_renders(self):
         html = u.render_page([repo("bare", "2026-10-01T00:00:00Z")], NOW)
         self.assertIn("bare", html)
+
+    def test_dry_run_survives_a_windows_pipe(self):
+        """Piped output on Windows is cp1252, which lacks characters the page uses."""
+        out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        repos = [repo("r", "2026-10-01T00:00:00Z", description="a \u2192 b")]
+        with mock.patch.object(u, "resolve_token", return_value="t"), \
+             mock.patch.object(u, "fetch_repos", return_value=repos), mock.patch.object(sys, "stdout", out):
+            self.assertEqual(u.main(["--dry-run"]), 0)
+        self.assertIn("a \u2192 b", out.buffer.getvalue().decode("utf-8"))  # type: ignore[attr-defined]
 
 
 if __name__ == "__main__":

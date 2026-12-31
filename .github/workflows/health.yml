@@ -1,0 +1,46 @@
+name: Health
+
+# Opens one issue when something needs a person and closes it when nothing does.
+# Runs daily, and after every other workflow so a failure is reported the same day.
+# See check_health.py for what is checked.
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # after the day's jobs, which GitHub can start hours late
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - "Tests"
+      - "Check mattpocock/skills upstream sync"
+      - "Update repo-states watchlist"
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+concurrency:
+  group: health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0 # page ages come from git history
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # Live pages are requested on the daily run only: right after a push the deploy is still running.
+      - name: Check and update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_STATES_TOKEN: ${{ secrets.REPO_STATES_TOKEN }}
+        run: python check_health.py --issue ${{ github.event_name != 'workflow_run' && '--live' || '' }}

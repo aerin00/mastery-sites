@@ -5,7 +5,7 @@ name: Check mattpocock/skills upstream sync
 
 on:
   schedule:
-    - cron: "0 15 * * 1" # Mondays 08:00 America/Vancouver
+    - cron: "0 15 * * 1" # Mondays 08:00 in Vancouver (UTC-7); GitHub can start it hours late
   workflow_dispatch:
 
 permissions:
@@ -19,11 +19,11 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.x"
+          python-version: "3.12"
 
       - name: Refresh sync-status.json from mattpocock/skills
         env:
@@ -31,9 +31,7 @@ jobs:
         run: python update_pocock_sync.py
 
       - name: Tests
-        run: |
-          python -m unittest discover -s tests -v
-          node tests/test_index.cjs index.html
+        run: bash verify.sh
 
       - name: Commit and push if changed
         run: |

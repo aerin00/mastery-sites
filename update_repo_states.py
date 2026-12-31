@@ -20,7 +20,7 @@ Usage:
     python update_repo_states.py            # fetch and write the page
     python update_repo_states.py --dry-run  # print HTML instead of writing
 
-Token resolution: GH_TOKEN / GITHUB_TOKEN env var, else `gh auth token`.
+Token: the first of TOKEN_VARS that is set, else `gh auth token`.
 """
 import argparse
 import datetime as dt
@@ -36,13 +36,17 @@ from pathlib import Path
 API_BASE = "https://api.github.com"
 PAGE_PATH = Path("watchlist/repo-states/index.html")
 
-# Fixed first-ingest timestamp; preserve on every update (README rule 4).
+# Fixed first-ingest timestamp; preserve on every update (README, "Adding a new site").
 INGESTED = "2026-10-02T14:18:10-07:00"
 
 FRESH_DAYS = 7       # pushed within N days -> green
 ACTIVE_DAYS = 30      # within N days -> default text
 DORMANT_DAYS = 90     # within N days -> amber; older -> dim/grey
 STALE_DAYS = 2        # page shows a warning once its data is this old
+
+# REPO_STATES_TOKEN comes first: the Actions GITHUB_TOKEN is scoped to this repository
+# and gets HTTP 403 when listing the owner's other repos.
+TOKEN_VARS = ("REPO_STATES_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
 
 FONTS_URL = (
     "https://fonts.googleapis.com/css2?"
@@ -53,14 +57,8 @@ FONTS_URL = (
 
 
 def resolve_token() -> str:
-    """Return a GitHub API token from env, falling back to gh auth token.
-
-    REPO_STATES_TOKEN comes first: the Actions GITHUB_TOKEN is scoped to
-    this repository only and gets HTTP 403 when listing the owner's
-    other repos, so the workflow needs a token with metadata read on
-    all of them (see README of this script).
-    """
-    for var in ("REPO_STATES_TOKEN", "GH_TOKEN", "GITHUB_TOKEN"):
+    """Return a GitHub API token from TOKEN_VARS, falling back to gh auth token."""
+    for var in TOKEN_VARS:
         if os.environ.get(var):
             return os.environ[var]
     try:
@@ -73,7 +71,7 @@ def resolve_token() -> str:
         )
         return out.stdout.strip()
     except (subprocess.SubprocessError, OSError) as exc:
-        raise RuntimeError("no token: set GH_TOKEN or run `gh auth login`") from exc
+        raise RuntimeError(f"no token: set {TOKEN_VARS[0]} or run `gh auth login`") from exc
 
 
 def fetch_repos(token: str) -> list[dict]:
@@ -283,7 +281,7 @@ def main(argv: list[str]) -> int:
 
     html = render_page(repos, now)
     if args.dry_run:
-        sys.stdout.write(html)
+        sys.stdout.buffer.write(html.encode("utf-8"))  # piped output on Windows is cp1252
         return 0
     PAGE_PATH.parent.mkdir(parents=True, exist_ok=True)
     PAGE_PATH.write_text(html, encoding="utf-8", newline="\n")

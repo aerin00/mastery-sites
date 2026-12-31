@@ -6,6 +6,12 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 
+// Stock Linux has no `python`, and `python3` on Windows can be a Store stub: take one that runs.
+const python = [process.env.PYTHON, 'python3', 'python'].filter(Boolean).find(command => {
+  try {execFileSync(command, ['-c', ''], {stdio: 'ignore'}); return true;} catch {return false;}
+});
+assert.ok(python, 'needs Python; set PYTHON to its path');
+
 function element(attrs = {}) {
   const classes = new Set();
   const listeners = {};
@@ -43,7 +49,7 @@ function fixture() {
   entries[11].ingested_date = entries[12].ingested_date = '2026-09-10';
   entries[11].ingested_sort = '2026-09-10T23:00:00+00:00';
   entries[12].ingested_sort = '2026-09-10T23:30:00+00:00';
-  return execFileSync(process.env.PYTHON || 'python', ['-c',
+  return execFileSync(python, ['-X', 'utf8', '-c',
     'import json,sys; import generate_index as g; print(g.build_html(json.loads(sys.argv[1])))',
     JSON.stringify(entries)], {cwd:root, encoding:'utf8'});
 }
@@ -166,7 +172,7 @@ function checkHash(html) {
 }
 check(fixture(), 'fixture (ties, unknown, same-day batches)');
 checkHash(fixture());
-check(execFileSync(process.env.PYTHON || 'python', ['-c',
+check(execFileSync(python, ['-X', 'utf8', '-c',
   'import generate_index as g; print(g.build_html([]))'], {cwd:root, encoding:'utf8'}), 'empty index');
 if (process.argv[2]) check(fs.readFileSync(path.resolve(process.argv[2]), 'utf8'), 'repository');
 console.log('ALL INDEX BEHAVIOR CHECKS PASS');

@@ -5,17 +5,24 @@ need only the standard library and `git`, and work on a shallow checkout, so
 the scheduled GitHub Actions can run them before pushing.
 """
 from fnmatch import fnmatch
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import generate_index as g
+from import_site import HOMEBAR
+from publish_inbox import LIVE_BASE
 import update_repo_states
+
+# Links a page's own script handles; nothing is requested from the server.
+SCRIPTED_LINKS = {('finance/canada-2027-planner/index.html', 'guide.html')}  # opens an embedded copy
 
 
 def git(*args):
@@ -32,6 +39,37 @@ def tracked_files():
     if listing is None:
         return None
     return [p for p in listing.split('\0') if p]
+
+
+class LinkParser(HTMLParser):
+    """Collects href and src values. Script contents are not parsed as HTML."""
+
+    def __init__(self):
+        super().__init__()
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        self.links.update(v for k, v in attrs if k in {'href', 'src'} and v)
+
+
+def dead_links(root):
+    """Links from one page of this site to another page or asset that does not exist."""
+    dead = []
+    for page in sorted([root / 'index.html', *root.glob('*/*/*.html')]):
+        rel = page.relative_to(root).as_posix()
+        if rel.split('/')[0] in g.SKIP_DIRS:
+            continue
+        parser = LinkParser()
+        parser.feed(page.read_text(encoding='utf-8'))
+        for link in sorted(parser.links):
+            url = urlsplit(urljoin(f'{LIVE_BASE}/{rel}', link))
+            if f'{url.scheme}://{url.netloc}' != LIVE_BASE or (rel, urlsplit(link).path) in SCRIPTED_LINKS:
+                continue
+            target = root / unquote(url.path).lstrip('/')
+            # Workers serves folder/index.html for a folder and page.html for /page.
+            if not (target.is_file() or (target / 'index.html').is_file() or Path(f'{target}.html').is_file()):
+                dead.append(f'{rel}: {link}')
+    return dead
 
 
 class LintRuleTests(unittest.TestCase):
@@ -63,6 +101,28 @@ class LintRuleTests(unittest.TestCase):
     def test_site_nested_two_categories_deep_is_reported(self):
         self.assertIn('nested too deep', self._lint('shared/group/site'))
 
+    def test_page_nav_css_must_not_reach_the_homebar(self):
+        """Page CSS for `nav` once stretched the bar over the whole screen, and once hid it."""
+        def page(css, bar='<nav id="ms-homebar"></nav><style>#ms-homebar{position:sticky}</style>'):
+            return self.GOOD.replace('<body><nav id="ms-homebar"></nav>', f'<style>{css}</style><body>{bar}')
+        for css in ('nav{height:100vh}', '.x{a:b}nav{max-height:0}', '@media print{nav{display:none}}', 'nav,aside{a:b}'):
+            with self.subTest(css=css):
+                self.assertIn('also styles the All-sites bar', self._lint('shared/ok', page(css)))
+                self.assertEqual(self._lint('shared/ok', page(css, HOMEBAR)), '')
+        for css in ('.nav{height:100vh}', 'nav.docs{height:100vh}', 'nav a{color:red}'):
+            with self.subTest(css=css):
+                self.assertEqual(self._lint('shared/ok', page(css)), '')
+
+    def test_dead_link_is_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            page = Path(d) / 'shared' / 'ok' / 'index.html'
+            page.parent.mkdir(parents=True)
+            (Path(d) / 'index.html').write_text('<a href="shared/ok/">fine</a>', encoding='utf-8')
+            page.write_text(f'<a href="../gone/">x</a><a href="{LIVE_BASE}/">home</a><a href="#top">top</a>'
+                            '<a href="https://example.com/x">out</a><script>"<a href=no.html>"</script>',
+                            encoding='utf-8')
+            self.assertEqual(dead_links(Path(d)), ['shared/ok/index.html: ../gone/'])
+
 
 class RepositoryTests(unittest.TestCase):
     def test_every_site_passes_strict_lint(self):
@@ -87,10 +147,16 @@ class RepositoryTests(unittest.TestCase):
                     (ROOT / '.assetsignore').read_text(encoding='utf-8').splitlines()
                     if line.strip() and not line.startswith('#')]
         site_roots = {e['href'].split('/')[0] for e in g.collect(ROOT)}
-        # Workers never uploads .assetsignore itself.
+        # Workers never uploads .assetsignore itself. The last two are never tracked, but the
+        # build has both: .git was public until 2026-09-27.
         top_level = {p.split('/')[0] for p in files} - site_roots - {'index.html', '.assetsignore'}
+        top_level |= {'.git', 'wrangler.jsonc'}
         exposed = sorted(n for n in top_level if not any(fnmatch(n, p) for p in patterns))
         self.assertEqual(exposed, [], 'add these to .assetsignore')
+
+    def test_links_between_pages_resolve(self):
+        """Remove or move a site and every link to it must follow."""
+        self.assertEqual(dead_links(ROOT), [])
 
     def test_text_files_use_lf_line_endings(self):
         files = tracked_files()

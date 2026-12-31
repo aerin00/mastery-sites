@@ -5,10 +5,10 @@ Static HTML sites at `category/site/index.html`, plus a generated root `index.ht
 ## Check your work
 
 ```bash
-python -m unittest discover -s tests && node tests/test_index.cjs index.html
+bash verify.sh
 ```
 
-The tests enforce the site conventions: metadata, the All-sites bar, folder names, a fresh root index, `.assetsignore` and line endings. Fix what they report. `python generate_index.py` rebuilds the root index.
+It runs the tests, lint and types that CI runs. They enforce the site conventions (metadata, the All-sites bar, folder names, links between pages, a fresh root index, `.assetsignore`, line endings), the code and workflow rules, and that the docs match the code. Fix what they report. `python generate_index.py` rebuilds the root index. When you fix a bug, add the check that would have caught it.
 
 ## Rules the tests cannot check
 
@@ -17,6 +17,8 @@ The tests enforce the site conventions: metadata, the All-sites bar, folder name
 - Add a page with `python import_site.py SRC.html category/slug --description "..."`. Leave the source file where it is until the live page is verified, then run the same command with `--archive`.
 - Scheduled jobs write these pages. Change the generator, never the page, and leave uncommitted changes in them alone:
   - `watchlist/repo-states`: `update_repo_states.py`, run by a GitHub Action.
+  - `claude/pocock-skills-workflow/sync-status.json`: `update_pocock_sync.py`, run by a GitHub Action. The rest of that folder is edited by hand.
   - `ai/ai-newsfeed`, `astrology/merriman-market-watch`, `hermes/field-notes`: Hermes jobs whose generators live outside this repo. Tell Steven what needs to change instead of editing the page.
+- `check_health.py` watches those pages, the workflows and the live site, and keeps a `needs-person` issue open while something needs Steven. Run it to see the current problems.
 - Commit messages are a plain summary that names the site path.
 - Secrets never enter the repo.

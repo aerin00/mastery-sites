@@ -12,3 +12,4 @@
 /inbox/
 /.gitattributes
 /verify.sh
+/pyproject.toml

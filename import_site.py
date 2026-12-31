@@ -12,7 +12,7 @@ New source (target does not exist):
      so a re-dropped file does not become a second copy.
   2. Copies the source, inserting the <!-- index: --> block after the
      doctype and the All-sites bar as the first child of <body>. Nothing
-     else in the source is changed.
+     else in the source is changed, except that line endings become LF.
   3. Runs generate_index.py. If that fails, the copy is removed again so
      no half-imported site is left behind.
 
@@ -23,8 +23,9 @@ Imported source (target holds this same page):
 
 A target that holds a different page is a conflict and is always refused.
 
-Only --archive touches the inbox. Deploy verification stays manual: push,
-check the live path, then run the same command again with --archive.
+Only --archive touches the inbox, and it needs no --description. Deploy
+verification stays manual: push, check the live path, then run the same
+command again with --archive.
 """
 import argparse
 import hashlib
@@ -118,7 +119,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("src", type=Path, help="Standalone .html file to import.")
     ap.add_argument("target", help="CATEGORY/SLUG destination folder, e.g. sharepoint/copilot-km-runbook")
-    ap.add_argument("--description", required=True, help="One-line description for the index row.")
+    ap.add_argument("--description", default="", help="One-line description for the index row; required to import.")
     ap.add_argument("--tags", default="", help="Comma-separated tags.")
     ap.add_argument("--pinned", action="store_true")
     ap.add_argument("--ingested", default=None, help="ISO timestamp with timezone; default now.")
@@ -138,7 +139,7 @@ def main():
         try:
             ingestion_date(args.ingested)
         except ValueError as exc:
-            raise SystemExit(f"--ingested {args.ingested!r}: {exc}")
+            raise SystemExit(f"--ingested {args.ingested!r}: {exc}") from exc
 
     src_text = args.src.read_text(encoding="utf-8")
     state = import_state(src_text, dest)
@@ -156,6 +157,8 @@ def main():
     if dupe and not args.force_duplicate:
         raise SystemExit(f"content matches deployed {dupe.relative_to(ROOT)}; "
                          "leave the source in the inbox or pass --force-duplicate")
+    if not args.description.strip():
+        raise SystemExit("--description is required to import a page")
 
     ingested = args.ingested or datetime.now().astimezone().replace(microsecond=0).isoformat()
     page = build_page(src_text, args.description, args.tags, args.pinned, ingested)
@@ -166,11 +169,12 @@ def main():
 
     try:
         subprocess.run([sys.executable, str(ROOT / "generate_index.py")], check=True, cwd=ROOT)
-    except subprocess.CalledProcessError:
+    except subprocess.CalledProcessError as exc:
         dest.unlink()
         for d in created:
             d.rmdir()
-        raise SystemExit(f"generate_index.py failed; removed {dest.relative_to(ROOT)} again, nothing was imported")
+        raise SystemExit(f"generate_index.py failed; removed {dest.relative_to(ROOT)} again, "
+                         "nothing was imported") from exc
 
     if args.archive:
         print(f"archived to {archive(args.src)}")
